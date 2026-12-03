@@ -6,7 +6,6 @@ import {
   "moonbitlang/x@0.5.10",
   "moonbitlang/lexer@0.4.5",
   "moonbitlang/moon_config@0.4.6",
-  "moonbitlang/async@0.22.10",
   "moonbit-community/prettyprinter@0.4.12",
 }
 
