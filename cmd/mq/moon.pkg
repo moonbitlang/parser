@@ -1,7 +1,8 @@
 import {
   "moonbitlang/moon_config" @config,
-  "moonbitlang/async/fs",
-  "moonbitlang/async/stdio",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/debug",
   "moonbitlang/core/env",
 }
 
