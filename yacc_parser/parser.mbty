@@ -145,7 +145,8 @@
 // Note: this token is only used by `.mbti` parser
 %token PACKAGE         "package"
 
-
+// Shift FOR after an opening array delimiter to start a comprehension.
+%nonassoc FOR
 %right IMPLIES
 %right BARBAR
 %right AMPERAMPER
@@ -179,7 +180,6 @@
 %nonassoc WITH
 
 %%
-
 
 non_empty_list_rev[T](X : T) -> List[T]
   : X { @list.singleton($1) }
