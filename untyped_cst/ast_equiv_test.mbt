@@ -720,16 +720,6 @@ test "docstring conversion is idempotent" {
 }
 
 ///|
-fn array_has_string(items : Array[String], expected : String) -> Bool {
-  for item in items {
-    if item == expected {
-      return true
-    }
-  }
-  false
-}
-
-///|
 test "copied AST parser bridge files are removed from package sources" {
   let sources = @fs.read_dir("untyped_cst") catch {
     _ => fail("failed to read untyped_cst directory")
@@ -738,7 +728,7 @@ test "copied AST parser bridge files are removed from package sources" {
     "ast_bridge.mbt", "ast_parser.mbt", "ast_parser_core.mbt", "ast_parser_first_set.mbt",
   ]
   for path in removed_files {
-    @test.assert_eq(array_has_string(sources, path), false)
+    @test.assert_eq(sources.contains(path), false)
   }
 }
 
@@ -1137,7 +1127,9 @@ test "formerly crashing CST snapshots are handrolled equivalent" {
 ///|
 test "handrolled/CST equivalence across all parser snapshots" {
   let dir = "test/sync_test/__snapshot__"
-  let paths = @fs.read_dir(dir) catch { _ => fail("failed to read \{dir}") }
+  let paths = @fs.read_dir(dir).to_owned() catch {
+    _ => fail("failed to read \{dir}")
+  }
   paths.sort()
   let issues : Array[String] = []
   let mut checked = 0
