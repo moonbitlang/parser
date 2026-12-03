@@ -21,14 +21,14 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           submodules: 'recursive'
 
       - name: install
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
-          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
       - name: moon version
         run: |
@@ -65,14 +65,14 @@ jobs:
         repo: [openseek, core, x, typst.mbt, office.mbt, async, moonyacc]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           submodules: recursive
 
       - name: install
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
-          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
       - name: moon version
         run: moon version --all
@@ -81,7 +81,7 @@ jobs:
         run: moon update
 
       - name: checkout repository corpus
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           repository: moonbitlang/${{ matrix.repo }}
           path: .repo-test
