@@ -15,7 +15,6 @@
               "name": "check_int"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -369,7 +368,6 @@
               "name": "check_int64"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -723,7 +721,6 @@
               "name": "f1"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1821,7 +1818,6 @@
               "name": "f2"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2919,7 +2915,6 @@
               "name": "g1"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3256,7 +3251,6 @@
               "name": "g2"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4453,7 +4447,6 @@
               "name": "g3"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5650,7 +5643,6 @@
               "name": "h"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -6095,7 +6087,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

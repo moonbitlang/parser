@@ -15,7 +15,6 @@
               "name": "escape_in_char"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1126,7 +1125,6 @@
               "name": "escape_in_string"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2237,7 +2235,6 @@
               "name": "escape_in_byte"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2768,7 +2765,6 @@
               "name": "escape_in_bytes"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3299,7 +3295,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

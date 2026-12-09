@@ -15,7 +15,6 @@
               "name": "v128_make"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -183,7 +182,6 @@
               "name": "v128_lo"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -314,7 +312,6 @@
               "name": "v128_hi"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -445,7 +442,6 @@
               "name": "v128_const"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1355,7 +1351,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               },
@@ -3228,7 +3223,6 @@
               "name": "v128_not"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3616,7 +3610,6 @@
               "name": "v128_and"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4137,7 +4130,6 @@
               "name": "v128_andnot"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4746,7 +4738,6 @@
               "name": "v128_or"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5267,7 +5258,6 @@
               "name": "v128_xor"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5788,7 +5778,6 @@
               "name": "v128_bitselect"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -6802,7 +6791,6 @@
               "name": "swar_add"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -7393,7 +7381,6 @@
               "name": "swar_sub"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -7888,7 +7875,6 @@
               "name": "i8x16_add"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -8501,7 +8487,6 @@
               "name": "i8x16_sub"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -9162,7 +9147,6 @@
               "name": "i16x8_add"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -9775,7 +9759,6 @@
               "name": "i16x8_sub"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -10436,7 +10419,6 @@
               "name": "i32x4_add"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -11049,7 +11031,6 @@
               "name": "i32x4_sub"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -11710,7 +11691,6 @@
               "name": "i32x4_extract_lane"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -12295,7 +12275,6 @@
               "name": "i32x4_replace_lane"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -13467,7 +13446,6 @@
               "name": "i64x2_add"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -13964,7 +13942,6 @@
               "name": "i64x2_sub"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -14461,7 +14438,6 @@
               "name": "i8x16_shuffle"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -15710,7 +15686,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               },
@@ -16078,7 +16053,6 @@
                         "loc": null,
                         "children": {}
                       },
-                      "has_error": null,
                       "is_async": null
                     }
                   },
@@ -17275,12 +17249,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -17420,12 +17389,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -17446,7 +17410,6 @@
               "name": "check"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -18033,7 +17996,6 @@
               "name": "check_bool"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -18348,7 +18310,6 @@
               "name": "make_by_index"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -19082,7 +19043,6 @@
               "name": "choose"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -19336,7 +19296,6 @@
               "name": "pass_through"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -19628,7 +19587,6 @@
               "name": "maybe_v128"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -19880,7 +19838,6 @@
               "name": "check_v128_result"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -20523,7 +20480,6 @@
               "name": "check_v128_error"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -21001,7 +20957,6 @@
               "name": "make_box"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -21244,7 +21199,6 @@
               "name": "shuffle_runtime"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -22335,7 +22289,6 @@
               "name": "bitstring_v128_from_bytes"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -22653,7 +22606,6 @@
               "name": "bitstring_v128_from_bytesview"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -23012,7 +22964,6 @@
               "name": "bitstring_v128_from_array"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -23396,7 +23347,6 @@
               "name": "bitstring_v128_from_arrayview"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -23780,7 +23730,6 @@
               "name": "bitstring_v128_from_fixedarray"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -24164,7 +24113,6 @@
               "name": "bitstring_v128_from_readonlyarray"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -24548,7 +24496,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -39906,7 +39853,6 @@
                                                                                                                                     "loc": null,
                                                                                                                                     "children": {}
                                                                                                                                   },
-                                                                                                                                  "has_error": null,
                                                                                                                                   "is_async": null
                                                                                                                                 }
                                                                                                                               }
@@ -40130,7 +40076,6 @@
                                                                                                                                         "loc": null,
                                                                                                                                         "children": {}
                                                                                                                                       },
-                                                                                                                                      "has_error": null,
                                                                                                                                       "is_async": null
                                                                                                                                     }
                                                                                                                                   }
@@ -42822,7 +42767,6 @@
                                                                                                                                                                         "loc": null,
                                                                                                                                                                         "children": {}
                                                                                                                                                                       },
-                                                                                                                                                                      "has_error": null,
                                                                                                                                                                       "is_async": null
                                                                                                                                                                     }
                                                                                                                                                                   }
@@ -43052,7 +42996,6 @@
                                                                                                                                                                             "loc": null,
                                                                                                                                                                             "children": {}
                                                                                                                                                                           },
-                                                                                                                                                                          "has_error": null,
                                                                                                                                                                           "is_async": null
                                                                                                                                                                         }
                                                                                                                                                                       }
@@ -43282,7 +43225,6 @@
                                                                                                                                                                                 "loc": null,
                                                                                                                                                                                 "children": {}
                                                                                                                                                                               },
-                                                                                                                                                                              "has_error": null,
                                                                                                                                                                               "is_async": null
                                                                                                                                                                             }
                                                                                                                                                                           }
@@ -43711,7 +43653,6 @@
                                                                                                                                                                                         "loc": null,
                                                                                                                                                                                         "children": {}
                                                                                                                                                                                       },
-                                                                                                                                                                                      "has_error": null,
                                                                                                                                                                                       "is_async": null
                                                                                                                                                                                     }
                                                                                                                                                                                   }
@@ -44054,7 +43995,6 @@
                                                                                                                                                                                             "loc": null,
                                                                                                                                                                                             "children": {}
                                                                                                                                                                                           },
-                                                                                                                                                                                          "has_error": null,
                                                                                                                                                                                           "is_async": null
                                                                                                                                                                                         }
                                                                                                                                                                                       }
@@ -51181,7 +51121,6 @@
               "name": "load_u64_le"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -51753,7 +51692,6 @@
               "name": "store_u64_le"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -52264,7 +52202,6 @@
               "name": "pick_lane"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -52432,7 +52369,6 @@
               "name": "f32_to_i32_reinterpret"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -52563,7 +52499,6 @@
               "name": "u64_of_low_32"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -52762,7 +52697,6 @@
               "name": "i16x8_const"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -53891,7 +53825,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               },
@@ -54272,7 +54205,6 @@
               "name": "i32x4_const"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -54931,7 +54863,6 @@
               "name": "i64x2_const"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -55184,7 +55115,6 @@
               "name": "f32x4_const"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -55596,7 +55526,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               },
@@ -56045,7 +55974,6 @@
               "name": "f64x2_const"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -56374,7 +56302,6 @@
               "name": "v128_load"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -56835,7 +56762,6 @@
               "name": "v128_load_i16x8"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -57900,7 +57826,6 @@
               "name": "v128_store"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -58501,7 +58426,6 @@
               "name": "v128_load8_splat"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -59160,7 +59084,6 @@
               "name": "v128_load32_zero"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -59813,7 +59736,6 @@
               "name": "v128_load16_lane"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -61231,7 +61153,6 @@
               "name": "v128_store64_lane"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -61882,7 +61803,6 @@
               "name": "to_result"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -62251,7 +62171,6 @@
                   }
                 ]
               },
-              "catch_all": false,
               "try_else": {
                 "kind": "Expr::Try::CaseList",
                 "loc": null,
@@ -62382,7 +62301,6 @@
               "name": "v128_store_i16x8"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",

@@ -321,3 +321,67 @@ test "mutable let bindings keep mut and their type annotation" {
   assert_true(printed.contains("let mut x : Int = 1"))
   assert_true(printed.contains("let mut y = 2"))
 }
+
+///|
+test "deprecated forms use unchanged-source fallback" {
+  for
+    source in [
+      "fn f(){x |> (a) => {a}}", "pub extenum E{A}", "struct S{} derive(Eq)", "fn f(){writer <? \"value\"}",
+      "fn f(){writer <+ {\"key\": value}}",
+    ] {
+    assert_true(strict_parse(source) is None, msg=source)
+    assert_eq(format(source, block_line=false), source)
+  }
+}
+
+///|
+test "modern alternatives and grouped headers format idempotently" {
+  for
+    source in [
+      "#derive(Eq)\nstruct S{value:Int}", "pub extenum E\nextenum E+={A}", "fn f(){x |> a => {g(a)}}",
+      "fn f(){for i=0;i<1;i=(if true{1}else{2}){}}", "fn f(){for x in (if true{[1]}else{[2]}){}}",
+      "fn f(){g((\n#|text\n))}",
+    ] {
+    let formatted = assert_safe_format(source)
+    assert_eq(format(formatted, block_line=false), formatted)
+  }
+}
+
+///|
+test "grammar errors preserve invalid source" {
+  for
+    source in [
+      "fn f(){try! g() catch{_=>()}}", "fn f(){try! g() noraise{}}", "fn f(){try g() catch{_=>()} else{_=>()}}",
+      "fn f(){g() catch{_=>()} else{_=>()}}",
+    ] {
+    assert_true(strict_parse(source) is None, msg=source)
+    assert_eq(format(source, block_line=false), source)
+  }
+}
+
+///|
+test "legal grouped expressions and declaration signatures format safely" {
+  for
+    source in [
+      "declare let x:Int", "declare type T", "declare fn f()->Unit", "declare impl Trait for Type",
+      "#deprecated\ndeclare pub async fn f()->Unit", "fn main()->Unit{}", "async fn main{}",
+      "fn T::init(){}", "fn T::main(){}", "fn f(){for i=0;;i=fn(x){x}{}}", "fn f(){for x in (writer <+ \"text\"){}}",
+      "fn f(){for i=0;;i=(writer <+ \"text\"){}}", "fn f(){for i=0;true;i=(label~:{1}){}}",
+      "fn f(){for x in ({...}){}}", "fn f(){x |> ((a,b)=>a)}", "fn f(){x |> (_=>x)}",
+      "fn f(){(try! g()) catch{_=>()}}", "fn f(){try! (g() catch{_=>()} noraise{})}",
+    ] {
+    let formatted = assert_modern_syntax_format_pipeline(source)
+    assert_eq(format(formatted, block_line=false), formatted)
+  }
+}
+
+///|
+test "brace grouped multiline strings format with stable semantics" {
+  for
+    source in [
+      "fn f(){g({\n#|text\n})}", "fn f(){g(({\n$|text \\{value}\n}))}", "fn f(){return {\n#|text\n}}",
+      "fn f(){[{\n$|😀 \\{value}\n}]} ",
+    ] {
+    ignore(assert_safe_format(source))
+  }
+}

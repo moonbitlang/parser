@@ -34,7 +34,6 @@
                       "name": "to_string"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -126,7 +125,6 @@
                       "name": "copy"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -218,7 +216,6 @@
                       "name": "call_method"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -370,7 +367,6 @@
                       "name": "set_method"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -628,12 +624,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -667,7 +658,6 @@
               "name": "make"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -910,7 +900,6 @@
               "name": "copy"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1111,7 +1100,6 @@
           "name": "output"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -1311,7 +1299,6 @@
               "name": "to_string"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1510,7 +1497,6 @@
               "name": "call_method"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1789,7 +1775,6 @@
               "name": "set_method"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2168,7 +2153,6 @@
           "name": "copy"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -2342,7 +2326,6 @@
           "name": "to_string"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -2466,7 +2449,6 @@
           "name": "call_method"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -2674,7 +2656,6 @@
           "name": "set_method"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -3030,12 +3011,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -3069,7 +3045,6 @@
               "name": "empty"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3251,7 +3226,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -3333,7 +3307,6 @@
           "name": "copy"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -3604,7 +3577,6 @@
           "name": "to_string"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -3722,7 +3694,6 @@
           "name": "call_method"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -4182,7 +4153,6 @@
           "name": "set_method"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -4707,7 +4677,6 @@
                             "loc": null,
                             "children": {}
                           },
-                          "has_error": null,
                           "is_async": null
                         }
                       }
@@ -4837,7 +4806,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -5034,7 +5002,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           }
@@ -5072,7 +5039,6 @@
               "name": "speak_loud"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5536,7 +5502,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -5599,7 +5564,6 @@
               "name": "speak_name"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -6189,7 +6153,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -6252,7 +6215,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -6535,7 +6497,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -6911,7 +6872,6 @@
                                                     "loc": null,
                                                     "children": {}
                                                   },
-                                                  "has_error": null,
                                                   "is_async": null
                                                 }
                                               }
@@ -7585,7 +7545,6 @@
                                                                     "loc": null,
                                                                     "children": {}
                                                                   },
-                                                                  "has_error": null,
                                                                   "is_async": null
                                                                 }
                                                               }

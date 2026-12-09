@@ -100,12 +100,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -211,12 +206,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -256,7 +246,6 @@
                       "name": "f1"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -352,7 +341,6 @@
                       "name": "f2"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -529,7 +517,6 @@
           "name": "f1"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -849,7 +836,6 @@
           "name": "f2"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -1217,7 +1203,6 @@
               "name": "use_tf"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1493,11 +1478,6 @@
                               },
                               "return_self": false
                             }
-                          },
-                          "kind": {
-                            "kind": "TryOperatorKind::Exclamation",
-                            "loc": null,
-                            "children": {}
                           }
                         }
                       },
@@ -1588,7 +1568,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -1678,11 +1657,6 @@
                     ]
                   }
                 }
-              },
-              "kind": {
-                "kind": "TryOperatorKind::Exclamation",
-                "loc": null,
-                "children": {}
               }
             }
           }
@@ -1716,7 +1690,6 @@
           "name": "f1"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -1949,7 +1922,6 @@
           "name": "f2"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -2230,7 +2202,6 @@
           "name": "f1"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -2542,7 +2513,6 @@
           "name": "f2"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -2879,7 +2849,6 @@
           "name": "f1"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -3168,7 +3137,6 @@
           "name": "f2"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -3485,7 +3453,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -3600,11 +3567,6 @@
                         ]
                       }
                     }
-                  },
-                  "kind": {
-                    "kind": "TryOperatorKind::Exclamation",
-                    "loc": null,
-                    "children": {}
                   }
                 }
               },
@@ -3735,11 +3697,6 @@
                                 ]
                               }
                             }
-                          },
-                          "kind": {
-                            "kind": "TryOperatorKind::Exclamation",
-                            "loc": null,
-                            "children": {}
                           }
                         }
                       }
@@ -3803,11 +3760,6 @@
                             ]
                           }
                         }
-                      },
-                      "kind": {
-                        "kind": "TryOperatorKind::Exclamation",
-                        "loc": null,
-                        "children": {}
                       }
                     }
                   }
@@ -3908,7 +3860,6 @@
           "name": "output"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -4368,7 +4319,6 @@
           "name": "output"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,

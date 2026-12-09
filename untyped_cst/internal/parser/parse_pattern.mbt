@@ -21,7 +21,6 @@ fn pattern_can_start(tok : Token) -> Bool {
     | BYTES(_)
     | UNDERSCORE
     | LIDENT(_)
-    | EXTEND
     | UIDENT(_)
     | PACKAGE_NAME(_)
     | AMPER
@@ -82,17 +81,14 @@ fn parenthesized_pattern_has_top_level_with(state : ParserState) -> Bool {
 fn parse_with_pattern_binding(state : ParserState) -> CstNode {
   let children : Array[(String?, CstNode)] = []
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
         ()
       }
     Some((found, start, end)) => {
-      state.report_expected_tokens_at(found, mk_loc(start, end), [
-        TK_LIDENT,
-        TK_EXTEND,
-      ])
+      state.report_expected_tokens_at(found, mk_loc(start, end), [TK_LIDENT])
       if found is LPAREN {
         let mut depth = 0
         let mut done = false
@@ -569,7 +565,7 @@ fn parse_pattern_atom(
     | Some((PACKAGE_NAME(_), _, _)) if pattern_starts_constr_any(state) =>
       parse_constr_any_pattern(state)
     Some((AMPER, _, _)) => parse_object_constructor_pattern(state)
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) => {
+    Some((LIDENT(_), _, _)) => {
       let mut node = parse_single_token_pattern(state, fn(
         loc,
         source_span,
@@ -1116,12 +1112,8 @@ fn parse_constructor_pattern_arg(state : ParserState) -> CstNode {
     (Some((DOTDOT, _, _)), _) => parse_dotdot_pattern_rest(state)
     (Some((POST_LABEL(_), _, _)), _) =>
       parse_labelled_pun_constructor_pattern_arg(state)
-    (
-      Some((LIDENT(_), _, _))
-      | Some((EXTEND, _, _))
-      | Some((UIDENT(_), _, _)),
-      Some((EQUAL, _, _)),
-    ) => parse_labelled_constructor_pattern_arg(state)
+    (Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)), Some((EQUAL, _, _))) =>
+      parse_labelled_constructor_pattern_arg(state)
     _ => parse_pattern_until(state, [TK_COMMA, TK_RPAREN, TK_EOF])
   }
 }

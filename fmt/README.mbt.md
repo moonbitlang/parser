@@ -27,7 +27,8 @@ created with the following goals in mind:
 test {
   let code =
     #|/// Tree data structure
-    #|pub enum Tree[T] { Empty; Node(Tree[T], T, Tree[T]) }derive(Show)
+    #|#derive(Show)
+    #|pub enum Tree[T] { Empty; Node(Tree[T], T, Tree[T]) }
     #|
     #|/// Greet a person
     #|pub fn hello(name:String)->Unit{ let str = "hello, \{name}!"; println(str) } 
@@ -37,10 +38,11 @@ test {
     content=(
       #|///|
       #|/// Tree data structure
+      #|#derive(Show)
       #|pub enum Tree[T] {
       #|  Empty
       #|  Node(Tree[T], T, Tree[T])
-      #|} derive(Show)
+      #|}
       #|
       #|///|
       #|/// Greet a person

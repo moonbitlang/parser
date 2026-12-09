@@ -15,7 +15,6 @@
               "name": "map_literal_with_byte_and_bytes"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -251,7 +250,6 @@
               "name": "map_pattern_with_byte_and_bytes"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",

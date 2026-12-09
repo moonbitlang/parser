@@ -94,13 +94,12 @@ fn local_function_statement_can_start(state : ParserState) -> Bool {
   match state.peek_significant() {
     Some((FN, _, _)) =>
       match state.peek_nth_significant(1) {
-        Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) => true
+        Some((LIDENT(_), _, _)) => true
         _ => false
       }
     Some((ASYNC, _, _)) =>
       match (state.peek_nth_significant(1), state.peek_nth_significant(2)) {
-        (Some((FN, _, _)), Some((LIDENT(_), _, _)))
-        | (Some((FN, _, _)), Some((EXTEND, _, _))) => true
+        (Some((FN, _, _)), Some((LIDENT(_), _, _))) => true
         _ => false
       }
     _ => false
@@ -493,7 +492,7 @@ fn parse_letrec_statement(state : ParserState) -> CstNode {
 fn parse_letrec_binding(state : ParserState) -> CstNode {
   let children = state.consume_trivia()
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -503,7 +502,7 @@ fn parse_letrec_binding(state : ParserState) -> CstNode {
       push_child(
         children,
         Some("name"),
-        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT, TK_EXTEND]),
+        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT]),
       )
   }
   if state.consume_trivia_before(children, [TK_COLON]) {
@@ -667,7 +666,7 @@ fn parse_local_function_statement(
     push_children(children, state.consume_trivia())
   }
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -817,7 +816,7 @@ fn parse_block_expr(
   let items = list.children_with_label("item")
   if classify_record_pun && items.length() == 1 && items[0].kind is Expr_Ident {
     if items[0].children_with_label("name")
-      is [{ kind: Syntax_Token(TK_LIDENT | TK_EXTEND), .. } as name] {
+      is [{ kind: Syntax_Token(TK_LIDENT), .. } as name] {
       let field = state.construct_from_children(
         fn(loc, source_span, children) {
           push_structured_name(

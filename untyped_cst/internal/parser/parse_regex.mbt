@@ -98,7 +98,7 @@ fn parse_regex_as_pattern(
     }
     push_children(children, state.consume_trivia())
     match state.peek() {
-      Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+      Some((LIDENT(_), _, _)) =>
         if state.consume_any() is Some(name) {
           push_child(children, Some("name"), name)
         } else {
@@ -116,7 +116,7 @@ fn parse_regex_as_pattern(
         }
       }
       _ => {
-        state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+        state.report_expected_tokens([TK_LIDENT])
         push_child(
           children,
           Some("name"),
@@ -598,7 +598,7 @@ fn parse_regex_match_binding(state : ParserState) -> CstNode {
       } else {
         ()
       }
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.peek_nth_significant(1).map(item => item.0) is Some(EQUAL) {
         if state.consume_any() is Some(label) {
           push_child(children, Some("name"), label)
@@ -613,9 +613,7 @@ fn parse_regex_match_binding(state : ParserState) -> CstNode {
         }
         push_children(children, state.consume_trivia())
         match state.peek() {
-          Some((LIDENT(_), _, _))
-          | Some((EXTEND, _, _))
-          | Some((UNDERSCORE, _, _)) =>
+          Some((LIDENT(_), _, _)) | Some((UNDERSCORE, _, _)) =>
             if state.consume_any() is Some(name) {
               push_child(children, Some("binder"), name)
             } else {
@@ -633,7 +631,7 @@ fn parse_regex_match_binding(state : ParserState) -> CstNode {
             }
           }
           _ => {
-            state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+            state.report_expected_tokens([TK_LIDENT])
             push_child(
               children,
               Some("binder"),

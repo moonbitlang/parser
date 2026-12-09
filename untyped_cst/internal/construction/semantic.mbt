@@ -439,21 +439,6 @@ fn lexical_name_node_from_token(
         ),
       )
     }
-    EXTEND =>
-      Some(
-        scalar_node(
-          fn(loc, source_span, children) {
-            let value = match payload_from_children(children) {
-              Some(String(value)) => value
-              _ => ""
-            }
-            @node.CstNode::name_identifier(value~, loc~, source_span~)
-          },
-          loc,
-          source_span,
-          String("extend"),
-        ),
-      )
     UNDERSCORE =>
       Some(
         scalar_node(
@@ -571,23 +556,6 @@ pub fn raw_token_semantic_children(
               _ => false
             }
             @node.CstNode::flag_declare(value~, loc~, source_span~)
-          },
-          loc.start,
-          source_span.0,
-          true,
-        ),
-      )
-    LT_QUESTION =>
-      push_child(
-        children,
-        Some("flag"),
-        bool_marker_node(
-          fn(loc, source_span, children) {
-            let value = match payload_from_children(children) {
-              Some(Bool(value)) => value
-              _ => false
-            }
-            @node.CstNode::flag_conditional(value~, loc~, source_span~)
           },
           loc.start,
           source_span.0,

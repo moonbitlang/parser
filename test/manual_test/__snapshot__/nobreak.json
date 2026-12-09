@@ -15,7 +15,6 @@
               "name": "test_while_nobreak"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -177,7 +176,6 @@
               "name": "test_for_nobreak"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -538,7 +536,6 @@
               "name": "test_foreach_nobreak"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -822,7 +819,6 @@
               "name": "test_foreach_nobreak_multi"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1156,7 +1152,6 @@
               "name": "test_nested_nobreak"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",

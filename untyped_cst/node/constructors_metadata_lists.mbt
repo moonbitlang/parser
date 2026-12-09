@@ -62,15 +62,6 @@ pub fn CstNode::trailing_mark_none(
 }
 
 ///|
-pub fn CstNode::try_operator_kind_exclamation(
-  loc~ : Location,
-  source_span~ : (Int32, Int32),
-) -> CstNode {
-  let children : Array[(String?, CstNode)] = []
-  node(TryOperatorKind_Exclamation, loc, source_span, children)
-}
-
-///|
 pub fn CstNode::quantifier_kind_forall(
   loc~ : Location,
   source_span~ : (Int32, Int32),
@@ -194,15 +185,6 @@ pub fn CstNode::flag_return_self(
   source_span~ : (Int32, Int32),
 ) -> CstNode {
   node_with_payload(Flag_ReturnSelf, loc, source_span, [], Bool(value))
-}
-
-///|
-pub fn CstNode::flag_conditional(
-  value~ : Bool,
-  loc~ : Location,
-  source_span~ : (Int32, Int32),
-) -> CstNode {
-  node_with_payload(Flag_Conditional, loc, source_span, [], Bool(value))
 }
 
 ///|
@@ -611,29 +593,6 @@ pub fn CstNode::clause_with_binding(
 }
 
 ///|
-pub fn CstNode::clause_deriving_directive(
-  loc~ : Location,
-  source_span~ : (Int32, Int32),
-  name~ : ArrayView[CstNode],
-  arg? : CstNode,
-  semantic_name? : CstNode,
-) -> CstNode {
-  let children : Array[(String?, CstNode)] = []
-  for child in name {
-    children.push((Some("name"), child))
-  }
-  match arg {
-    Some(child) => children.push((Some("arg"), child))
-    None => ()
-  }
-  match semantic_name {
-    Some(child) => children.push((Some("semantic_name"), child))
-    None => ()
-  }
-  node(Clause_DerivingDirective, loc, source_span, children)
-}
-
-///|
 pub fn CstNode::list_argument_list(
   loc~ : Location,
   source_span~ : (Int32, Int32),
@@ -998,15 +957,6 @@ pub fn CstNode::list_extend_item_list(
     source_span,
     entries_from_cstlistchild(entries),
   )
-}
-
-///|
-pub fn CstNode::list_deriving_list(
-  loc~ : Location,
-  source_span~ : (Int32, Int32),
-  entries~ : ArrayView[CstListChild],
-) -> CstNode {
-  node(List_DerivingList, loc, source_span, entries_from_cstlistchild(entries))
 }
 
 ///|

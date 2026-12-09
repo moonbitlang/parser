@@ -102,7 +102,7 @@ test "package qualified block expressions retain both name tokens" {
 
 ///|
 test "single unqualified names remain record puns" {
-  for name in ["x", "extend"] {
+  for name in ["x", "value"] {
     for source in ["{ \{name} }", "{ \{name}; }"] {
       let parsed = @untyped_cst.parse_expression(source)
       @test.assert_eq(parsed.diagnostics_view().length(), 0)

@@ -149,16 +149,16 @@ test "detached CST derives locations only from the owning syntax fields" {
 test "pipe discard keeps the underscore and parameter list spans" {
   for
     (source, expected_param, expected_params) in [
-      ("v |> _ => { 1 }", (5, 6), (5, 6)),
-      ("v |> (_) => { 1 }", (6, 7), (5, 8)),
-      ("v |> (_, _) => { 1 }", (6, 7), (5, 11)),
+      ("v |> (_ => { 1 })", (6, 7), (6, 7)),
+      ("v |> ((_) => { 1 })", (7, 8), (6, 9)),
+      ("v |> ((_, _) => { 1 })", (7, 8), (6, 12)),
       ("_ => 1", (0, 1), (0, 1)),
     ] {
     let parsed = parse_expression(source)
     @test.assert_eq(parsed.diagnostics.length(), 0)
     let expr = lower_expr(parsed.root)
     let function = match expr {
-      Pipe(rhs~, ..) => rhs
+      Pipe(rhs=Group(expr~, ..), ..) => expr
       other => other
     }
     guard function is Function(func~, ..) else { fail("expected function") }
@@ -171,7 +171,7 @@ test "pipe discard keeps the underscore and parameter list spans" {
       expected_params,
     )
     if rest is More(DiscardPositional(loc=second, ..), ..) {
-      @test.assert_eq((second.start.cnum, second.end.cnum), (9, 10))
+      @test.assert_eq((second.start.cnum, second.end.cnum), (10, 11))
     }
   }
 }

@@ -15,7 +15,6 @@
               "name": "fixedarray_as_bytes"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -171,7 +170,6 @@
               "name": "string_from_uint16_fixedarray"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -327,7 +325,6 @@
               "name": "make_bytesview"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -532,7 +529,6 @@
               "name": "put_utf16"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1554,7 +1550,6 @@
               "name": "utf16_len_from_utf8"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2695,7 +2690,6 @@
               "name": "utf8_decode_into_utf16"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -10162,7 +10156,6 @@
               "name": "utf8_decode_lossy_into_utf16"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -19516,7 +19509,6 @@
               "name": "utf8_len_from_utf16"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -20771,7 +20763,6 @@
               "name": "utf8_encode_from_utf16"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -25600,7 +25591,6 @@
               "name": "encode_utf16_view_to_utf8"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -26430,7 +26420,6 @@
               "name": "decode_utf8_to_utf16_strict"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -27551,7 +27540,6 @@
               "name": "decode_utf8_to_utf16_lossy"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -28857,7 +28845,6 @@
               "name": "print_strict_decode"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -29293,7 +29280,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

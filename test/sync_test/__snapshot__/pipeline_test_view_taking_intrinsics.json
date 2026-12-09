@@ -15,7 +15,6 @@
               "name": "array_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -524,7 +523,6 @@
               "name": "array_unsafe_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1033,7 +1031,6 @@
               "name": "array_mut_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1626,7 +1623,6 @@
               "name": "array_unsafe_mut_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2219,7 +2215,6 @@
               "name": "fixedarray_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2728,7 +2723,6 @@
               "name": "fixedarray_unsafe_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3237,7 +3231,6 @@
               "name": "fixedarray_mut_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3830,7 +3823,6 @@
               "name": "fixedarray_unsafe_mut_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4423,7 +4415,6 @@
               "name": "readonlyarray_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4932,7 +4923,6 @@
               "name": "readonlyarray_unsafe_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5441,7 +5431,6 @@
               "name": "arrayview_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5950,7 +5939,6 @@
               "name": "arrayview_unsafe_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -6459,7 +6447,6 @@
               "name": "bytes_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -6905,7 +6892,6 @@
               "name": "bytes_unsafe_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -7351,7 +7337,6 @@
               "name": "bytesview_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -7797,7 +7782,6 @@
               "name": "bytesview_unsafe_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -8243,7 +8227,6 @@
               "name": "mutarrayview_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -8752,7 +8735,6 @@
               "name": "mutarrayview_unsafe_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -9261,7 +9243,6 @@
               "name": "mutarrayview_mut_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -9854,7 +9835,6 @@
               "name": "mutarrayview_unsafe_mut_view_intrinsic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -10447,7 +10427,6 @@
               "name": "check_array_view"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -10903,7 +10882,6 @@
               "name": "check_mut_array_view"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -11359,7 +11337,6 @@
               "name": "check_bytes_view"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -11790,7 +11767,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
