@@ -36,7 +36,7 @@ fn parse_trait_member_item(state : ParserState) -> CstNode {
     push_children(children, state.consume_trivia())
   }
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -54,7 +54,7 @@ fn parse_trait_member_item(state : ParserState) -> CstNode {
       }
     }
     _ => {
-      state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+      state.report_expected_tokens([TK_LIDENT])
       push_child(
         children,
         Some("name"),
@@ -172,7 +172,7 @@ fn parse_trait_method_param_item(state : ParserState) -> CstNode {
   }
   let mut parameter_is_positional = false
   match state.peek() {
-    Some((tok, _, _)) if tok is (LIDENT(_) | POST_LABEL(_) | EXTEND) =>
+    Some((tok, _, _)) if tok is (LIDENT(_) | POST_LABEL(_)) =>
       match state.peek_nth_significant(1) {
         Some((QUESTION, _, _)) | Some((COLON, _, _)) =>
           if state.consume_any() is Some(name) {
@@ -449,9 +449,7 @@ fn parse_constructor_param_item(state : ParserState) -> CstNode {
     _ => ()
   }
   match state.peek() {
-    Some((POST_LABEL(_), _, _))
-    | Some((LIDENT(_), _, _))
-    | Some((EXTEND, _, _)) =>
+    Some((POST_LABEL(_), _, _)) | Some((LIDENT(_), _, _)) =>
       match state.peek_nth_significant(1) {
         Some((COLON, _, _)) =>
           if state.consume_any() is Some(name) {
@@ -557,7 +555,7 @@ fn parse_struct_field_item(state : ParserState) -> CstNode {
     _ => ()
   }
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -575,10 +573,7 @@ fn parse_struct_field_item(state : ParserState) -> CstNode {
       }
     }
     Some((found, start, end)) => {
-      state.report_expected_tokens_at(found, mk_loc(start, end), [
-        TK_LIDENT,
-        TK_EXTEND,
-      ])
+      state.report_expected_tokens_at(found, mk_loc(start, end), [TK_LIDENT])
       push_child(
         children,
         Some("name"),
@@ -589,7 +584,7 @@ fn parse_struct_field_item(state : ParserState) -> CstNode {
       push_child(
         children,
         Some("name"),
-        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT, TK_EXTEND]),
+        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT]),
       )
   }
   push_children(children, state.consume_trivia())
@@ -692,14 +687,14 @@ fn parse_struct_constructor(
   }
   push_children(children, state.consume_trivia())
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
         ()
       }
     _ => {
-      state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+      state.report_expected_tokens([TK_LIDENT])
       push_child(
         children,
         Some("name"),
@@ -793,7 +788,7 @@ fn parse_impl_method_item(state : ParserState) -> CstNode {
   }
   push_children(children, state.consume_trivia())
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -811,7 +806,7 @@ fn parse_impl_method_item(state : ParserState) -> CstNode {
       }
     }
     _ => {
-      state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+      state.report_expected_tokens([TK_LIDENT])
       push_child(
         children,
         Some("name"),
@@ -971,7 +966,7 @@ fn parse_using_name_item(state : ParserState) -> CstNode {
         ()
       }
     }
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("target"), name)
       } else {
@@ -983,7 +978,6 @@ fn parse_using_name_item(state : ParserState) -> CstNode {
         Some("target"),
         state.missing_token_node_with_expected(TK_LIDENT, [
           TK_LIDENT,
-          TK_EXTEND,
           TK_UIDENT,
           TK_TYPE,
           TK_TRAIT,

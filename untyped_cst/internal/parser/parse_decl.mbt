@@ -37,7 +37,6 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
       Some((tok, _, _)) if is_top_level_boundary(tok, depth) => done = true
       Some((tok, start, end)) if saw_core_keyword &&
         top_level_decl_can_start(tok) &&
-        !(phase is AwaitingLetPattern && tok is EXTEND) &&
         !(phase is AwaitingName && is_name_token(tok)) => {
         if state.suppress_next_top_level_recovery_report {
           state.suppress_next_top_level_recovery_report = false
@@ -186,9 +185,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         }
         push_children(children, state.consume_trivia())
         match state.peek() {
-          Some((LIDENT(_), _, _))
-          | Some((UIDENT(_), _, _))
-          | Some((EXTEND, _, _)) =>
+          Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) =>
             if state.consume_any() is Some(method_name) {
               push_child(children, Some("method"), method_name)
             } else {
@@ -213,8 +210,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         )
         accepts_params = false
       }
-      Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) if phase
-        is AwaitingLetPattern => {
+      Some((LIDENT(_), _, _)) if phase is AwaitingLetPattern => {
         let pat = parse_pattern_until(state, [
           TK_COLON,
           TK_EQUAL,
@@ -227,10 +223,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
           push_child(
             children,
             Some("pattern"),
-            state.missing_token_node_with_expected(TK_LIDENT, [
-              TK_LIDENT,
-              TK_EXTEND,
-            ]),
+            state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT]),
           )
         }
         phase = AwaitingEqual
@@ -278,10 +271,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         }
       }
       Some((found, start, end)) if phase is AwaitingLetPattern => {
-        state.report_expected_tokens_at(found, mk_loc(start, end), [
-          TK_LIDENT,
-          TK_EXTEND,
-        ])
+        state.report_expected_tokens_at(found, mk_loc(start, end), [TK_LIDENT])
         push_child(
           children,
           Some("pattern"),
@@ -659,7 +649,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         }
         push_children(children, state.consume_trivia())
         match state.peek() {
-          Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+          Some((LIDENT(_), _, _)) =>
             if state.consume_any() is Some(name) {
               push_child(children, Some("method"), name)
               phase = AwaitingParameters
@@ -667,7 +657,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
               ()
             }
           _ => {
-            state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+            state.report_expected_tokens([TK_LIDENT])
             push_child(
               children,
               Some("method"),

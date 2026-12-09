@@ -334,7 +334,7 @@ fn parse_expr_postfix_suffix(state : ParserState, lhs : CstNode) -> CstNode? {
         ()
       }
       match state.peek() {
-        Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+        Some((LIDENT(_), _, _)) =>
           if state.consume_any() is Some(field) {
             push_child(children, Some("token"), field)
             push_child(children, Some("field"), accessor_node_from_token(field))
@@ -343,10 +343,7 @@ fn parse_expr_postfix_suffix(state : ParserState, lhs : CstNode) -> CstNode? {
           }
         Some((found, start, end)) => {
           valid_field = false
-          state.report_expected_tokens_at(found, mk_loc(start, end), [
-            TK_LIDENT,
-            TK_EXTEND,
-          ])
+          state.report_expected_tokens_at(found, mk_loc(start, end), [TK_LIDENT])
           let scan = state.recover_until([TK_SEMI, TK_RBRACE])
           push_recovered_errors(children, scan.skipped, wrap=false)
         }
@@ -467,7 +464,7 @@ fn parse_coloncolon_suffix(state : ParserState, lhs : CstNode) -> CstNode {
   } else {
     let mut field_is_constructor = false
     match state.peek() {
-      Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+      Some((LIDENT(_), _, _)) =>
         if state.consume_any() is Some(name) {
           push_child(children, Some("field"), name)
         } else {

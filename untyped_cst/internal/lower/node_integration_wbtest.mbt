@@ -69,8 +69,8 @@ test "brace record pun is classified while parsing" {
 }
 
 ///|
-test "extend soft keyword keeps its accessor label" {
-  let source = "fn f(x : X) -> Unit { x..extend() }"
+test "ordinary identifier keeps its accessor label" {
+  let source = "fn f(x : X) -> Unit { x..value() }"
   let dot_applies : Array[CstNode] = []
   collect_kind(
     parse_structure(source).root,
@@ -85,5 +85,5 @@ test "extend soft keyword keeps its accessor label" {
   }
   @test.assert_eq(dot_applies.length(), 1)
   @test.assert_eq(field.kind is Accessor_Label, true)
-  @test.assert_eq(field.string_payload(), Some("extend"))
+  @test.assert_eq(field.string_payload(), Some("value"))
 }

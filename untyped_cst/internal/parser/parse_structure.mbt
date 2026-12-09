@@ -24,7 +24,7 @@ fn top_item_lookahead_after_visibility(
     _ => return offset
   }
   match state.peek(offset~) {
-    Some((LIDENT(_), _, _)) | Some((READONLY, _, _)) | Some((EXTEND, _, _)) => {
+    Some((LIDENT(_), _, _)) | Some((READONLY, _, _)) => {
       offset += 1
       match state.peek(offset~) {
         Some((RPAREN, _, _)) => offset += 1
@@ -226,7 +226,7 @@ fn parse_import_package_item(state : ParserState) -> CstNode {
 fn parse_extend_name_item(state : ParserState) -> CstNode {
   let children : Array[(String?, CstNode)] = []
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(target) {
         push_child(children, Some("target"), target)
       }
@@ -234,7 +234,7 @@ fn parse_extend_name_item(state : ParserState) -> CstNode {
       push_child(
         children,
         Some("target"),
-        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT, TK_EXTEND]),
+        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT]),
       )
   }
   push_children(children, state.consume_trivia())
@@ -242,7 +242,7 @@ fn parse_extend_name_item(state : ParserState) -> CstNode {
     push_child(children, Some("kw"), state.expect_token(TK_AS))
     push_children(children, state.consume_trivia())
     match state.peek() {
-      Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+      Some((LIDENT(_), _, _)) =>
         if state.consume_any() is Some(name) {
           push_child(children, Some("name"), name)
         }
@@ -250,10 +250,7 @@ fn parse_extend_name_item(state : ParserState) -> CstNode {
         push_child(
           children,
           Some("name"),
-          state.missing_token_node_with_expected(TK_LIDENT, [
-            TK_LIDENT,
-            TK_EXTEND,
-          ]),
+          state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT]),
         )
     }
   }
@@ -341,6 +338,10 @@ fn parse_import_decl(state : ParserState) -> CstNode {
 
 ///|
 fn parse_extend_decl(state : ParserState) -> CstNode {
+  let recovery_scope = state.push_recovery_scope(
+    top_level_decl_core_sync_tokens(),
+    depth_sensitive=true,
+  )
   let children : Array[(String?, CstNode)] = []
   parse_modern_decl_prefixes(
     state,
@@ -373,6 +374,7 @@ fn parse_extend_decl(state : ParserState) -> CstNode {
       sep_kind=TK_COMMA,
     ),
   )
+  state.pop_recovery_scope(recovery_scope)
   state.construct_from_children(
     fn(loc, source_span, children) {
       let entries = declaration_children(children)

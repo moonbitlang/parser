@@ -1,3 +1,4 @@
+parse_test_array_pattern_dotdot_variants
 parse_test_augmented
 parse_test_bytes_interp_template_writing
 parse_test_conditional_template_writing_ambiguous

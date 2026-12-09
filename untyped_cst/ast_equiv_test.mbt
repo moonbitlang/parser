@@ -679,13 +679,13 @@ test "annotated let constraint location excludes statement syntax" {
 }
 
 ///|
-test "soft keyword extend in function binder positions is AST equivalent" {
+test "extend in function binder positions is rejected" {
   let cases = [
     "fn main { fn extend() {} }", "fn main { async fn extend() {} }", "fn main { letrec extend = fn() {} }",
     "fn main { letrec f = fn() {} and extend = fn() {} }", "fn T::extend() {}",
   ]
   for source in cases {
-    assert_ast_equiv(source)
+    assert_all_parsers_reject(source)
   }
 }
 
@@ -1105,6 +1105,9 @@ fn handrolled_cst_snapshot_requires_isolated_check(path : String) -> Bool {
   match path {
     // The reference handrolled parser itself aborts on this fixture.
     "pipeline_test_functional_loop4.mbt" => true
+    // This historical file contains many independent hard-keyword errors.
+    // Check rejection and source retention separately from diagnostic equality.
+    "parse_test_extend_soft_keyword.mbt" => true
     _ => false
   }
 }
@@ -1161,20 +1164,31 @@ test "handrolled/CST equivalence across all parser snapshots" {
 }
 
 ///|
+test "historical extend identifiers are rejected and retain their complete CST source" {
+  let source = read_snapshot("parse_test_extend_soft_keyword.mbt")
+  assert_all_parsers_reject(source)
+  let parsed = @untyped_cst.parse_structure(source)
+  boundary_assert_source(parsed.root(), source)
+  let (impls, reports) = parsed.to_impls()
+  @test.assert_eq(impls.is_empty(), true)
+  @test.assert_eq(reports.is_empty(), false)
+}
+
+///|
 test "semantic CST migration regression snapshots" {
   let snapshots = [
     "parse_test_uminus.mbt", "pipeline_test_defer.mbt", "pipeline_test_dlist.mbt",
     "parse_test_postfix_label.mbt", "parse_test_regex_match_expr.mbt", "parse_test_ffi_multiline_stub.mbt",
     "pipeline_test_labelled_constr.mbt", "pipeline_test_match_multi_arg.mbt", "parse_test_brace_grouped_ident.mbt",
-    "parse_test_extend_soft_keyword.mbt", "parse_test_labelled_while_expr.mbt", "pipeline_test_constr_mut_field.mbt",
-    "pipeline_test_foreach_break_label.mbt", "pipeline_test_label_loop_foreach2.mbt",
-    "pipeline_test_label_loop_foreach3.mbt", "parse_test_no_trailing_newline_extern.mbt",
-    "parse_test_lexmatch_pattern_sequence_semicolon_and_regex.mbt", "parse_test_map_pattern.mbt",
-    "parse_test_pattern_tuple.mbt", "parse_test_map_pattern_more_coverage.mbt", "parse_test_array_pattern_dotdot_variants.mbt",
-    "parse_test_brace_pattern_record_kind_unexpected.mbt", "parse_test_brace_pattern_unknown_kind_unexpected.mbt",
-    "parse_test_trait.mbt", "pipeline_test_async_join2.mbt", "pipeline_test_guard_is.mbt",
-    "pipeline_test_empty_json.mbt", "pipeline_test_nested_map.mbt", "pipeline_test_map_pattern.mbt",
-    "pipeline_test_json_pattern.mbt", "pipeline_test_map_pattern2.mbt", "parse_test_map_literal_with_bytes.mbt",
+    "parse_test_labelled_while_expr.mbt", "pipeline_test_constr_mut_field.mbt", "pipeline_test_foreach_break_label.mbt",
+    "pipeline_test_label_loop_foreach2.mbt", "pipeline_test_label_loop_foreach3.mbt",
+    "parse_test_no_trailing_newline_extern.mbt", "parse_test_lexmatch_pattern_sequence_semicolon_and_regex.mbt",
+    "parse_test_map_pattern.mbt", "parse_test_pattern_tuple.mbt", "parse_test_map_pattern_more_coverage.mbt",
+    "parse_test_array_pattern_dotdot_variants.mbt", "parse_test_brace_pattern_record_kind_unexpected.mbt",
+    "parse_test_brace_pattern_unknown_kind_unexpected.mbt", "parse_test_trait.mbt",
+    "pipeline_test_async_join2.mbt", "pipeline_test_guard_is.mbt", "pipeline_test_empty_json.mbt",
+    "pipeline_test_nested_map.mbt", "pipeline_test_map_pattern.mbt", "pipeline_test_json_pattern.mbt",
+    "pipeline_test_map_pattern2.mbt", "parse_test_map_literal_with_bytes.mbt",
   ]
   for snapshot in snapshots {
     assert_handrolled_cst_structure_equiv(snapshot, read_snapshot(snapshot))

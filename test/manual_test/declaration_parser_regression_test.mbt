@@ -130,7 +130,7 @@ test "extenum owner forms preserve bare versus body shape across parsers" {
 }
 
 ///|
-test "extenum qualification declare types and extend binders align" {
+test "extenum qualification declare types and value binders align" {
   expect_rejected("extenum @pkg.E", "qualified_bare_extenum.mbt")
   expect_rejected("extenum @pkg.E { A }", "qualified_body_extenum.mbt")
   expect_accepted(
@@ -138,9 +138,9 @@ test "extenum qualification declare types and extend binders align" {
   )
   for
     source in [
-      "declare type S", "declare type E[A]", "let extend = 1", "declare let extend : Int",
+      "declare type S", "declare type E[A]", "let value = 1", "declare let value : Int",
     ] {
-    expect_accepted(source, "declare_and_extend_alignment.mbt")
+    expect_accepted(source, "declare_and_value_alignment.mbt")
   }
   for
     source in [

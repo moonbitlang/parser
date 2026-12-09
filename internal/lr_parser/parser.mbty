@@ -332,7 +332,6 @@ optional_type_parameters_no_constraints -> List[TypeDeclBinder]
 
 %inline lident_string -> String
   : LIDENT { $1 }
-  | "extend" { "extend" }
   ;
 
 luident -> String
@@ -2266,7 +2265,6 @@ array_sub_pattern -> ArrayPattern
 dotdot_binder -> DotDotBinder
   : ".." binder { Binder($2) }
   | ".." "_" { Underscore }
-  | ".." "as" binder { BinderAs($3) }
   | ".." { NoBinder }
   ;
 

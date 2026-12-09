@@ -668,7 +668,7 @@ test "pattern grammar cases produce pattern nodes" {
     ("fn f() { let Ty::@pkg.Constr = value; () }", "Ty::@pkg.Constr"),
     ("fn f() { let C(x=pat, y~, ..) = value; () }", "C(x=pat, y~, ..)"),
     ("fn f() { let ['c', .. b,] = value; () }", "['c', .. b,]"),
-    ("fn f() { let [.. as rest] = value; () }", "[.. as rest]"),
+    ("fn f() { let [.. rest] = value; () }", "[.. rest]"),
     ("fn f() { let [.. _] = value; () }", "[.. _]"),
     ("fn f() { let [.. \"lit\"] = value; () }", "[.. \"lit\"]"),
     ("fn f() { let [.. b\"lit\"] = value; () }", "[.. b\"lit\"]"),
@@ -759,10 +759,10 @@ test "parenthesized expression type annotation accepts optional type marker" {
 ///|
 test "optional argument forwarding in call list parses without diagnostics" {
   let sources = [
-    "f(label~)", "f(label?, other?=value)", "extend(extend?, extend?=value)",
+    "f(label~)", "f(label?, other?=value)", "g(option?, option?=value)",
   ]
   let argument_texts = [
-    "(label~)", "(label?, other?=value)", "(extend?, extend?=value)",
+    "(label~)", "(label?, other?=value)", "(option?, option?=value)",
   ]
   for i, source in sources {
     let result = @untyped_cst.parse_expression(source)

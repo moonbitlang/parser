@@ -54,7 +54,6 @@ fn parse_required_binder(
   push_children(children, state.consume_trivia())
   let name = match state.peek() {
     Some((LIDENT(_), _, _)) => state.expect_token(TK_LIDENT)
-    Some((EXTEND, _, _)) => state.expect_token(TK_EXTEND)
     Some((UIDENT(name), start, end)) => {
       state.report(
         mk_loc(start, end),
@@ -62,8 +61,7 @@ fn parse_required_binder(
       )
       state.expect_token(TK_UIDENT)
     }
-    _ =>
-      state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT, TK_EXTEND])
+    _ => state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT])
   }
   push_child(children, Some("name"), name)
 }

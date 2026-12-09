@@ -17,7 +17,7 @@ test "literals patterns and control expressions preserve ASTs" {
       "fn f() { while true { while true {} nobreak { break } } }", "fn f() { while true { label~: while true {} nobreak { continue } } }",
       "fn f() { while true { defer (while true { break }); continue } }", "fn f() { while true { [for x in xs => (while true { break })]; continue } }",
       "fn f(x) { while true { match x { (0 with v = (while true { break })) | 1 => (); _ => () }; break } }",
-      "using @pkg { value, CONST, type Type, trait Trait, extend }", "extend Type with Trait::{method as renamed}",
+      "using @pkg { value, CONST, type Type, trait Trait, other }", "extend Type with Trait::{method as renamed}",
       "fn f() { try g() catch { _ => () } noraise { _ => () } }",
     ] {
     let (_, reports) = @parser.parse_string(source)

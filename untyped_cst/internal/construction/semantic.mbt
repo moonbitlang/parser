@@ -439,21 +439,6 @@ fn lexical_name_node_from_token(
         ),
       )
     }
-    EXTEND =>
-      Some(
-        scalar_node(
-          fn(loc, source_span, children) {
-            let value = match payload_from_children(children) {
-              Some(String(value)) => value
-              _ => ""
-            }
-            @node.CstNode::name_identifier(value~, loc~, source_span~)
-          },
-          loc,
-          source_span,
-          String("extend"),
-        ),
-      )
     UNDERSCORE =>
       Some(
         scalar_node(

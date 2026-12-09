@@ -205,7 +205,6 @@ pub fn required_pattern_start_tokens() -> Array[TokenKind] {
     TK_STRING,
     TK_UNDERSCORE,
     TK_LIDENT,
-    TK_EXTEND,
     TK_PACKAGE_NAME,
     TK_UIDENT,
     TK_AMPER,

@@ -476,10 +476,6 @@ test "helper enum semantics are explicit CST children" {
       "match xs { [ ..rest ] => rest }",
       fn(kind) { kind is DotDotBinder_Binder },
     ),
-    (
-      "match xs { [ .. as rest ] => rest }",
-      fn(kind) { kind is DotDotBinder_BinderAs },
-    ),
   ]
   for case in rest_cases {
     let (source, pred) = case

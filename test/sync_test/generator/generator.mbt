@@ -21,10 +21,15 @@ pub fn gen_test_for_parser(
 
 ///|
 pub fn gen_test_for_lexer(name : String) -> String {
+  gen_lexer_case(name, "lexer_test(t)")
+}
+
+///|
+fn gen_lexer_case(name : String, call : String) -> String {
   (
     $|///|
     $|test "lexing \{name}" (t : @test.Test) {
-    $|  lexer_test(t)
+    $|  \{call}
     $|}
   )
 }
@@ -55,6 +60,11 @@ fn generate(mode~ : Mode) -> Unit {
       .to_array()
     let syntax_only = @fs.read_file_to_string(
         root + "/syntax-only-fixtures.txt",
+      )
+      .split("\n")
+      .to_array()
+    let lexer_rejected = @fs.read_file_to_string(
+        root + "/lexer-rejected-fixtures.txt",
       )
       .split("\n")
       .to_array()
@@ -106,7 +116,16 @@ fn generate(mode~ : Mode) -> Unit {
               ),
             )
           Lexer =>
-            gen_test_for_lexer(name.split(".").head().unwrap().to_owned())
+            if lexer_rejected.contains(
+                name.split(".").head().unwrap().to_owned(),
+              ) {
+              gen_lexer_case(
+                name.split(".").head().unwrap().to_owned(),
+                "lexer_rejected_test(t)",
+              )
+            } else {
+              gen_test_for_lexer(name.split(".").head().unwrap().to_owned())
+            }
         },
       )
       .write_string("\n\n")

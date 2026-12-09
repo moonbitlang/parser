@@ -570,7 +570,7 @@ fn preserve_decl_after_missing_body(state : ParserState) -> Bool {
   }
   let named_fn = match
     (state.peek_nth_significant(offset), state.peek_nth_significant(offset + 1)) {
-    (Some((FN, _, _)), Some((LIDENT(_) | EXTEND, _, _))) => true
+    (Some((FN, _, _)), Some((LIDENT(_), _, _))) => true
     _ => false
   }
   if named_fn {

@@ -162,6 +162,16 @@ fn @test.Test::run(t : Self) -> Unit raise Error {
 
 ///|
 fn lexer_test(t : @test.Test) -> Unit raise Error {
+  compare_lexer(t, rejected=false)
+}
+
+///|
+fn lexer_rejected_test(t : @test.Test) -> Unit raise Error {
+  compare_lexer(t, rejected=true)
+}
+
+///|
+fn compare_lexer(t : @test.Test, rejected~ : Bool) -> Unit raise Error {
   let name = match t.name() {
     ['l', 'e', 'x', 'i', 'n', 'g', ' ', .. rest] => rest.to_owned()
     otherwise => fail("wrong test label: \{otherwise}")
@@ -188,7 +198,9 @@ fn lexer_test(t : @test.Test) -> Unit raise Error {
       _ => true
     }
   })
-  if errors.length() > 0 {
+  if rejected {
+    assert_false(errors.is_empty(), msg="expected lexical rejection: " + name)
+  } else if errors.length() > 0 {
     let errors = errors.map(triple => {
       (triple.0, triple.1, Show::to_string(triple.2))
     })

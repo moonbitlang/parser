@@ -5341,6 +5341,11 @@ test "pipeline_test_let_var" (t : @test.Test) {
 }
 
 ///|
+test "parse_test_array_pattern_dotdot_variants" (t : @test.Test) {
+  deprecated_test(t)
+}
+
+///|
 test "parse_test_using" (t : @test.Test) {
   deprecated_test(t)
 }

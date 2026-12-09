@@ -331,7 +331,7 @@ fn invalid_arrow_parameter_expr(node : CstNode) -> CstNode? {
   match node.kind {
     Expr_Ident =>
       match node.children_with_label("name") {
-        [{ kind: Syntax_Token(TK_LIDENT | TK_EXTEND), .. }] => None
+        [{ kind: Syntax_Token(TK_LIDENT), .. }] => None
         _ => Some(node)
       }
     Expr_Hole =>

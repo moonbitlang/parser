@@ -14,6 +14,7 @@ import {
 import {
   "moonbitlang/parser",
   "moonbitlang/parser/handrolled_parser",
+  "moonbitlang/parser/yacc_parser",
   "moonbitlang/lexer",
   "moonbitlang/core/json",
   "moonbitlang/core/test",
