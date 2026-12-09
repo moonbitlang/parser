@@ -1,5 +1,5 @@
 ///|
-test "extend declarations accept line breaks after the soft keyword" {
+test "extend declarations accept line breaks after the keyword" {
   for
     prefix in [
       "", "pub ", "#deprecated\npub ", "fn previous() {}\n", "let previous = 1\n",
@@ -18,14 +18,14 @@ test "extend declarations accept line breaks after the soft keyword" {
 }
 
 ///|
-test "extend identifiers keep statement separators" {
+test "extend identifiers are rejected in statement positions" {
   for
     source in [
       "let extend = 1\nlet x = extend\nlet y = 2", "fn extend(extend : Int) { extend\nnext() }",
       "fn T::extend(self : T) { self.extend()\nnext() }", "fn f() { let extend = 1\nextend\nnext() }",
       "fn f(extend : Int) { let xs = [extend\n]; xs }",
     ] {
-    assert_ast_equiv(source, label=source)
+    assert_all_parsers_reject(source)
   }
   assert_all_parsers_reject("extend;\nT with Trait::{f}")
 }

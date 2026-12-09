@@ -152,9 +152,6 @@ fn lower_template_writing_expr(node : CstNode) -> @syntax.Expr {
       .first_child_with_label("template")
       .map(lower_expr)
       .unwrap_or(lower_hole_expr(node.loc)),
-    is_conditional=node
-      .bool_marker_value(fn(kind) { kind is Flag_Conditional })
-      .unwrap_or(false),
     loc=node.loc,
   )
 }

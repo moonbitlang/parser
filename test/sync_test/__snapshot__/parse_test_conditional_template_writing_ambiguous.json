@@ -15,7 +15,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -127,8 +126,7 @@
                             }
                           }
                         }
-                      },
-                      "is_conditional": false
+                      }
                     }
                   }
                 }
@@ -213,8 +211,7 @@
                                 }
                               }
                             }
-                          },
-                          "is_conditional": true
+                          }
                         }
                       }
                     }
@@ -280,8 +277,7 @@
                                     }
                                   }
                                 }
-                              },
-                              "is_conditional": false
+                              }
                             }
                           },
                           "rhs": {
@@ -366,8 +362,7 @@
                                         }
                                       }
                                     }
-                                  },
-                                  "is_conditional": true
+                                  }
                                 }
                               },
                               "rhs": {

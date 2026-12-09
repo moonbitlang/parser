@@ -113,7 +113,6 @@ fn parse_argument_item(state : ParserState) -> CstNode {
 fn ParserState::current_argument_starts_labelled(self : ParserState) -> Bool {
   match (self.peek_significant(), self.peek_nth_significant(1)) {
     (Some((LIDENT(_), _, _)), Some((EQUAL, _, _)))
-    | (Some((EXTEND, _, _)), Some((EQUAL, _, _)))
     | (Some((UIDENT(_), _, _)), Some((EQUAL, _, _)))
     | (Some((POST_LABEL(_), _, _)), Some((EQUAL, _, _)))
     | (Some((POST_LABEL(_), _, _)), Some((COMMA, _, _)))
@@ -131,7 +130,6 @@ fn ParserState::current_argument_starts_optional_forwarding(
 ) -> Bool {
   match (self.peek_significant(), self.peek_nth_significant(1)) {
     (Some((LIDENT(_), _, _)), Some((QUESTION, _, _)))
-    | (Some((EXTEND, _, _)), Some((QUESTION, _, _)))
     | (Some((UIDENT(_), _, _)), Some((QUESTION, _, _))) => true
     _ => false
   }

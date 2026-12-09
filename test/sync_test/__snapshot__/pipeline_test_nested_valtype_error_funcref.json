@@ -142,12 +142,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -295,12 +290,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -406,12 +396,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -432,7 +417,6 @@
               "name": "make_nested_error_value"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1177,7 +1161,6 @@
                 "loc": null,
                 "children": {}
               },
-              "has_error": null,
               "is_async": null
             }
           }
@@ -1214,7 +1197,6 @@
               "name": "nested_error_total"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1675,7 +1657,6 @@
                       }
                     ]
                   },
-                  "catch_all": false,
                   "try_else": {
                     "kind": "Expr::Try::CaseList",
                     "loc": null,
@@ -1807,7 +1788,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

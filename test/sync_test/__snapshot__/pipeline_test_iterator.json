@@ -34,7 +34,6 @@
                       "name": "next"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -191,7 +190,6 @@
               "name": "for_"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -886,12 +884,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -912,7 +905,6 @@
               "name": "range"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1183,7 +1175,6 @@
           "name": "next"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -1825,12 +1816,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -1884,7 +1870,6 @@
           "name": "next"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -2445,7 +2430,6 @@
               "name": "iter"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2665,7 +2649,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -2934,7 +2917,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -3278,7 +3260,6 @@
                                     "loc": null,
                                     "children": {}
                                   },
-                                  "has_error": null,
                                   "is_async": null
                                 }
                               }

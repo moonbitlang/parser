@@ -858,15 +858,10 @@ pub fn CstNode::expr_try_operator(
   source_span~ : (Int32, Int32),
   kw~ : CstNode,
   body~ : CstNode,
-  try_operator_kind? : CstNode,
 ) -> CstNode {
   let children : Array[(String?, CstNode)] = []
   children.push((Some("kw"), kw))
   children.push((Some("body"), body))
-  match try_operator_kind {
-    Some(child) => children.push((Some("try_operator_kind"), child))
-    None => ()
-  }
   node(Expr_TryOperator, loc, source_span, children)
 }
 
@@ -1061,16 +1056,11 @@ pub fn CstNode::expr_template_writing(
   expr~ : CstNode,
   op~ : CstNode,
   template~ : CstNode,
-  conditional? : CstNode,
 ) -> CstNode {
   let children : Array[(String?, CstNode)] = []
   children.push((Some("expr"), expr))
   children.push((Some("op"), op))
   children.push((Some("template"), template))
-  match conditional {
-    Some(child) => children.push((Some("conditional"), child))
-    None => ()
-  }
   node(Expr_TemplateWriting, loc, source_span, children)
 }
 

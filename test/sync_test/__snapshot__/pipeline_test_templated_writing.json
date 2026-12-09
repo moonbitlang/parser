@@ -60,12 +60,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -99,7 +94,6 @@
               "name": "write_string_interpolation"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -441,7 +435,6 @@
               "name": "write_string"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -722,12 +715,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -761,7 +749,6 @@
               "name": "write_string_interpolation"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1267,7 +1254,6 @@
               "name": "write_string"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1737,12 +1723,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -1833,12 +1814,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -1872,7 +1848,6 @@
               "name": "Sql"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2101,7 +2076,6 @@
               "name": "write_string_interpolation"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2433,7 +2407,6 @@
               "name": "write_string"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2688,7 +2661,6 @@
               "name": "write_end"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2862,7 +2834,6 @@
               "name": "consume_sql"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3040,7 +3011,6 @@
               "name": "get_builder"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3176,7 +3146,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -3433,8 +3402,7 @@
                                     ]
                                   }
                                 }
-                              },
-                              "is_conditional": false
+                              }
                             }
                           },
                           {
@@ -3525,8 +3493,7 @@
                                     ]
                                   }
                                 }
-                              },
-                              "is_conditional": false
+                              }
                             }
                           },
                           {
@@ -3653,8 +3620,7 @@
                                     ]
                                   }
                                 }
-                              },
-                              "is_conditional": false
+                              }
                             }
                           },
                           {
@@ -3698,8 +3664,7 @@
                                     ]
                                   }
                                 }
-                              },
-                              "is_conditional": false
+                              }
                             }
                           },
                           {
@@ -3925,8 +3890,7 @@
                                             }
                                           }
                                         }
-                                      },
-                                      "is_conditional": false
+                                      }
                                     }
                                   },
                                   {
@@ -3977,8 +3941,7 @@
                                             ]
                                           }
                                         }
-                                      },
-                                      "is_conditional": false
+                                      }
                                     }
                                   },
                                   {
@@ -4206,8 +4169,7 @@
                                                     ]
                                                   }
                                                 }
-                                              },
-                                              "is_conditional": false
+                                              }
                                             }
                                           },
                                           {
@@ -4410,8 +4372,7 @@
                                                             ]
                                                           }
                                                         }
-                                                      },
-                                                      "is_conditional": false
+                                                      }
                                                     }
                                                   },
                                                   {
@@ -4636,8 +4597,7 @@
                                                                     }
                                                                   }
                                                                 }
-                                                              },
-                                                              "is_conditional": false
+                                                              }
                                                             }
                                                           },
                                                           {
@@ -4901,8 +4861,7 @@
                                                                             }
                                                                           }
                                                                         }
-                                                                      },
-                                                                      "is_conditional": false
+                                                                      }
                                                                     }
                                                                   },
                                                                   {
@@ -5136,8 +5095,7 @@
                                                                                     }
                                                                                   }
                                                                                 }
-                                                                              },
-                                                                              "is_conditional": false
+                                                                              }
                                                                             }
                                                                           },
                                                                           {
@@ -5363,8 +5321,7 @@
                                                                                             ]
                                                                                           }
                                                                                         }
-                                                                                      },
-                                                                                      "is_conditional": false
+                                                                                      }
                                                                                     }
                                                                                   }
                                                                                 ]

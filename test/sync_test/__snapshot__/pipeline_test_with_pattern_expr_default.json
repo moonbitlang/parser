@@ -15,7 +15,6 @@
               "name": "lazy_enclosing_default"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -681,7 +680,6 @@
               "name": "shadowed_local_default"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1269,12 +1267,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -1295,7 +1288,6 @@
               "name": "duplicated_binder_rich_default"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2065,7 +2057,6 @@
                                                                     "loc": null,
                                                                     "children": {}
                                                                   },
-                                                                  "has_error": null,
                                                                   "is_async": null
                                                                 }
                                                               },
@@ -2548,7 +2539,6 @@
               "name": "ordered_defaults"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3497,7 +3487,6 @@
               "name": "default_in_let"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4318,7 +4307,6 @@
               "name": "default_in_is"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4715,7 +4703,6 @@
               "name": "handled_error_in_default"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5203,7 +5190,6 @@
                                                   }
                                                 ]
                                               },
-                                              "catch_all": false,
                                               "try_else": null,
                                               "has_try": false
                                             }
@@ -5301,7 +5287,6 @@
               "name": "nested_for_in_duplicated_default"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5974,7 +5959,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

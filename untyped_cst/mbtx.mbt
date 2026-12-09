@@ -27,6 +27,6 @@ pub fn parse_mbtx(
     diagnostics.append(config.diagnostics.errors)
     diagnostics.append(config.diagnostics.warnings)
   }
-  diagnostics.append(parsed.diagnostics)
+  diagnostics.append(body.diagnostics_array())
   { header, body, diagnostics, }
 }

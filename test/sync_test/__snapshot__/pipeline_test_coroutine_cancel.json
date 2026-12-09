@@ -15,7 +15,6 @@
               "name": "suspend_with_error"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -367,7 +366,6 @@
               "name": "run_async"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -540,12 +538,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -746,12 +739,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -1021,12 +1009,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -1060,7 +1043,6 @@
               "name": "new"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1337,7 +1319,6 @@
               "name": "run_all"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2267,7 +2248,6 @@
               "name": "spawn"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2841,7 +2821,6 @@
                                                           }
                                                         ]
                                                       },
-                                                      "catch_all": false,
                                                       "try_else": null,
                                                       "has_try": true
                                                     }
@@ -2865,7 +2844,6 @@
                                                 "loc": null,
                                                 "children": {}
                                               },
-                                              "has_error": null,
                                               "is_async": null
                                             }
                                           }
@@ -2894,7 +2872,6 @@
                             "loc": null,
                             "children": {}
                           },
-                          "has_error": null,
                           "is_async": null
                         }
                       },
@@ -2952,7 +2929,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           },
@@ -3150,7 +3126,6 @@
               "name": "suspend"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -3500,7 +3475,6 @@
                                                                 "loc": null,
                                                                 "children": {}
                                                               },
-                                                              "has_error": null,
                                                               "is_async": null
                                                             }
                                                           }
@@ -3575,7 +3549,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           }
@@ -3612,7 +3585,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -4354,7 +4326,6 @@
                               }
                             ]
                           },
-                          "catch_all": false,
                           "try_else": null,
                           "has_try": true
                         }
@@ -4394,7 +4365,6 @@
                         "loc": null,
                         "children": {}
                       },
-                      "has_error": null,
                       "is_async": {
                         "kind": "Async",
                         "loc": null,
@@ -4681,7 +4651,6 @@
                                                         "loc": null,
                                                         "children": {}
                                                       },
-                                                      "has_error": null,
                                                       "is_async": null
                                                     }
                                                   }
@@ -4735,7 +4704,6 @@
               "name": "to_result"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5104,7 +5072,6 @@
                   }
                 ]
               },
-              "catch_all": false,
               "try_else": {
                 "kind": "Expr::Try::CaseList",
                 "loc": null,

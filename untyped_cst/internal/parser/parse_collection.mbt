@@ -9,9 +9,7 @@ fn brace_starts_record_expr(
     match state.peek(offset~) {
       Some((COMMENT(_), _, _)) | Some((NEWLINE, _, _)) => offset += 1
       Some((DOTDOT, _, _)) => return true
-      Some((LIDENT(_), _, _))
-      | Some((UIDENT(_), _, _))
-      | Some((EXTEND, _, _)) => {
+      Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) => {
         offset += 1
         let mut after_name = false
         while !after_name {
@@ -161,10 +159,7 @@ fn parse_record_field_list(state : ParserState) -> CstNode {
         match item.kind {
           Field_RecordSpread if item_index > 0 =>
             if item.first_child_with_label("op") is Some(op) {
-              state.report_expected_tokens_at(DOTDOT, op.loc, [
-                TK_LIDENT,
-                TK_EXTEND,
-              ])
+              state.report_expected_tokens_at(DOTDOT, op.loc, [TK_LIDENT])
             }
           _ => ()
         }
@@ -406,7 +401,6 @@ fn parse_record_field_item(state : ParserState) -> CstNode {
   } else {
     match state.peek() {
       Some((LIDENT(_), _, _))
-      | Some((EXTEND, _, _))
       | Some((UIDENT(_), _, _))
       | Some((STRING(_), _, _)) =>
         if state.consume_any() is Some(name) {

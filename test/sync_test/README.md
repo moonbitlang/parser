@@ -36,14 +36,31 @@ moon test test/sync_test
 The generator discovers `.mbt` and `.mbtx` sources without rewriting snapshots.
 Commit the updated snapshots and test runners together.
 
+## Fixture lists
+
+- `rejected-fixtures.txt` requires all three parsers to report errors. Keep
+  token comparisons enabled and test the replacement syntax separately.
+- `lexer-rejected-fixtures.txt` requires at least one lexical error. The lexer
+  tests still compare every token and span. All other fixtures must produce
+  zero lexical errors.
+- `syntax-only-fixtures.txt` requires successful parsing and equivalent ASTs,
+  including locations. These tests make no claims about type checking or
+  contextual validity.
+
+`parse_test_escape` is syntax-only. Preserve the original escape spellings and
+positions for downstream deprecation checks. Keep `parse_test_using` and
+`parse_test_array_pattern_dotdot_variants` in the rejection list because they
+also contain mismatched alias names and repeated rest patterns, respectively.
+
 ## Snapshot conventions
 
-Token snapshots retain the historical `STAR` → `["INFIX3", "*"]` compatibility
-normalization. When refreshing AST snapshots, restore the redundant singleton
-`TryOperatorKind::Exclamation` field that upstream removed, preserving this
-library's existing public JSON schema and older snapshots. These are explicit
-schema adapters; neither changes source syntax or parser diagnostics.
+Token comparisons normalize `STAR` to `["INFIX3", "*"]`. AST snapshots omit
+derivation fields, extensible-enum payloads, conditional template flags, the
+singleton try-operator kind and obsolete `has_error` and `catch_all` fields.
 
+- `parse_test_extend_soft_keyword` keeps its original source and AST snapshot.
+  Its updated token snapshot reflects the `EXTEND` token and the illegal
+  trailing `~` in `extend~`.
 - `parse_test_statement_attributes.mbtx` replaces `var` with `let mut`. Both
   snapshots use the adapted source. It has no frontmatter, so exporting it
   through a temporary `.mbt` file preserves body positions.

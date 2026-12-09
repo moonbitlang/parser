@@ -239,79 +239,11 @@ test "docstrings are consumed once and ordinary EOF comments survive" {
 }
 
 ///|
-test "extenum extensions keep generic parameters and derives" {
+test "extenum extensions keep generic parameters" {
   let formatted = assert_safe_format(
-    "pub extenum @pkg.Event[T] += { Added(T) } derive(Eq)",
+    "pub extenum @pkg.Event[T] += { Added(T) }",
   )
   assert_true(formatted.contains("@pkg.Event[T] +="))
-  assert_true(formatted.contains("derive(Eq)"))
-}
-
-///|
-test "deprecated extenum bodies migrate without losing declaration metadata" {
-  let source =
-    #|/// event docs
-    #|#deprecated
-    #|declare pub(all) extenum Event[T] {
-    #|  // constructor comment
-    #|  /// created docs
-    #|  Created(T)
-    #|} derive(Eq)
-  let formatted = assert_safe_format(source)
-  assert_true(formatted.contains("declare pub extenum Event[T]"))
-  assert_true(formatted.contains("pub(all) extenum Event[T] +="))
-  assert_eq(formatted.split("/// event docs").count(), 2)
-  assert_eq(formatted.split("// constructor comment").count(), 2)
-  assert_eq(formatted.split("#deprecated").count(), 3)
-  assert_eq(formatted.split("derive(Eq)").count(), 2)
-  assert_eq(formatted.split("declare").count(), 2)
-
-  let ast_source =
-    #|/// event docs
-    #|#deprecated
-    #|declare pub(all) extenum Event[T] {
-    #|  /// created docs
-    #|  Created(T)
-    #|} derive(Eq)
-  let (impls, reports, _) = parse(ast_source)
-  assert_true(reports.is_empty())
-  assert_eq(impls_to_string(impls).trim_end(), format(ast_source).trim_end())
-}
-
-///|
-test "deprecated empty extenum bodies retain an empty extension" {
-  let formatted = assert_safe_format("extenum Empty {}")
-  assert_true(formatted.contains("extenum Empty\n\nextenum Empty += {"))
-  assert_eq(format(formatted, block_line=false), formatted)
-}
-
-///|
-test "bare pub all extenum declarations normalize to pub" {
-  let formatted = assert_safe_format("pub(all) extenum Event[T]")
-  assert_true(formatted.contains("pub extenum Event[T]"))
-  assert_false(formatted.contains("pub(all)"))
-}
-
-///|
-test "extenum migration is the formatter semantic contract" {
-  let legacy = "#deprecated\npub(all) extenum E[T] { A(T) } derive(Eq)"
-  let migrated = "#deprecated\npub extenum E[T]\n\n#deprecated\npub(all) extenum E[T] += { A(T) } derive(Eq)"
-  assert_true(semantically_equivalent(legacy, migrated))
-  assert_false(
-    semantically_equivalent(
-      legacy, "#deprecated\npub extenum E[U]\n\n#deprecated\npub(all) extenum E[U] += { A(U) } derive(Eq)",
-    ),
-  )
-  assert_false(
-    semantically_equivalent(
-      legacy, "#deprecated\npub extenum E[T]\n\n#deprecated\npub(all) extenum E[T] += { B(T) } derive(Eq)",
-    ),
-  )
-  assert_false(
-    semantically_equivalent(
-      legacy, "pub extenum E[T]\n\npub(all) extenum E[T] += { A(T) } derive(Eq)",
-    ),
-  )
 }
 
 ///|
@@ -419,10 +351,8 @@ test "checkpoint mapper covers imports using traits and deriving" {
     #| // before method
     #| add(Self, Self) -> Self // method end
     #|}
-    #|struct S { value : Int } derive( // derive open
-    #| Show, // derived trait
-    #| Json,
-    #|)
+    #|#derive(Show, Json)
+    #|struct S { value : Int }
   let formatted = assert_safe_format(source)
   if formatted == source {
     fail("commented declaration containers unexpectedly fell back unchanged")
@@ -430,7 +360,7 @@ test "checkpoint mapper covers imports using traits and deriving" {
   for
     comment in [
       "// import open", "// imported package", "// using open", "// using item",
-      "// trait open", "// before method", "// method end", "// derive open", "// derived trait",
+      "// trait open", "// before method", "// method end",
     ] {
     if !formatted.contains(comment) {
       fail("declaration comment was lost (`\{comment}`):\n\{formatted}")
@@ -470,5 +400,19 @@ test "checkpoint mapper covers indexes slices and constraints" {
     if !formatted.contains(comment) {
       fail("expression comment was lost (`\{comment}`):\n\{formatted}")
     }
+  }
+}
+
+///|
+test "reviewed modern replacements preserve semantics and formatting" {
+  for
+    source in [
+      "using @pkg{value,CONST,type Type,trait Trait}", "extend T with Trait::{f as renamed}",
+      "let x=\"\\u{1f600}\\\\uD83D\"", "let text=(\n$|raw quotes \" and /; \\{\"\\n\"}\n)",
+      "fn f(x){match x{[u7be(v),i16le(w),..]=>v;_=>0}}", "fn f(x){x is ((0 with v=1)|1);x is 9>=.._}",
+      "fn f(){outer~:while true{while true{break};continue outer~}}", "fn f(){while true{transparent~~:{continue}}}",
+      "fn f(){consume((a,b)=>{while true{continue}})}",
+    ] {
+    ignore(assert_safe_format(source))
   }
 }

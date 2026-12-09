@@ -64,7 +64,7 @@ test "loc parity for brace group and empty fn params" {
 
 ///|
 let grouped_pattern_loc_regression_source =
-  #| fn grouped_patterns {
+  #| fn grouped_patterns() {
   #|   let (a, b) = (1, 2)
   #|   let ((a, b)) = (1, 2)
   #|   let (x : Int) = 1

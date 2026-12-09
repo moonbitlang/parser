@@ -132,7 +132,7 @@ priv enum DeclExpectation {
 ///|
 fn decl_name_expectation(kind : TopItemKind) -> Array[TokenKind] {
   match kind {
-    Function => [TK_LIDENT, TK_EXTEND, TK_PACKAGE_NAME]
+    Function => [TK_LIDENT, TK_PACKAGE_NAME]
     Impl => [TK_UIDENT, TK_PACKAGE_NAME]
     _ => [TK_LIDENT]
   }
@@ -145,7 +145,7 @@ fn decl_phase_expectation(
 ) -> DeclExpectation {
   match phase {
     AwaitingName => ExpectedTokens(decl_name_expectation(kind))
-    AwaitingLetPattern => ExpectedTokens([TK_LIDENT, TK_EXTEND])
+    AwaitingLetPattern => ExpectedTokens([TK_LIDENT])
     AwaitingParameters => ExpectedTokens([TK_LPAREN])
     AwaitingEqual => ExpectedTokens([TK_EQUAL])
     AwaitingValue => ExpectedDescription("simple expression")
@@ -154,7 +154,7 @@ fn decl_phase_expectation(
     AwaitingImplRelation => ExpectedTokens([TK_FOR, TK_WITH])
     AwaitingEnumViewFor => ExpectedTokens([TK_FOR])
     AwaitingEnumViewWith => ExpectedTokens([TK_WITH])
-    AwaitingMethodName => ExpectedTokens([TK_LIDENT, TK_EXTEND])
+    AwaitingMethodName => ExpectedTokens([TK_LIDENT])
     AwaitingUsingName => ExpectedTokens([TK_PACKAGE_NAME])
     AwaitingExternLanguage | AwaitingStub => ExpectedTokens([TK_STRING])
     AwaitingExternFunction => ExpectedTokens([TK_FN])
@@ -318,7 +318,7 @@ fn parse_visibility_clause(state : ParserState) -> CstNode {
   if is_pub && state.current_is(TK_LPAREN) {
     push_child(children, Some("open"), state.expect_token(TK_LPAREN))
     match state.peek() {
-      Some((LIDENT(_), _, _)) | Some((READONLY, _, _)) | Some((EXTEND, _, _)) =>
+      Some((LIDENT(_), _, _)) | Some((READONLY, _, _)) =>
         if state.consume_any() is Some(attr) {
           push_child(children, Some("attr"), attr)
         } else {
@@ -328,7 +328,6 @@ fn parse_visibility_clause(state : ParserState) -> CstNode {
         state.report_expected_tokens_at(found, mk_loc(start, end), [
           TK_READONLY,
           TK_LIDENT,
-          TK_EXTEND,
         ])
         let scan = state.recover_until([TK_RPAREN])
         push_recovered_errors(children, scan.skipped)
@@ -361,7 +360,7 @@ fn child_label_is_missing(node : CstNode, label : String) -> Bool {
 ///|
 fn is_name_token(tok : Token) -> Bool {
   match tok {
-    LIDENT(_) | UIDENT(_) | PACKAGE_NAME(_) | EXTEND => true
+    LIDENT(_) | UIDENT(_) | PACKAGE_NAME(_) => true
     _ => false
   }
 }
@@ -369,7 +368,7 @@ fn is_name_token(tok : Token) -> Bool {
 ///|
 fn decl_name_token_is_valid(tok : Token, kind : TopItemKind) -> Bool {
   match kind {
-    Function => tok is (LIDENT(_) | UIDENT(_) | PACKAGE_NAME(_) | EXTEND)
+    Function => tok is (LIDENT(_) | UIDENT(_) | PACKAGE_NAME(_))
     Type | Struct | Enum | EnumView | Trait | Impl =>
       tok is (UIDENT(_) | PACKAGE_NAME(_))
     _ => is_name_token(tok)
@@ -415,7 +414,7 @@ fn parse_parameter_item(state : ParserState) -> CstNode {
         @node.CstNode::pattern_var(loc~, source_span~, entries~)
       })
     }
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       parse_single_token_pattern(state, fn(loc, source_span, children) {
         push_structured_name(
           children,

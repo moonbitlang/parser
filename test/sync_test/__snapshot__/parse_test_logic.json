@@ -15,7 +15,6 @@
               "name": "logic_parse_surface"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -543,7 +542,6 @@
                             "loc": null,
                             "children": {}
                           },
-                          "has_error": null,
                           "is_async": null
                         }
                       }
@@ -1742,7 +1740,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -1801,7 +1798,6 @@
               "name": "logic_parse_implies_forms"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2299,7 +2295,6 @@
                             "loc": null,
                             "children": {}
                           },
-                          "has_error": null,
                           "is_async": null
                         }
                       }
@@ -3288,7 +3283,6 @@
               "name": "logic_parse_precedence"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
