@@ -138,12 +138,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -164,7 +159,6 @@
               "name": "f"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -348,7 +342,6 @@
               "name": "f1"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1058,7 +1051,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

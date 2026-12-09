@@ -69,7 +69,7 @@ fn parse_array_pattern_item(
 ) -> CstNode {
   let item = match state.peek() {
     Some((DOTDOT, _, _)) =>
-      parse_dotdot_pattern_rest_recording(state, rest_offenders)
+      parse_dotdot_pattern_rest_recording(state, rest_offenders, allow_as=true)
     _ => parse_pattern_until(state, [TK_COMMA, TK_RBRACKET, TK_EOF])
   }
   match item.kind {
@@ -265,11 +265,11 @@ fn validate_brace_pattern_list(
             }
           _ => {
             let expected = if !kind_known {
-              [TokenKind::TK_LIDENT, TK_EXTEND, ..map_pattern_key_tokens()]
+              [TokenKind::TK_LIDENT, ..map_pattern_key_tokens()]
             } else if map_kind {
               map_pattern_key_tokens()
             } else {
-              [TK_LIDENT, TK_EXTEND]
+              [TK_LIDENT]
             }
             match item_starts.get(item_index) {
               Some(Some((found, loc))) =>
@@ -287,13 +287,14 @@ fn validate_brace_pattern_list(
 
 ///|
 fn parse_dotdot_pattern_rest(state : ParserState) -> CstNode {
-  parse_dotdot_pattern_rest_recording(state, [])
+  parse_dotdot_pattern_rest_recording(state, [], allow_as=false)
 }
 
 ///|
 fn parse_dotdot_pattern_rest_recording(
   state : ParserState,
   rest_offenders : Array[(Token, Location)],
+  allow_as~ : Bool,
 ) -> CstNode {
   let children : Array[(String?, CstNode)] = []
   let mut binder_builder : (Location, (Int32, Int32), Array[(String?, CstNode)]) -> CstNode = fn(
@@ -312,7 +313,18 @@ fn parse_dotdot_pattern_rest_recording(
   } else {
     ()
   }
+  let has_as = allow_as && state.consume_trivia_before(children, [TK_AS])
   match state.peek() {
+    Some((AS, _, _)) if has_as => {
+      binder_builder = fn(loc, source_span, children) {
+        let _ = children
+        @node.CstNode::dot_dot_binder_binder_as(loc~, source_span~)
+      }
+      let as_token = state.expect_token(TK_AS)
+      offender = Some((AS, as_token.loc))
+      push_child(children, Some("as"), as_token)
+      parse_required_binder(state, children)
+    }
     Some((STRING(_), _, _)) =>
       if state.consume_any() is Some(str) {
         is_constant_spread = true
@@ -345,28 +357,6 @@ fn parse_dotdot_pattern_rest_recording(
         Some((DOT_UIDENT(_), _, _)) =>
           if state.consume_any() is Some(name) {
             push_child(children, Some("const"), name)
-          } else {
-            ()
-          }
-        _ => ()
-      }
-    }
-    Some((AS, _, _)) => {
-      binder_builder = fn(loc, source_span, children) {
-        let _ = children
-        @node.CstNode::dot_dot_binder_binder_as(loc~, source_span~)
-      }
-      if state.consume_any() is Some(as_tok) {
-        offender = Some((AS, as_tok.loc))
-        push_child(children, Some("as"), as_tok)
-      } else {
-        ()
-      }
-      match state.peek() {
-        Some((LIDENT(value), _, _)) =>
-          if state.consume_any() is Some(name) {
-            offender = Some((LIDENT(value), name.loc))
-            push_child(children, Some("name"), name)
           } else {
             ()
           }
@@ -547,7 +537,7 @@ fn parse_record_pattern_item(state : ParserState) -> CstNode {
         children,
       )
     }
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) => {
+    Some((LIDENT(_), _, _)) => {
       field_builder = fn(loc, source_span, children) {
         let is_pun = children
           .iter()
@@ -1028,7 +1018,7 @@ fn parse_pattern_alias(
       ()
     }
     push_children(children, state.consume_trivia())
-    if state.current_in([TK_LIDENT, TK_EXTEND]) {
+    if state.current_in([TK_LIDENT]) {
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       }
@@ -1036,7 +1026,7 @@ fn parse_pattern_alias(
       push_child(
         children,
         Some("name"),
-        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT, TK_EXTEND]),
+        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT]),
       )
     }
     lhs = state.construct_from_children(

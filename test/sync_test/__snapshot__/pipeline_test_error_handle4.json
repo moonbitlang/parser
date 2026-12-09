@@ -100,12 +100,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -145,7 +140,6 @@
                       "name": "from_string"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -318,7 +312,6 @@
           "name": "from_string"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -550,7 +543,6 @@
               "name": "parse"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -788,7 +780,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -925,11 +916,6 @@
                         ]
                       }
                     }
-                  },
-                  "kind": {
-                    "kind": "TryOperatorKind::Exclamation",
-                    "loc": null,
-                    "children": {}
                   }
                 }
               },

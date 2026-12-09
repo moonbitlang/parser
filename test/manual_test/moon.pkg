@@ -1,4 +1,6 @@
 import {
+  "moonbitlang/parser/handrolled_parser",
+  "moonbitlang/parser/yacc_parser",
   "moonbitlang/parser",
   "moonbitlang/parser/fmt",
   "moonbitlang/parser/syntax",

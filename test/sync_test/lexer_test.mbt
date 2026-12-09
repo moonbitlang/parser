@@ -4463,7 +4463,7 @@ test "lexing pipeline_test_global" (t : @test.Test) {
 
 ///|
 test "lexing parse_test_extend_soft_keyword" (t : @test.Test) {
-  lexer_test(t)
+  lexer_rejected_test(t)
 }
 
 ///|

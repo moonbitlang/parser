@@ -34,7 +34,6 @@
                       "name": "f"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -168,7 +167,6 @@
                       "name": "g"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -323,12 +321,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -382,7 +375,6 @@
           "name": "g"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -630,12 +622,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -689,7 +676,6 @@
           "name": "f"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -848,7 +834,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -1159,7 +1144,6 @@
               "name": "use_s"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1342,7 +1326,6 @@
                       "name": "h"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -1490,7 +1473,6 @@
           "name": "h"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -1598,7 +1580,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

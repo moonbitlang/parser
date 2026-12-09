@@ -15,7 +15,6 @@
               "name": "f"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -466,7 +465,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           },
@@ -517,7 +515,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -757,7 +754,6 @@
               "name": "g"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1133,7 +1129,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           },
@@ -1195,7 +1190,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -1344,7 +1338,6 @@
               "name": "h"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1526,7 +1519,6 @@
                         "loc": null,
                         "children": {}
                       },
-                      "has_error": null,
                       "is_async": null
                     }
                   },
@@ -1584,7 +1576,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

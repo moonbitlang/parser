@@ -9,7 +9,7 @@ test "inclusive range patterns accept ..<= across all source parsers" {
     #|  }
     #|  let _ = x is (0..<=9 as digit)
     #|  let _ = x is Some(0..<=9)
-    #|  let _ = x is (0..<=9 with value = 1)
+    #|  let _ = x is ((0..<=9 with value = 1) | 10)
     #|  let _ = chars is ['a'..<='z', ..]
     #|  let _ = bytes is [b'0'..<=b'9', ..]
     #|  let _ = x is Lower..<=Upper

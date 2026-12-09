@@ -15,7 +15,6 @@
               "name": "test_array_option_funcref"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -385,7 +384,6 @@
               "name": "test_option_option_funcref"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -865,7 +863,6 @@
               "name": "use_funcref"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1105,7 +1102,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -1508,7 +1504,6 @@
                                                     "loc": null,
                                                     "children": {}
                                                   },
-                                                  "has_error": null,
                                                   "is_async": null
                                                 }
                                               }
@@ -1795,7 +1790,6 @@
                                                                 "loc": null,
                                                                 "children": {}
                                                               },
-                                                              "has_error": null,
                                                               "is_async": null
                                                             }
                                                           }

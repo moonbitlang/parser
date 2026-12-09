@@ -2,6 +2,22 @@
 using @mbti_ast {type Mbti, type Sig}
 
 ///|
+test "mbti rejects extend as an identifier" {
+  for
+    body in [
+      "pub fn extend() -> Unit", "pub fn T::extend(Self) -> Unit", "pub let extend : Int",
+      "pub struct S { extend: Int }", "pub trait T { fn extend(Self) -> Unit }",
+    ] {
+    let source = regression_sample_header + body
+    let (_, reports) = @mbti_parser.parse_string(source)
+    assert_false(reports.is_empty(), msg=body)
+    ignore(
+      parse_ok("ordinary_name.mbti", source.replace(old="extend", new="value")),
+    )
+  }
+}
+
+///|
 test "qualified method receivers retain name object flag and location" {
   let source =
     #|package "compiler/mbti_parsing_test/methods"
@@ -155,7 +171,7 @@ test "trait_method_type_params" {
   let body =
     #|pub trait T {
     #|  fn[A : Show] map(Self, A) -> Unit
-    #|  fn extend(Self) -> Unit
+    #|  fn render(Self) -> Unit
     #|}
   guard first_sig("trait_method_type_params.mbti", body)
     is Trait({ methods, .. }) else {
@@ -170,10 +186,10 @@ test "trait_method_type_params" {
   inspect(type_param.name.name, content="A")
   assert_eq(type_param.constraints.length(), 1)
   guard methods.nth(1)
-    is Some({ name: { name: "extend", .. }, type_params: extend_params, .. }) else {
-    fail("expected extend method")
+    is Some({ name: { name: "render", .. }, type_params: render_params, .. }) else {
+    fail("expected render method")
   }
-  assert_eq(extend_params.length(), 0)
+  assert_eq(render_params.length(), 0)
 }
 
 ///|

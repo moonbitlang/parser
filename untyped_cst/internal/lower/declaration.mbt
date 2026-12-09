@@ -338,7 +338,6 @@ fn lower_type_decl(node : CstNode) -> @syntax.Impl {
     attrs: lower_attrs(node),
     doc: lower_empty_doc(),
     type_vis: lower_visibility(node),
-    deriving: lower_deriving(node),
     loc: lower_decl_loc_without_trailing_trivia(node),
     is_declare: lower_is_declare(node),
   })
@@ -363,7 +362,6 @@ fn lower_simple_type_decl(
     attrs: lower_attrs(node),
     doc: lower_empty_doc(),
     type_vis: lower_visibility(node),
-    deriving: lower_deriving(node),
     loc: lower_decl_loc_without_trailing_trivia(node),
     is_declare: lower_is_declare(node),
   })
@@ -378,37 +376,6 @@ fn lower_attrs(node : CstNode) -> List[@attribute.Attribute] {
     }
   }
   lower_array_to_list(attrs)
-}
-
-///|
-fn lower_deriving(node : CstNode) -> List[@syntax.DerivingDirective] {
-  let deriving : Array[@syntax.DerivingDirective] = []
-  if node.first_child_with_label("deriving") is Some(list) {
-    for item in lower_item_children(list) {
-      let name_nodes = item.children_with_label("name")
-      let name_loc = if name_nodes.length() > 0 {
-        name_nodes[0].loc.merge(name_nodes[name_nodes.length() - 1].loc)
-      } else {
-        item.loc
-      }
-      let type_name = @syntax.TypeName::{
-        name: lower_long_ident_from_child(item, "semantic_name", "name"),
-        is_object: false,
-        loc: name_loc,
-      }
-      deriving.push({
-        type_name,
-        args: item
-        .first_child_with_label("arg")
-        .map(lower_arguments)
-        .unwrap_or(List([])),
-        loc: item.loc,
-      })
-    }
-  } else {
-    ()
-  }
-  lower_array_to_list(deriving)
 }
 
 ///|
@@ -472,15 +439,7 @@ fn lower_enum_decl(node : CstNode) -> @syntax.Impl {
           constructors=lower_enum_constructors(node),
         ),
       )
-    Impl_ExtensibleEnum =>
-      return lower_simple_type_decl(
-        node,
-        ExtensibleEnum(
-          node
-          .first_child_with_label("body")
-          .map(_ => lower_enum_constructors(node)),
-        ),
-      )
+    Impl_ExtensibleEnum => return lower_simple_type_decl(node, ExtensibleEnum)
     Impl_EnumVariant =>
       return lower_simple_type_decl(
         node,

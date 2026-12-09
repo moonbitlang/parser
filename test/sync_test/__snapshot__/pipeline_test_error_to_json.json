@@ -15,7 +15,6 @@
               "name": "error_to_json"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -289,96 +288,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": [
-              {
-                "kind": "DerivingDirective",
-                "loc": null,
-                "children": {
-                  "type_name": {
-                    "kind": "TypeName",
-                    "loc": null,
-                    "children": {
-                      "name": {
-                        "kind": "LongIdent::Ident",
-                        "loc": null,
-                        "children": {
-                          "value": "ToJson"
-                        }
-                      },
-                      "is_object": false
-                    }
-                  },
-                  "args": {
-                    "kind": "DerivingDirective::ArgList",
-                    "loc": null,
-                    "children": [
-                      {
-                        "kind": "Argument",
-                        "loc": null,
-                        "children": {
-                          "value": {
-                            "kind": "Expr::Constant",
-                            "loc": null,
-                            "children": {
-                              "constant": {
-                                "kind": "Constant::String",
-                                "loc": null,
-                                "children": {
-                                  "value": "legacy"
-                                }
-                              }
-                            }
-                          },
-                          "kind": {
-                            "kind": "ArgumentKind::Labelled",
-                            "loc": null,
-                            "children": {
-                              "value": {
-                                "kind": "Label",
-                                "loc": null,
-                                "children": {
-                                  "name": "style"
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    ]
-                  }
-                }
-              },
-              {
-                "kind": "DerivingDirective",
-                "loc": null,
-                "children": {
-                  "type_name": {
-                    "kind": "TypeName",
-                    "loc": null,
-                    "children": {
-                      "name": {
-                        "kind": "LongIdent::Ident",
-                        "loc": null,
-                        "children": {
-                          "value": "Debug"
-                        }
-                      },
-                      "is_object": false
-                    }
-                  },
-                  "args": {
-                    "kind": "DerivingDirective::ArgList",
-                    "loc": null,
-                    "children": []
-                  }
-                }
-              }
-            ]
-          }
+          "is_declare": false
         }
       }
     }
@@ -419,96 +329,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": [
-              {
-                "kind": "DerivingDirective",
-                "loc": null,
-                "children": {
-                  "type_name": {
-                    "kind": "TypeName",
-                    "loc": null,
-                    "children": {
-                      "name": {
-                        "kind": "LongIdent::Ident",
-                        "loc": null,
-                        "children": {
-                          "value": "ToJson"
-                        }
-                      },
-                      "is_object": false
-                    }
-                  },
-                  "args": {
-                    "kind": "DerivingDirective::ArgList",
-                    "loc": null,
-                    "children": [
-                      {
-                        "kind": "Argument",
-                        "loc": null,
-                        "children": {
-                          "value": {
-                            "kind": "Expr::Constant",
-                            "loc": null,
-                            "children": {
-                              "constant": {
-                                "kind": "Constant::String",
-                                "loc": null,
-                                "children": {
-                                  "value": "legacy"
-                                }
-                              }
-                            }
-                          },
-                          "kind": {
-                            "kind": "ArgumentKind::Labelled",
-                            "loc": null,
-                            "children": {
-                              "value": {
-                                "kind": "Label",
-                                "loc": null,
-                                "children": {
-                                  "name": "style"
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    ]
-                  }
-                }
-              },
-              {
-                "kind": "DerivingDirective",
-                "loc": null,
-                "children": {
-                  "type_name": {
-                    "kind": "TypeName",
-                    "loc": null,
-                    "children": {
-                      "name": {
-                        "kind": "LongIdent::Ident",
-                        "loc": null,
-                        "children": {
-                          "value": "Debug"
-                        }
-                      },
-                      "is_object": false
-                    }
-                  },
-                  "args": {
-                    "kind": "DerivingDirective::ArgList",
-                    "loc": null,
-                    "children": []
-                  }
-                }
-              }
-            ]
-          }
+          "is_declare": false
         }
       }
     }
@@ -620,96 +441,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": [
-              {
-                "kind": "DerivingDirective",
-                "loc": null,
-                "children": {
-                  "type_name": {
-                    "kind": "TypeName",
-                    "loc": null,
-                    "children": {
-                      "name": {
-                        "kind": "LongIdent::Ident",
-                        "loc": null,
-                        "children": {
-                          "value": "ToJson"
-                        }
-                      },
-                      "is_object": false
-                    }
-                  },
-                  "args": {
-                    "kind": "DerivingDirective::ArgList",
-                    "loc": null,
-                    "children": [
-                      {
-                        "kind": "Argument",
-                        "loc": null,
-                        "children": {
-                          "value": {
-                            "kind": "Expr::Constant",
-                            "loc": null,
-                            "children": {
-                              "constant": {
-                                "kind": "Constant::String",
-                                "loc": null,
-                                "children": {
-                                  "value": "legacy"
-                                }
-                              }
-                            }
-                          },
-                          "kind": {
-                            "kind": "ArgumentKind::Labelled",
-                            "loc": null,
-                            "children": {
-                              "value": {
-                                "kind": "Label",
-                                "loc": null,
-                                "children": {
-                                  "name": "style"
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    ]
-                  }
-                }
-              },
-              {
-                "kind": "DerivingDirective",
-                "loc": null,
-                "children": {
-                  "type_name": {
-                    "kind": "TypeName",
-                    "loc": null,
-                    "children": {
-                      "name": {
-                        "kind": "LongIdent::Ident",
-                        "loc": null,
-                        "children": {
-                          "value": "Debug"
-                        }
-                      },
-                      "is_object": false
-                    }
-                  },
-                  "args": {
-                    "kind": "DerivingDirective::ArgList",
-                    "loc": null,
-                    "children": []
-                  }
-                }
-              }
-            ]
-          }
+          "is_declare": false
         }
       }
     }
@@ -873,38 +605,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": [
-              {
-                "kind": "DerivingDirective",
-                "loc": null,
-                "children": {
-                  "type_name": {
-                    "kind": "TypeName",
-                    "loc": null,
-                    "children": {
-                      "name": {
-                        "kind": "LongIdent::Ident",
-                        "loc": null,
-                        "children": {
-                          "value": "Debug"
-                        }
-                      },
-                      "is_object": false
-                    }
-                  },
-                  "args": {
-                    "kind": "DerivingDirective::ArgList",
-                    "loc": null,
-                    "children": []
-                  }
-                }
-              }
-            ]
-          }
+          "is_declare": false
         }
       }
     }
@@ -925,7 +626,6 @@
               "name": "f"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2232,7 +1932,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -2536,7 +2235,6 @@
                       }
                     ]
                   },
-                  "catch_all": false,
                   "try_else": null,
                   "has_try": true
                 }

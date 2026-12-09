@@ -15,7 +15,6 @@
               "name": "async_run"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -168,7 +167,6 @@
               "name": "async_suspend"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -520,7 +518,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -980,7 +977,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -1027,7 +1023,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": {
                     "kind": "Async",
                     "loc": null,
@@ -1242,7 +1237,6 @@
                                           }
                                         ]
                                       },
-                                      "catch_all": false,
                                       "try_else": null,
                                       "has_try": true
                                     }
@@ -1282,7 +1276,6 @@
                                     "loc": null,
                                     "children": {}
                                   },
-                                  "has_error": null,
                                   "is_async": {
                                     "kind": "Async",
                                     "loc": null,

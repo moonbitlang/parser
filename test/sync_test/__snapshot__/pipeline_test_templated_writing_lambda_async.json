@@ -15,7 +15,6 @@
               "name": "suspend"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -249,7 +248,6 @@
               "name": "suspend_result"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -601,7 +599,6 @@
               "name": "run_async"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -867,12 +864,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -906,7 +898,6 @@
               "name": "pause"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -1197,7 +1188,6 @@
                                                     "loc": null,
                                                     "children": {}
                                                   },
-                                                  "has_error": null,
                                                   "is_async": null
                                                 }
                                               }
@@ -1227,7 +1217,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           }
@@ -1277,7 +1266,6 @@
               "name": "emit"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -1676,12 +1664,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -1715,7 +1698,6 @@
               "name": "read"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -2230,7 +2212,6 @@
                                                         "loc": null,
                                                         "children": {}
                                                       },
-                                                      "has_error": null,
                                                       "is_async": null
                                                     }
                                                   }
@@ -2267,7 +2248,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           }
@@ -2304,7 +2284,6 @@
               "name": "fail_sync"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2474,7 +2453,6 @@
               "name": "run_case"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3028,7 +3006,6 @@
                                                     "loc": null,
                                                     "children": {}
                                                   },
-                                                  "has_error": null,
                                                   "is_async": null
                                                 }
                                               }
@@ -3519,7 +3496,6 @@
               "name": "callback_return"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -3757,8 +3733,7 @@
                             ]
                           }
                         }
-                      },
-                      "is_conditional": false
+                      }
                     }
                   }
                 ]
@@ -3848,7 +3823,6 @@
               "name": "callback_propagate"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -4109,8 +4083,7 @@
                                             ]
                                           }
                                         }
-                                      },
-                                      "is_conditional": false
+                                      }
                                     }
                                   }
                                 ]
@@ -4356,7 +4329,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": null,
                       "has_try": true
                     }
@@ -4448,7 +4420,6 @@
               "name": "callback_defer_error"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -4665,8 +4636,7 @@
                                             ]
                                           }
                                         }
-                                      },
-                                      "is_conditional": false
+                                      }
                                     }
                                   }
                                 ]
@@ -4912,7 +4882,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": null,
                       "has_try": true
                     }
@@ -5004,7 +4973,6 @@
               "name": "callback_recover"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -5242,8 +5210,7 @@
                             ]
                           }
                         }
-                      },
-                      "is_conditional": false
+                      }
                     }
                   }
                 ]
@@ -5333,7 +5300,6 @@
               "name": "callback_sync_error"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -5587,8 +5553,7 @@
                                             ]
                                           }
                                         }
-                                      },
-                                      "is_conditional": false
+                                      }
                                     }
                                   }
                                 ]
@@ -5834,7 +5799,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": null,
                       "has_try": true
                     }
@@ -5926,7 +5890,6 @@
               "name": "callback_conditional"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -6406,8 +6369,7 @@
                                                         ]
                                                       }
                                                     }
-                                                  },
-                                                  "is_conditional": true
+                                                  }
                                                 }
                                               }
                                             ]
@@ -6653,7 +6615,6 @@
                                       }
                                     ]
                                   },
-                                  "catch_all": false,
                                   "try_else": null,
                                   "has_try": true
                                 }
@@ -6785,7 +6746,6 @@
               "name": "callback_nested"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -6986,8 +6946,7 @@
                             ]
                           }
                         }
-                      },
-                      "is_conditional": false
+                      }
                     }
                   }
                 ]
@@ -7077,7 +7036,6 @@
               "name": "callback_retry"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -7278,8 +7236,7 @@
                             ]
                           }
                         }
-                      },
-                      "is_conditional": false
+                      }
                     }
                   }
                 ]
@@ -7369,7 +7326,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -7633,7 +7589,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -7874,7 +7829,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -8115,7 +8069,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -8356,7 +8309,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -8682,7 +8634,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -8923,7 +8874,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -9164,7 +9114,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -9405,7 +9354,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -9670,7 +9618,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -9935,7 +9882,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -10200,7 +10146,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }

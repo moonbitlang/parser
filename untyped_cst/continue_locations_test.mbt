@@ -6,8 +6,8 @@ test "continue lowering preserves comments and complete CST source spans" {
         "continue", "continue label~", "continue label~~", "continue (1)", "continue label~ 1, (2)",
         "continue label~~ (1), (2)",
       ] {
-      let prefix = "// 🐇" + newline
-      let source = prefix + statement + " // trailing 🦀" + newline
+      let prefix = "// 🐇" + newline + "while true { "
+      let source = prefix + statement + " // trailing 🦀" + newline + "}"
       let parsed = @untyped_cst.parse_expression(source)
       @test.assert_eq(parsed.diagnostics_view().length(), 0)
       let root = parsed.root()
@@ -30,7 +30,7 @@ test "continue lowering preserves comments and complete CST source spans" {
       @test.assert_eq(comment.text(source), "// trailing 🦀"[:])
       let (expr, reports) = parsed.to_expr()
       @test.assert_eq(reports.length(), 0)
-      guard expr is Some(Continue(loc~, ..)) else {
+      guard expr is Some(While(loop_body=Continue(loc~, ..), ..)) else {
         fail("expected lowered continue")
       }
       // AST offsets count characters, whereas source spans count UTF-16 units.

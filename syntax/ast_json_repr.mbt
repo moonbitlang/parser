@@ -114,7 +114,6 @@ fn EmbeddedCode::json_repr(self : EmbeddedCode, loc : Location) -> Json {
 fn TraitMethodDecl::json_repr(self : TraitMethodDecl) -> Json {
   tagged_node("TraitMethodDecl", self.loc, {
     "name": self.name.json_repr(),
-    "has_error": Json::null(),
     "is_async": option_json_repr(self.is_async, async_json_repr),
     "quantifiers": list_json_repr(
       "TraitMethodDecl::QuantifierList",
@@ -161,22 +160,7 @@ fn TypeDeclBinder::json_repr(self : TypeDeclBinder) -> Json {
 fn TypeDesc::json_repr(self : TypeDesc, loc : Location) -> Json {
   match self {
     Abstract => tagged_node0("TypeDesc::Abstract", loc)
-    ExtensibleEnum(constrs) => {
-      // Keep the wire representation compatible: a bare declaration and a
-      // deprecated empty body are both represented by an empty constructor
-      // list in JSON.
-      let constrs = constrs.unwrap_or(List([]))
-      tagged_node1(
-        "TypeDesc::ExtensibleEnum",
-        loc,
-        list_json_repr(
-          "TypeDesc::ExtensibleEnum::ConstrList",
-          loc,
-          constrs,
-          ConstrDecl::json_repr,
-        ),
-      )
-    }
+    ExtensibleEnum => tagged_node0("TypeDesc::ExtensibleEnum", loc)
     Error(exception_decl) =>
       tagged_node1("TypeDesc::Error", loc, exception_decl.json_repr(loc))
     Variant(constrs) => {
@@ -245,19 +229,6 @@ fn TypeDesc::json_repr(self : TypeDesc, loc : Location) -> Json {
     }
     Alias(ty) => tagged_node1("TypeDesc::Alias", ty.loc(), ty.json_repr())
   }
-}
-
-///|
-fn DerivingDirective::json_repr(self : DerivingDirective) -> Json {
-  tagged_node("DerivingDirective", self.loc, {
-    "type_name": self.type_name.json_repr(),
-    "args": list_json_repr(
-      "DerivingDirective::ArgList",
-      self.loc,
-      self.args,
-      Argument::json_repr,
-    ),
-  })
 }
 
 ///|
@@ -842,7 +813,6 @@ pub fn Expr::json_repr(self : Expr) -> Json {
           catch_,
           Case::json_repr,
         ),
-        "catch_all": Json::boolean(false),
         "try_else": option_json_repr(try_else, fn(cases) {
           list_json_repr(
             "Expr::Try::CaseList",
@@ -854,12 +824,9 @@ pub fn Expr::json_repr(self : Expr) -> Json {
         "has_try": Json::boolean(has_try),
       })
     }
-    TryOperator(body~, kind~, try_loc~, loc~) => {
+    TryOperator(body~, try_loc~, loc~) => {
       ignore(try_loc)
-      tagged_node("Expr::TryOperator", loc, {
-        "body": body.json_repr(),
-        "kind": kind.json_repr(loc),
-      })
+      tagged_node("Expr::TryOperator", loc, { "body": body.json_repr() })
     }
     Map(elems~, loc~) =>
       tagged_node("Expr::Map", loc, {
@@ -875,11 +842,10 @@ pub fn Expr::json_repr(self : Expr) -> Json {
         "expr": expr.json_repr(),
         "group": group.json_repr(loc),
       })
-    TemplateWriting(expr~, template~, is_conditional~, loc~) =>
+    TemplateWriting(expr~, template~, loc~) =>
       tagged_node("Expr::TemplateWriting", loc, {
         "expr": expr.json_repr(),
         "template": template.json_repr(),
-        "is_conditional": Json::boolean(is_conditional),
       })
     StaticAssert(asserts~, body~) => {
       let loc = body.loc()
@@ -977,12 +943,6 @@ fn TypeDecl::json_repr(self : TypeDecl) -> Json {
     "doc": self.doc,
     "type_vis": self.type_vis.json_repr(self.loc),
     "is_declare": self.is_declare,
-    "deriving": list_json_repr(
-      "TypeDecl::DerivingList",
-      self.loc,
-      self.deriving,
-      DerivingDirective::json_repr,
-    ),
   })
 }
 
@@ -991,7 +951,6 @@ fn FunDecl::json_repr(self : FunDecl) -> Json {
   tagged_node("FunDecl", self.loc, {
     "type_name": option_json_repr(self.type_name, TypeName::json_repr),
     "name": self.name.json_repr(),
-    "has_error": Json::null(),
     "is_async": option_json_repr(self.is_async, async_json_repr),
     "decl_params": option_json_repr(self.decl_params, fn(params) {
       list_json_repr(
@@ -1333,7 +1292,6 @@ fn Func::json_repr(self : Func) -> Json {
     "error_type": self.error_type.json_repr(self.loc),
     "nocancel": option_json_repr(self.nocancel_, nocancel_json_repr),
     "kind": self.kind.json_repr(self.loc),
-    "has_error": Json::null(),
     "is_async": option_json_repr(self.is_async, async_json_repr),
   })
 }
@@ -1756,13 +1714,6 @@ fn ListComprehensionKind::json_repr(
 }
 
 ///|
-fn TryOperatorKind::json_repr(self : TryOperatorKind, loc : Location) -> Json {
-  match self {
-    Exclamation => tagged_node0("TryOperatorKind::Exclamation", loc)
-  }
-}
-
-///|
 fn Group::json_repr(self : Group, loc : Location) -> Json {
   match self {
     Brace => tagged_node0("Group::Brace", loc)
@@ -1876,7 +1827,6 @@ pub fn Impl::json_repr(self : Impl) -> Json {
         "self_ty": option_json_repr(self_ty, Type::json_repr),
         "trait": trait_.json_repr(),
         "method_name": method_name.json_repr(),
-        "has_error": Json::null(),
         "quantifiers": list_json_repr(
           "Impl::TopImpl::QuantifierList",
           loc,
