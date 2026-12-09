@@ -3125,3 +3125,43 @@ test "trait_decl to_json" {
     },
   })
 }
+
+///|
+fn attributed_test_exprs() -> Array[Expr] {
+  let loc = dummy_loc
+  let attrs = @list.List([
+    dummy_attribute,
+    { ..dummy_attribute, raw: "second", },
+  ])
+  let binder : Binder = { name: "value", loc, }
+  let expr : Expr = Ident(id={ name: Ident(name="value"), loc, }, loc~)
+  let func : Func = {
+    parameters: List([]),
+    params_loc: loc,
+    body: expr,
+    return_type: None,
+    error_type: NoErrorType,
+    nocancel_: None,
+    kind: Lambda,
+    is_async: None,
+    loc,
+  }
+  [
+    Let(pattern=Var(binder), expr~, body=expr, attrs~, loc~),
+    LetMut(binder~, ty=None, expr~, body=expr, attrs~, loc~),
+    LetFn(name=binder, func~, body=expr, attrs~, loc~),
+    LetAnd(bindings=List([(binder, None, func)]), body=expr, attrs~, loc~),
+    Guard(
+      cond=expr,
+      otherwise=None,
+      body=expr,
+      exclamation=false,
+      guard_loc=loc,
+      attrs~,
+      loc~,
+    ),
+    Defer(expr~, body=expr, attrs~, loc~),
+    ErrDefer(expr~, body=expr, attrs~, loc~),
+    Attributes(attrs~, body=expr, loc~),
+  ]
+}

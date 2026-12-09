@@ -1171,19 +1171,23 @@ and_func -> (Binder, Type?, Func)
   ;
 
 statement -> Statement
+  : attributes unattributed_statement { $2.with_attrs($1) }
+  ;
+
+unattributed_statement -> Statement
   : "let" pattern opt_annot "=" expr {
     let pat = match $3 {
       None => $2
       Some(ty) => Constraint(pat = $2, ty~, loc = $2.loc().merge(ty.loc()))
     }
-    StmtLet(pat~, expr = $5, loc = mk_loc($sloc))
+    StmtLet(pat~, expr = $5, loc = mk_loc($sloc), attrs=List([]))
   }
   | "letrec" binder opt_annot "=" letand_func list(and_func) {
     let bindings = $6.prepend(($2, $3, $5))
-    StmtLetand(bindings~, loc = mk_loc($sloc))
+    StmtLetand(bindings~, loc = mk_loc($sloc), attrs=List([]))
   }
   | "let" "mut" binder opt_annot "=" expr {
-    StmtLetmut(binder = $3, ty_opt = $4, expr = $6, loc = mk_loc($sloc))
+    StmtLetmut(binder = $3, ty_opt = $4, expr = $6, loc = mk_loc($sloc), attrs=List([]))
   }
   | is_async "fn" binder parameters func_return_type block_expr {
     let (return_type, error_type, nocancel_) = $5
@@ -1198,11 +1202,11 @@ statement -> Statement
       is_async : $1,
       loc : mk_loc($sloc)
     }
-    StmtFunc(binder = $3, func~, loc = mk_loc($sloc))
+    StmtFunc(binder = $3, func~, loc = mk_loc($sloc), attrs=List([]))
   }
   | guard_statement { $1 }
-  | "defer" pipe_expr { StmtDefer(expr = $2, loc = mk_loc($sloc)) }
-  | "errdefer" pipe_expr { StmtErrdefer(expr = $2, loc = mk_loc($sloc)) }
+  | "defer" pipe_expr { StmtDefer(expr = $2, loc = mk_loc($sloc), attrs=List([])) }
+  | "errdefer" pipe_expr { StmtErrdefer(expr = $2, loc = mk_loc($sloc), attrs=List([])) }
   | "proof_assert" quantifier_expr {
     StmtExpr(ProofAssert(expr = $2, loc = mk_loc($sloc)))
   }
@@ -1228,6 +1232,7 @@ guard_statement -> Statement
       exclamation = $1,
       guard_loc = mk_loc($loc($1)),
       loc = mk_loc($sloc),
+      attrs=List([]),
     )
   }
   | guard_keyword infix_expr "else" block_expr {
@@ -1237,6 +1242,7 @@ guard_statement -> Statement
       exclamation = $1,
       guard_loc = mk_loc($loc($1)),
       loc = mk_loc($sloc),
+      attrs=List([]),
     )
   }
   ;

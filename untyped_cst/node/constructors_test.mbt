@@ -79,6 +79,7 @@ fn constructor_kind_index(kind : @node.NodeKind) -> Int32 {
     Expr_TemplateWriting => 70
     Expr_Let => 71
     Expr_LetMut => 72
+    Expr_Attributes => 335
     Expr_LetAnd => 73
     Expr_LetFn => 74
     Expr_Return => 75
@@ -1084,7 +1085,8 @@ test "every NodeKind has one typed CstNode constructor" {
   nodes.push(
     @node.CstNode::range_kind_exclusive_reverse(loc~, source_span=span),
   )
-  @test.assert_eq(nodes.length(), 335)
+  nodes.push(@node.CstNode::expr_attributes(loc~, source_span=span, entries=[]))
+  @test.assert_eq(nodes.length(), 336)
   for i, node in nodes {
     @test.assert_eq(constructor_kind_index(node.kind), i)
   }
