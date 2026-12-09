@@ -16,10 +16,21 @@ fn reports_from_lex_errors(
     let (start, end, err) = error
     match err {
       Reserved_keyword(_) => ()
-      _ => reports.push(report_from_lex_error(start, end, err))
+      _ => push_lex_report(reports, report_from_lex_error(start, end, err))
     }
   }
   reports
+}
+
+///|
+// Interpolation is scanned for boundaries and then lexed again for parsing.
+// Merge only equal lexical reports, retaining other errors at the same span.
+fn push_lex_report(reports : Array[Report], report : Report) -> Unit {
+  if !reports.any(existing => {
+      existing.loc == report.loc && existing.msg == report.msg
+    }) {
+    reports.push(report)
+  }
 }
 
 ///|
