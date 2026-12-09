@@ -2800,7 +2800,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       Normal(doc)
     }
     ArrayAugmentedSet(op~, array~, index~, value~, loc=_) => {
-      let op = fmt.var_(op)
+      let op = fmt.var_(op) + text("=")
       let array = fmt.compose(array, Simple)
       let index = group(
         fmt.commented_brackets(fn() { fmt.compose(index, Expr) }),
@@ -3003,19 +3003,12 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
         } else {
           empty
         }
-        let { parameters, body, .. } = func
-        let params = space +
-          group(
-            fmt.parameters(
-              parameters,
-              lparen=None,
-              param_tables=@comment.NodeTableArray::empty(),
-              commas=@comment.NodeArray::empty(),
-              rparen=None,
-            ),
-          )
-        let body = space + fmt.expr_block(body)
-        binder + ty + space + equal + params + text("=>") + body
+        let function = match func.kind {
+          Arrow =>
+            fmt.arrow_function(parameters=func.parameters, body=func.body)
+          Lambda => fmt.func(func)
+        }
+        binder + ty + space + equal + space + function.to_doc()
       }
 
       let letrec_ = text("letrec")
@@ -3146,7 +3139,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       let record = fmt.expr_before_dot(record)
       let accessor = fmt.accessor(accessor)
       let op = if augmented_by is Some(op) {
-        space + fmt.var_(op)
+        space + fmt.var_(op) + text("=")
       } else {
         space + text("=")
       }
@@ -3202,7 +3195,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
     Assign(var_~, expr~, augmented_by~, loc=_) => {
       let var_ = fmt.var_(var_)
       let op = if augmented_by is Some(op) {
-        space + fmt.var_(op)
+        space + fmt.var_(op) + text("=")
       } else {
         space + text("=")
       }
