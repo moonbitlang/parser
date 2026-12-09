@@ -23,12 +23,15 @@ pub struct LexResult {
 
 pub enum LexicalError {
   IllegalCharacter(Char)
+  IllegalLineBreak(Char)
   UnterminatedString
   UnterminatedStringInVariableInterploation
   InterpInvalidMultilineString
   InterpInvalidComment
   InterpInvalidAttribute
   InterpMissingExpression
+  InterpInvalidNewline
+  InterpUnbalancedBrace
   InvalidDotInt(String)
   MissingIdentifierAfterDot
   InvalidByteLiteral(String)

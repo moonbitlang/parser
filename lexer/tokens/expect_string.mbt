@@ -128,7 +128,7 @@ pub fn TokenKind::to_expect_string(self : Self) -> String {
     TK_EXTEND => "`extend`"
     TK_BYTES_REGEX_LITERAL => "bytes regex"
     TK_REGEX_LITERAL => "regex"
-    TK_REGEX_INTERP => "regex interp"
+    TK_REGEX_INTERP => "regex interpolation"
     TK_DECLARE => "declare"
     TK_RANGE_EXCLUSIVE_REV => ">.."
     TK_RANGE_INCLUSIVE_REV => ">=.."
