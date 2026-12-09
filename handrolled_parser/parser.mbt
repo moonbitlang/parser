@@ -5344,6 +5344,12 @@ fn State::parse_letand_func(self : Self) -> @syntax.Func {
 
 ///|
 fn State::parse_stmt(self : Self) -> Statement {
+  let attrs = self.parse_attributes()
+  self.parse_stmt_without_attrs().with_attrs(attrs)
+}
+
+///|
+fn State::parse_stmt_without_attrs(self : Self) -> Statement {
   if self.mode is Panic(loc~, ..) {
     return StmtExpr(Hole(loc~, kind=Synthesized))
   }
@@ -5358,7 +5364,7 @@ fn State::parse_stmt(self : Self) -> Statement {
         self.expect_token(TK_EQUAL)
         let expr = self.parse_expr()
         let loc = self.loc_start_with(spos)
-        StmtLetmut(binder~, ty_opt~, expr~, loc~)
+        StmtLetmut(binder~, ty_opt~, expr~, loc~, attrs=List([]))
       } else {
         let pat = self.parse_pattern()
         let ty_opt = self.parse_opt_annot()
@@ -5370,7 +5376,7 @@ fn State::parse_stmt(self : Self) -> Statement {
         self.expect_token(TK_EQUAL)
         let expr = self.parse_expr()
         let loc = self.loc_start_with(spos)
-        StmtLet(pat~, expr~, loc~)
+        StmtLet(pat~, expr~, loc~, attrs=List([]))
       }
     }
     LETREC => {
@@ -5384,7 +5390,7 @@ fn State::parse_stmt(self : Self) -> Statement {
         (binder, ty_opt, func)
       })
       let loc = self.loc_start_with(spos)
-      StmtLetand(bindings=List(bindings), loc~)
+      StmtLetand(bindings=List(bindings), loc~, attrs=List([]))
     }
     ASYNC if self.peek_token(nth=1) is FN &&
       (self.peek_token(nth=2) is LIDENT(_) || self.peek_token(nth=2) is EXTEND) => {
@@ -5396,7 +5402,7 @@ fn State::parse_stmt(self : Self) -> Statement {
       let func = self.parse_func(is_async~)
       let loc = self.loc_start_with(spos)
       let func = { ..func, loc, }
-      StmtFunc(binder~, func~, loc~)
+      StmtFunc(binder~, func~, loc~, attrs=List([]))
     }
     FN if self.peek_token(nth=1) is LIDENT(_) ||
       self.peek_token(nth=1) is EXTEND => {
@@ -5406,7 +5412,7 @@ fn State::parse_stmt(self : Self) -> Statement {
       let func = self.parse_func(is_async=None)
       let loc = self.loc_start_with(spos)
       let func = { ..func, loc, }
-      StmtFunc(binder~, func~, loc~)
+      StmtFunc(binder~, func~, loc~, attrs=List([]))
     }
     GUARD | GUARD_EXCLAMATION => {
       let spos = self.peek_spos()
@@ -5421,21 +5427,28 @@ fn State::parse_stmt(self : Self) -> Statement {
         None
       }
       let loc = self.loc_start_with(spos)
-      StmtGuard(cond~, otherwise~, exclamation~, guard_loc~, loc~)
+      StmtGuard(
+        cond~,
+        otherwise~,
+        exclamation~,
+        guard_loc~,
+        loc~,
+        attrs=List([]),
+      )
     }
     DEFER => {
       let spos = self.peek_spos()
       self.skip()
       let expr = self.try_parse_pipe_expr()
       let loc = self.loc_start_with(spos)
-      StmtDefer(expr~, loc~)
+      StmtDefer(expr~, loc~, attrs=List([]))
     }
     ERRDEFER => {
       let spos = self.peek_spos()
       self.skip()
       let expr = self.try_parse_pipe_expr()
       let loc = self.loc_start_with(spos)
-      StmtErrdefer(expr~, loc~)
+      StmtErrdefer(expr~, loc~, attrs=List([]))
     }
     PROOF_ASSERT => {
       let spos = self.peek_spos()

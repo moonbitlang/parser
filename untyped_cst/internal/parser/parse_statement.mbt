@@ -109,6 +109,43 @@ fn local_function_statement_can_start(state : ParserState) -> Bool {
 
 ///|
 fn parse_statement(state : ParserState) -> CstNode {
+  let children : Array[(String?, CstNode)] = []
+  while state.current_is(TK_ATTRIBUTE) {
+    if state.consume_any() is Some(attr) {
+      push_child(children, Some("attrs"), attr)
+    }
+    push_children(children, state.consume_trivia())
+  }
+  let reports_before = state.reports.length()
+  let statement = parse_statement_without_attrs(state)
+  if children.is_empty() {
+    return statement
+  }
+  let statement = state.required_expr_node(statement, reports_before)
+  let first = children[0].1
+  let loc = first.loc.merge(statement.loc)
+  let source_span = (first.source_span.0, statement.source_span.1)
+  match statement.kind {
+    Expr_Let
+    | Expr_LetMut
+    | Expr_LetFn
+    | Expr_LetAnd
+    | Expr_Guard
+    | Expr_Defer
+    | Expr_ErrDefer => statement.with_statement_prefix(children)
+    _ => {
+      push_child(children, Some("body"), statement)
+      @node.CstNode::expr_attributes(
+        loc~,
+        source_span~,
+        entries=recovery_children(children),
+      )
+    }
+  }
+}
+
+///|
+fn parse_statement_without_attrs(state : ParserState) -> CstNode {
   match state.peek() {
     Some((LET, _, _)) => parse_let_statement(state)
     Some((LETREC, _, _)) => parse_letrec_statement(state)

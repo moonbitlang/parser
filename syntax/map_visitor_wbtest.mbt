@@ -167,3 +167,15 @@ test "Pattern" {
     MapVisitor::visit_Pattern(MapVisitorBase(Identity(())), range_pattern).json_repr(),
   )
 }
+
+///|
+test "identity MapVisitor preserves statement attributes and locations" {
+  for expr in attributed_test_exprs() {
+    let mapped = MapVisitor::visit_Expr(MapVisitorBase(Identity(())), expr)
+    let (mapped_json, original_json) = @basic.show_loc.protect(String, fn() {
+      (mapped.json_repr(), expr.json_repr())
+    })
+    @test.assert_eq(mapped_json, original_json)
+    @test.assert_eq(mapped.loc(), expr.loc())
+  }
+}

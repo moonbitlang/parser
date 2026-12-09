@@ -523,6 +523,7 @@ pub(all) enum Expr {
     exclamation~ : Bool,
     guard_loc~ : Location,
     loc~ : Location,
+    attrs~ : @list.List[Attribute],
   )
   /// `expr is pattern`
   Is(expr~ : Expr, pat~ : Pattern, loc~ : Location)
@@ -533,18 +534,43 @@ pub(all) enum Expr {
     loc~ : Location,
   )
   /// `defer e1; e2`
-  Defer(expr~ : Expr, body~ : Expr, loc~ : Location)
+  Defer(
+    expr~ : Expr,
+    body~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[Attribute],
+  )
   /// `errdefer e1; e2`
-  ErrDefer(expr~ : Expr, body~ : Expr, loc~ : Location)
+  ErrDefer(
+    expr~ : Expr,
+    body~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[Attribute],
+  )
   /// `fn local(args){ e1 }; e2`
-  LetFn(name~ : Binder, func~ : Func, body~ : Expr, loc~ : Location)
+  LetFn(
+    name~ : Binder,
+    func~ : Func,
+    body~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[Attribute],
+  )
   LetAnd(
     bindings~ : @list.List[(Binder, Type?, Func)],
     body~ : Expr,
     loc~ : Location,
+    attrs~ : @list.List[Attribute],
   )
   /// `let pattern = e1; e2`
-  Let(pattern~ : Pattern, expr~ : Expr, body~ : Expr, loc~ : Location)
+  Let(
+    pattern~ : Pattern,
+    expr~ : Expr,
+    body~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[Attribute],
+  )
+  /// Attributes on an expression statement.
+  Attributes(attrs~ : @list.List[Attribute], body~ : Expr, loc~ : Location)
   /// `e1; e2`
   Sequence(exprs~ : @list.List[Expr], last_expr~ : Expr, loc~ : Location)
   /// `(e1, e2, e3)`
@@ -611,6 +637,7 @@ pub(all) enum Expr {
     expr~ : Expr,
     body~ : Expr,
     loc~ : Location,
+    attrs~ : @list.List[Attribute],
   )
   /// `lhs |> rhs`
   /// The rhs is restricted to `f`, `f(args)`, `_.method(args)`, `Constructor`, or `Constructor(args)`.

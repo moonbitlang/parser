@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/parser/attribute",
   "moonbitlang/parser/syntax",
   "moonbitlang/lexer/basic",
   "moonbitlang/core/list",

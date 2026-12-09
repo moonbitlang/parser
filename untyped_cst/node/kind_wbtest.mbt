@@ -192,6 +192,7 @@ test "expression node kinds are classified exhaustively" {
       Expr_Let,
       Expr_LetMut,
       Expr_LetAnd,
+      Expr_Attributes,
       Expr_LetFn,
       Expr_Return,
       Expr_Raise,
