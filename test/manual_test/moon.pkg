@@ -1,9 +1,11 @@
 import {
   "moonbitlang/parser",
+  "moonbitlang/parser/fmt",
   "moonbitlang/parser/syntax",
   "moonbitlang/parser/untyped_cst",
   "moonbitlang/lexer/basic",
   "moonbitlang/lexer",
   "moonbitlang/x/fs",
   "moonbitlang/core/test",
+  "moonbitlang/core/json",
 } for "test"
