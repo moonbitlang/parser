@@ -58,7 +58,6 @@ test "impl variants to_json" {
     attrs: List([]),
     doc: dummy_docstring,
     type_vis: Default,
-    deriving: List([]),
     loc: dummy_loc,
     is_declare: false,
   }
@@ -136,21 +135,16 @@ test "impl variants to_json" {
           "components": {
             "kind": "TypeDesc::Abstract",
             "loc": null,
-            "children": Json::empty_object(),
+            "children": {},
           },
           "attrs": { "kind": "TypeDecl::AttrList", "loc": null, "children": [] },
           "doc": "Test documentation",
           "type_vis": {
             "kind": "Visibility::Default",
             "loc": null,
-            "children": Json::empty_object(),
+            "children": {},
           },
           "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": [],
-          },
         },
       },
     },
@@ -187,7 +181,6 @@ test "impl variants to_json" {
               "loc": null,
               "children": { "name": "test" },
             },
-            "has_error": null,
             "is_async": null,
             "decl_params": null,
             "quantifiers": {
@@ -199,12 +192,12 @@ test "impl variants to_json" {
             "error_type": {
               "kind": "ErrorType::NoErrorType",
               "loc": null,
-              "children": Json::empty_object(),
+              "children": {},
             },
             "vis": {
               "kind": "Visibility::Default",
               "loc": null,
-              "children": Json::empty_object(),
+              "children": {},
             },
             "attrs": {
               "kind": "FunDecl::AttrList",

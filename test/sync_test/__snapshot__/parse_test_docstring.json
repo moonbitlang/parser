@@ -29,12 +29,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -55,7 +50,6 @@
               "name": "foo"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -120,7 +114,6 @@
               "name": "bar"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -346,12 +339,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -491,12 +479,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -517,7 +500,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

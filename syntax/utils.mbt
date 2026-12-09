@@ -554,7 +554,7 @@ pub fn loc_of_expression(expr : Expr) -> Location {
     TryOperator(loc~, ..) => loc
     Map(elems=_, loc~) => loc
     Group(expr=_, group=_, loc~) => loc
-    TemplateWriting(expr=_, template=_, is_conditional=_, loc~) => loc
+    TemplateWriting(expr=_, template=_, loc~) => loc
     StaticAssert(asserts=_, body=_) => no_location
   }
 }

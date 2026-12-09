@@ -97,16 +97,13 @@ fn assert_type_desc_list_locs(
 ///|
 test "type desc JSON uses declaration locations for extensible enums" {
   let declaration = type_desc_test_loc(1, 30)
-  let constructor_loc = type_desc_test_loc(12, 14)
-  let desc = ExtensibleEnum(
-    Some(@list.singleton(type_desc_test_constr("A", constructor_loc))),
-  )
+  let desc = ExtensibleEnum
   let json = @basic.show_loc.protect(String, fn() {
     desc.json_repr(declaration)
   })
-  assert_type_desc_list_locs(json, "value", "1:1-1:30", "1:1-1:30", [
-    "1:12-1:14",
-  ])
+  assert_type_desc_node_loc(json, "1:1-1:30")
+  let fields = type_desc_test_object(type_desc_test_object(json)["children"])
+  assert_eq(fields.length(), 0)
 }
 
 ///|
@@ -694,15 +691,6 @@ test "trailing_mark to_json" {
   })
   json_inspect(TrailingMark::None.json_repr(dummy_loc), content={
     "kind": "Trailing::None",
-    "loc": null,
-    "children": Json::empty_object(),
-  })
-}
-
-///|
-test "TryOperatorKind to_json" {
-  json_inspect(TryOperatorKind::Exclamation.json_repr(dummy_loc), content={
-    "kind": "TryOperatorKind::Exclamation",
     "loc": null,
     "children": Json::empty_object(),
   })
@@ -1735,15 +1723,10 @@ test "func to_json" {
         "error_type": {
           "kind": "ErrorType::NoErrorType",
           "loc": null,
-          "children": Json::empty_object(),
+          "children": {},
         },
         "nocancel": null,
-        "kind": {
-          "kind": "FnKind::Lambda",
-          "loc": null,
-          "children": Json::empty_object(),
-        },
-        "has_error": null,
+        "kind": { "kind": "FnKind::Lambda", "loc": null, "children": {} },
         "is_async": null,
       },
     },
@@ -2543,61 +2526,6 @@ test "map_pat_elem to_json" {
 }
 
 ///|
-test "deriving_directive to_json" {
-  let unit_expr = Expr::Unit(loc=dummy_loc, faked=false)
-  let argument = Argument::{ value: unit_expr, kind: Positional, }
-  let deriving_directive = DerivingDirective::{
-    type_name: {
-      name: Dot(pkg="std", id="Show"),
-      is_object: true,
-      loc: dummy_loc,
-    },
-    args: List([argument]),
-    loc: dummy_loc,
-  }
-  json_inspect(deriving_directive.json_repr(), content={
-    "kind": "DerivingDirective",
-    "loc": null,
-    "children": {
-      "type_name": {
-        "kind": "TypeName",
-        "loc": null,
-        "children": {
-          "name": {
-            "kind": "LongIdent::Dot",
-            "loc": null,
-            "children": { "pkg": "std", "id": "Show" },
-          },
-          "is_object": true,
-        },
-      },
-      "args": {
-        "kind": "DerivingDirective::ArgList",
-        "loc": null,
-        "children": [
-          {
-            "kind": "Argument",
-            "loc": null,
-            "children": {
-              "value": {
-                "kind": "Expr::Unit",
-                "loc": null,
-                "children": { "faked": false },
-              },
-              "kind": {
-                "kind": "ArgumentKind::Positional",
-                "loc": null,
-                "children": Json::empty_object(),
-              },
-            },
-          },
-        ],
-      },
-    },
-  })
-}
-
-///|
 test "type_decl to_json" {
   let type_decl_binder = TypeDeclBinder::{ name: Some("T"), loc: dummy_loc, }
   let type_decl = TypeDecl::{
@@ -2608,7 +2536,6 @@ test "type_decl to_json" {
     attrs: List([dummy_attribute]),
     doc: dummy_docstring,
     type_vis: Default,
-    deriving: List([]),
     loc: dummy_loc,
     is_declare: false,
   }
@@ -2627,7 +2554,7 @@ test "type_decl to_json" {
       "components": {
         "kind": "TypeDesc::Abstract",
         "loc": null,
-        "children": Json::empty_object(),
+        "children": {},
       },
       "attrs": {
         "kind": "TypeDecl::AttrList",
@@ -2641,17 +2568,8 @@ test "type_decl to_json" {
         ],
       },
       "doc": "Test documentation",
-      "type_vis": {
-        "kind": "Visibility::Default",
-        "loc": null,
-        "children": Json::empty_object(),
-      },
+      "type_vis": { "kind": "Visibility::Default", "loc": null, "children": {} },
       "is_declare": false,
-      "deriving": {
-        "kind": "TypeDecl::DerivingList",
-        "loc": null,
-        "children": [],
-      },
     },
   })
 }
@@ -2755,12 +2673,7 @@ test "fun_decl to_json" {
         "loc": null,
         "children": { "name": "test_func" },
       },
-      "has_error": null,
-      "is_async": {
-        "kind": "Async",
-        "loc": null,
-        "children": Json::empty_object(),
-      },
+      "is_async": { "kind": "Async", "loc": null, "children": {} },
       "decl_params": {
         "kind": "FunDecl::ParameterList",
         "loc": null,
@@ -2851,13 +2764,9 @@ test "fun_decl to_json" {
       "error_type": {
         "kind": "ErrorType::NoErrorType",
         "loc": null,
-        "children": Json::empty_object(),
+        "children": {},
       },
-      "vis": {
-        "kind": "Visibility::Priv",
-        "loc": null,
-        "children": Json::empty_object(),
-      },
+      "vis": { "kind": "Visibility::Priv", "loc": null, "children": {} },
       "attrs": {
         "kind": "FunDecl::AttrList",
         "loc": null,
@@ -2909,7 +2818,6 @@ test "trait_method_decl to_json" {
         "loc": null,
         "children": { "name": "trait_method" },
       },
-      "has_error": null,
       "is_async": null,
       "quantifiers": {
         "kind": "TraitMethodDecl::QuantifierList",
@@ -2989,13 +2897,13 @@ test "trait_method_decl to_json" {
       "error_type": {
         "kind": "ErrorType::DefaultErrorType",
         "loc": null,
-        "children": Json::empty_object(),
+        "children": {},
       },
       "nocancel": null,
       "has_default": {
         "kind": "TraitMethodDecl::HasDefault",
         "loc": null,
-        "children": Json::empty_object(),
+        "children": {},
       },
       "attrs": {
         "kind": "TraitMethodDecl::AttrList",
@@ -3075,7 +2983,6 @@ test "trait_decl to_json" {
                 "loc": null,
                 "children": { "name": "method" },
               },
-              "has_error": null,
               "is_async": null,
               "quantifiers": {
                 "kind": "TraitMethodDecl::QuantifierList",
@@ -3091,7 +2998,7 @@ test "trait_decl to_json" {
               "error_type": {
                 "kind": "ErrorType::NoErrorType",
                 "loc": null,
-                "children": Json::empty_object(),
+                "children": {},
               },
               "nocancel": null,
               "has_default": null,

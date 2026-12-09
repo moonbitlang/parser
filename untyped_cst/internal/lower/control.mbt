@@ -377,10 +377,10 @@ fn lower_try_expr(node : CstNode) -> @syntax.Expr {
       else_cases.push(lower_case(case_node))
     }
   }
-  let try_else = if else_cases.length() == 0 {
-    None
-  } else {
+  let try_else = if node.first_child_with_label("else") is Some(_) {
     Some(lower_array_to_list(else_cases))
+  } else {
+    None
   }
   let try_loc = lower_try_loc(node)
   let has_try = node
@@ -410,7 +410,6 @@ fn lower_try_operator_expr(node : CstNode) -> @syntax.Expr {
       .first_child_with_label("body")
       .map(lower_expr)
       .unwrap_or(lower_hole_expr(node.loc)),
-    kind=Exclamation,
     try_loc=lower_try_loc(node),
     loc=node.loc,
   )

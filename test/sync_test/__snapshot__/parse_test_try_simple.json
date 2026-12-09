@@ -15,7 +15,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -160,7 +159,6 @@
                       }
                     ]
                   },
-                  "catch_all": false,
                   "try_else": null,
                   "has_try": true
                 }
@@ -278,7 +276,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": null,
                       "has_try": false
                     }
@@ -364,11 +361,6 @@
                                 }
                               }
                             }
-                          },
-                          "kind": {
-                            "kind": "TryOperatorKind::Exclamation",
-                            "loc": null,
-                            "children": {}
                           }
                         }
                       },
@@ -473,7 +465,6 @@
                                   }
                                 ]
                               },
-                              "catch_all": false,
                               "try_else": null,
                               "has_try": true
                             }
@@ -579,7 +570,6 @@
                                       }
                                     ]
                                   },
-                                  "catch_all": false,
                                   "try_else": null,
                                   "has_try": false
                                 }
@@ -653,11 +643,6 @@
                                             }
                                           }
                                         }
-                                      },
-                                      "kind": {
-                                        "kind": "TryOperatorKind::Exclamation",
-                                        "loc": null,
-                                        "children": {}
                                       }
                                     }
                                   },
@@ -738,7 +723,6 @@
                                               }
                                             ]
                                           },
-                                          "catch_all": false,
                                           "try_else": null,
                                           "has_try": true
                                         }
@@ -820,7 +804,6 @@
                                                   }
                                                 ]
                                               },
-                                              "catch_all": false,
                                               "try_else": null,
                                               "has_try": false
                                             }
@@ -870,11 +853,6 @@
                                                         }
                                                       }
                                                     }
-                                                  },
-                                                  "kind": {
-                                                    "kind": "TryOperatorKind::Exclamation",
-                                                    "loc": null,
-                                                    "children": {}
                                                   }
                                                 }
                                               },
@@ -954,7 +932,6 @@
                                                           }
                                                         ]
                                                       },
-                                                      "catch_all": false,
                                                       "try_else": null,
                                                       "has_try": true
                                                     }
@@ -1035,7 +1012,6 @@
                                                               }
                                                             ]
                                                           },
-                                                          "catch_all": false,
                                                           "try_else": null,
                                                           "has_try": false
                                                         }
@@ -1084,11 +1060,6 @@
                                                                     }
                                                                   }
                                                                 }
-                                                              },
-                                                              "kind": {
-                                                                "kind": "TryOperatorKind::Exclamation",
-                                                                "loc": null,
-                                                                "children": {}
                                                               }
                                                             }
                                                           },
@@ -1181,7 +1152,6 @@
                                                                       }
                                                                     ]
                                                                   },
-                                                                  "catch_all": false,
                                                                   "try_else": null,
                                                                   "has_try": true
                                                                 }
@@ -1275,7 +1245,6 @@
                                                                           }
                                                                         ]
                                                                       },
-                                                                      "catch_all": false,
                                                                       "try_else": null,
                                                                       "has_try": false
                                                                     }
@@ -1337,11 +1306,6 @@
                                                                                 "children": {}
                                                                               }
                                                                             }
-                                                                          },
-                                                                          "kind": {
-                                                                            "kind": "TryOperatorKind::Exclamation",
-                                                                            "loc": null,
-                                                                            "children": {}
                                                                           }
                                                                         }
                                                                       },
@@ -1428,7 +1392,6 @@
                                                                                   }
                                                                                 ]
                                                                               },
-                                                                              "catch_all": false,
                                                                               "try_else": null,
                                                                               "has_try": true
                                                                             }
@@ -1516,7 +1479,6 @@
                                                                                       }
                                                                                     ]
                                                                                   },
-                                                                                  "catch_all": false,
                                                                                   "try_else": null,
                                                                                   "has_try": false
                                                                                 }
@@ -1572,11 +1534,6 @@
                                                                                             }
                                                                                           }
                                                                                         }
-                                                                                      },
-                                                                                      "kind": {
-                                                                                        "kind": "TryOperatorKind::Exclamation",
-                                                                                        "loc": null,
-                                                                                        "children": {}
                                                                                       }
                                                                                     }
                                                                                   },
@@ -1690,7 +1647,6 @@
                                                                                               }
                                                                                             ]
                                                                                           },
-                                                                                          "catch_all": false,
                                                                                           "try_else": null,
                                                                                           "has_try": true
                                                                                         }
@@ -1805,7 +1761,6 @@
                                                                                                   }
                                                                                                 ]
                                                                                               },
-                                                                                              "catch_all": false,
                                                                                               "try_else": null,
                                                                                               "has_try": false
                                                                                             }
@@ -1888,11 +1843,6 @@
                                                                                                         "children": {}
                                                                                                       }
                                                                                                     }
-                                                                                                  },
-                                                                                                  "kind": {
-                                                                                                    "kind": "TryOperatorKind::Exclamation",
-                                                                                                    "loc": null,
-                                                                                                    "children": {}
                                                                                                   }
                                                                                                 }
                                                                                               },
@@ -1959,7 +1909,6 @@
                                                                                                                     "loc": null,
                                                                                                                     "children": {}
                                                                                                                   },
-                                                                                                                  "has_error": null,
                                                                                                                   "is_async": null
                                                                                                                 }
                                                                                                               }
@@ -2003,7 +1952,6 @@
                                                                                                           }
                                                                                                         ]
                                                                                                       },
-                                                                                                      "catch_all": false,
                                                                                                       "try_else": null,
                                                                                                       "has_try": true
                                                                                                     }
@@ -2071,7 +2019,6 @@
                                                                                                                         "loc": null,
                                                                                                                         "children": {}
                                                                                                                       },
-                                                                                                                      "has_error": null,
                                                                                                                       "is_async": null
                                                                                                                     }
                                                                                                                   }
@@ -2115,7 +2062,6 @@
                                                                                                               }
                                                                                                             ]
                                                                                                           },
-                                                                                                          "catch_all": false,
                                                                                                           "try_else": null,
                                                                                                           "has_try": false
                                                                                                         }
@@ -2183,7 +2129,6 @@
                                                                                                                             "loc": null,
                                                                                                                             "children": {}
                                                                                                                           },
-                                                                                                                          "has_error": null,
                                                                                                                           "is_async": null
                                                                                                                         }
                                                                                                                       }
@@ -2195,11 +2140,6 @@
                                                                                                                     "children": {}
                                                                                                                   }
                                                                                                                 }
-                                                                                                              },
-                                                                                                              "kind": {
-                                                                                                                "kind": "TryOperatorKind::Exclamation",
-                                                                                                                "loc": null,
-                                                                                                                "children": {}
                                                                                                               }
                                                                                                             }
                                                                                                           },
@@ -2278,7 +2218,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -2388,7 +2327,6 @@
                               }
                             ]
                           },
-                          "catch_all": false,
                           "try_else": null,
                           "has_try": false
                         }
@@ -2452,7 +2390,6 @@
                               }
                             ]
                           },
-                          "catch_all": false,
                           "try_else": null,
                           "has_try": false
                         }
@@ -2531,7 +2468,6 @@
                                   }
                                 ]
                               },
-                              "catch_all": false,
                               "try_else": null,
                               "has_try": false
                             }
@@ -2628,7 +2564,6 @@
                                           }
                                         ]
                                       },
-                                      "catch_all": false,
                                       "try_else": null,
                                       "has_try": false
                                     }
@@ -2692,7 +2627,6 @@
                               }
                             ]
                           },
-                          "catch_all": false,
                           "try_else": null,
                           "has_try": false
                         }
@@ -2762,7 +2696,6 @@
                                           }
                                         ]
                                       },
-                                      "catch_all": false,
                                       "try_else": null,
                                       "has_try": false
                                     }
@@ -2832,7 +2765,6 @@
                                           }
                                         ]
                                       },
-                                      "catch_all": false,
                                       "try_else": null,
                                       "has_try": false
                                     }

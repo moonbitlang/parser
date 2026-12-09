@@ -577,23 +577,6 @@ pub fn raw_token_semantic_children(
           true,
         ),
       )
-    LT_QUESTION =>
-      push_child(
-        children,
-        Some("flag"),
-        bool_marker_node(
-          fn(loc, source_span, children) {
-            let value = match payload_from_children(children) {
-              Some(Bool(value)) => value
-              _ => false
-            }
-            @node.CstNode::flag_conditional(value~, loc~, source_span~)
-          },
-          loc.start,
-          source_span.0,
-          true,
-        ),
-      )
     PLUS_EQUAL | AUGMENTED_ASSIGNMENT(_) =>
       push_child(
         children,

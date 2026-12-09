@@ -15,7 +15,6 @@
               "name": "fib"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2254,12 +2253,7 @@
               "attr": "all"
             }
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -2280,7 +2274,6 @@
               "name": "test_struct"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2460,7 +2453,6 @@
               "name": "test_args"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4802,12 +4794,7 @@
               "attr": "all"
             }
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -4828,7 +4815,6 @@
               "name": "test_enum"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4964,7 +4950,6 @@
               "name": "generic_fn"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5134,7 +5119,6 @@
                       "name": "dispose"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -5339,12 +5323,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -5398,7 +5377,6 @@
           "name": "dispose"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -5530,7 +5508,6 @@
               "name": "newDisposable"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5726,7 +5703,6 @@
               "name": "testAsync"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,

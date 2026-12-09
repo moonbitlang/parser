@@ -301,7 +301,8 @@ fn parse_expr_simple(state : ParserState, boundary : ExprBoundary) -> CstNode {
     Some((DEFER, _, _)) | Some((ERRDEFER, _, _)) => parse_defer_statement(state)
     Some((PROOF_ASSERT, _, _)) => parse_proof_assert_statement(state)
     Some((PROOF_LET, _, _)) => parse_proof_let_statement(state)
-    Some((TRY, _, _)) | Some((TRY_EXCLAMATION, _, _)) => parse_try_expr(state)
+    Some((TRY, _, _)) => parse_try_expr(state)
+    Some((TRY_EXCLAMATION, _, _)) => parse_try_operator_expr(state)
     Some((RETURN, _, _)) =>
       parse_keyword_value_expr(
         state,

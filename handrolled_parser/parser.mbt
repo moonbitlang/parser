@@ -724,6 +724,31 @@ fn State::parse_top_func(
 }
 
 ///|
+fn State::parse_using_target(
+  self : Self,
+  lower : Bool,
+  context : String,
+) -> @syntax.AliasTarget {
+  let loc = self.peek_location()
+  let name = if lower {
+    self.expect_lident(context~)
+  } else {
+    self.expect_uident(context~)
+  }
+  // Recover a removed rename locally: a soft keyword such as `extend` here
+  // must not be mistaken for the start of the next top-level declaration.
+  if self.peek_token() is AS {
+    self.report_unexpected(AS, [TK_COMMA, TK_RBRACE], self.peek_location())
+    self.skip()
+    match self.peek_token() {
+      LIDENT(_) | UIDENT(_) | EXTEND => self.skip()
+      _ => ()
+    }
+  }
+  { binder: { name, loc, }, target: None, }
+}
+
+///|
 fn State::parse_alias_target(
   self : Self,
   lower : Bool,
@@ -860,7 +885,8 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
           Error(exception_decl)
         }
       }
-      let deriving = self.parse_deriving_directive_list()
+
+      self.reject_postfixed_derive()
       let loc = self.loc_start_with(spos)
       TopTypeDef({
         tycon,
@@ -869,7 +895,6 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
         components,
         type_vis: vis,
         doc: DocString::empty(),
-        deriving,
         loc,
         attrs,
         is_declare,
@@ -901,14 +926,14 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
             components: Abstract,
             type_vis: vis,
             doc: DocString::empty(),
-            deriving: List([]),
             loc,
             attrs,
             is_declare,
           })
         }
       }
-      let deriving = self.parse_deriving_directive_list()
+
+      self.reject_postfixed_derive()
       let loc = self.loc_start_with(spos)
       TopTypeDef({
         tycon,
@@ -917,7 +942,6 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
         components,
         type_vis: vis,
         doc: DocString::empty(),
-        deriving,
         loc,
         attrs,
         is_declare,
@@ -942,7 +966,8 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
         }
         _ => self.parse_struct_body()
       }
-      let deriving = self.parse_deriving_directive_list()
+
+      self.reject_postfixed_derive()
       let loc = self.loc_start_with(spos)
       TopTypeDef({
         tycon,
@@ -951,7 +976,6 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
         components,
         type_vis: vis,
         doc: DocString::empty(),
-        deriving,
         loc,
         attrs,
         is_declare,
@@ -970,7 +994,8 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
           State::parse_constr_decl,
         )
         |> @list.List
-      let deriving = self.parse_deriving_directive_list()
+
+      self.reject_postfixed_derive()
       let loc = self.loc_start_with(spos)
       TopTypeDef({
         tycon,
@@ -979,7 +1004,6 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
         components: Variant(constrs),
         type_vis: vis,
         doc: DocString::empty(),
-        deriving,
         loc,
         attrs,
         is_declare,
@@ -1004,23 +1028,6 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
           )
           |> @list.List
         ExtendEnum(target~, constructors~)
-      } else if self.peek_token() is LBRACE {
-        if target.name is Dot(..) {
-          self.report_unexpected(
-            self.peek_token(),
-            [TK_PLUS_EQUAL],
-            self.peek_location(),
-          )
-        }
-        let constrs = self.surround_series(
-            invalid_delims=[TK_COMMA],
-            left=TK_LBRACE,
-            right=TK_RBRACE,
-            delim=TK_SEMI,
-            State::parse_constr_decl,
-          )
-          |> @list.List
-        ExtensibleEnum(Some(constrs))
       } else {
         if target.name is Dot(..) {
           self.report_unexpected(
@@ -1029,9 +1036,18 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
             self.peek_location(),
           )
         }
-        ExtensibleEnum(None)
+        if self.peek_token() is LBRACE {
+          let loc = self.peek_location()
+          self.report_error({
+            loc,
+            msg: "Extensible enum constructors require a separate `+=` extension.",
+          })
+          self.skip_balanced(TK_LBRACE, TK_RBRACE)
+        }
+        ExtensibleEnum
       }
-      let deriving = self.parse_deriving_directive_list()
+
+      self.reject_postfixed_derive()
       let loc = self.loc_start_with(spos)
       TopTypeDef({
         tycon,
@@ -1040,7 +1056,6 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
         components,
         type_vis: vis,
         doc: DocString::empty(),
-        deriving,
         loc,
         attrs,
         is_declare,
@@ -1362,21 +1377,21 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
           fn(state) {
             match state.peek_token() {
               LIDENT(_) | EXTEND => {
-                let target = state.parse_alias_target(true, "value name")
+                let target = state.parse_using_target(true, "value name")
                 (target, @syntax.UsingKind::Value)
               }
               UIDENT(_) => {
-                let target = state.parse_alias_target(false, "constant name")
+                let target = state.parse_using_target(false, "constant name")
                 (target, Value)
               }
               TYPE => {
                 state.skip()
-                let target = state.parse_alias_target(false, "type name")
+                let target = state.parse_using_target(false, "type name")
                 (target, Type)
               }
               TRAIT => {
                 state.skip()
-                let target = state.parse_alias_target(false, "trait name")
+                let target = state.parse_using_target(false, "trait name")
                 (target, Trait)
               }
               other => {
@@ -1525,53 +1540,6 @@ fn State::parse_record_constr_decl(
     attrs,
     loc: self.loc_start_with(spos),
   }
-}
-
-///|
-fn State::parse_deriving_directive_list(
-  self : Self,
-) -> List[@syntax.DerivingDirective] {
-  if self.mode is Panic(_) {
-    return List([])
-  }
-  if self.peek_token() is DERIVE {
-    self.skip()
-    let directives = self.surround_series(
-      left=TK_LPAREN,
-      right=TK_RPAREN,
-      delim=TK_COMMA,
-      State::parse_deriving_directive,
-    )
-    List(directives)
-  } else {
-    List([])
-  }
-}
-
-///|
-fn State::parse_deriving_directive(self : Self) -> @syntax.DerivingDirective {
-  if self.mode is Panic(loc~, ..) {
-    return {
-      type_name: { name: Ident(name=""), is_object: false, loc, },
-      args: List([]),
-      loc,
-    }
-  }
-  let spos = self.peek_spos()
-  let type_name = self.parse_type_name()
-  let args = if self.peek_token() is LPAREN {
-    self.surround_series(
-      left=TK_LPAREN,
-      right=TK_RPAREN,
-      delim=TK_COMMA,
-      State::parse_argument,
-    )
-    |> @list.List
-  } else {
-    List([])
-  }
-  let loc = self.loc_start_with(spos)
-  { type_name, args, loc, }
 }
 
 ///|
@@ -2979,7 +2947,7 @@ fn State::parse_try_exclamation(self : Self) -> @syntax.Expr {
   self.skip()
   let body = self.parse_pipe_expr(parsed=None)
   let loc = self.loc_start_with(spos)
-  TryOperator(body~, kind=Exclamation, try_loc~, loc~)
+  TryOperator(body~, try_loc~, loc~)
 }
 
 ///|
@@ -3744,12 +3712,14 @@ fn State::parse_pipe_expr(self : Self, parsed~ : @syntax.Expr?) -> @syntax.Expr 
           )
           @syntax.Expr::Function(func~, loc~)
         } else {
-          match self.try_parse_arrow_fn_expr() {
+          match self.try_parse_arrow_fn_expr(explicit_brace_body=true) {
             Ok(fn_expr) => {
               // error recover: `(x) => e`, `e1 |> (x,y) => e2` or `e1 |> (x : Int) => e2`
               let loc = fn_expr.loc()
-              ignore(loc)
-              // self.report_unexpected_structure(found="form of anonymous function", expected="`x => { ... }`", loc~)
+              self.report_error({
+                loc,
+                msg: "A forward pipeline arrow must have the form `name => { ... }`.",
+              })
               fn_expr
             }
             Err(parsed) =>
@@ -4063,13 +4033,7 @@ fn State::parse_postfix_expr(
       self.expect_token(TK_LT_PLUS)
       let template = self.parse_template_literal_expr()
       let loc = self.loc_start_with(spos)
-      TemplateWriting(expr~, template~, is_conditional=false, loc~)
-    }
-    LT_QUESTION => {
-      self.expect_token(TK_LT_QUESTION)
-      let template = self.parse_template_literal_expr()
-      let loc = self.loc_start_with(spos)
-      TemplateWriting(expr~, template~, is_conditional=true, loc~)
+      TemplateWriting(expr~, template~, loc~)
     }
     _ => expr
   }
@@ -4887,38 +4851,13 @@ fn State::parse_coloncolon_expr(self : Self) -> @syntax.Expr {
 }
 
 ///|
-fn State::parse_template_object_expr(self : Self) -> @syntax.Expr {
-  let spos = self.peek_spos()
-  let elems = self.surround_series(
-    left=TK_LBRACE,
-    right=TK_RBRACE,
-    delim=TK_COMMA,
-    fn(state) -> @syntax.MapExprElem {
-      let elem_spos = state.peek_spos()
-      let key_loc = state.peek_location()
-      let key = match state.peek_token() {
-        STRING(x) => {
-          state.expect_token(TK_STRING)
-          x
-        }
-        other => {
-          state.report_unexpected(other, [TK_STRING], key_loc)
-          state.panic() |> ignore
-          ""
-        }
-      }
-      state.expect_token(TK_COLON)
-      let expr = state.parse_expr()
-      let loc = state.loc_start_with(elem_spos)
-      { key: String(key), expr, key_loc, loc, }
-    },
-  )
-  let loc = self.loc_start_with(spos)
-  Map(elems=List(elems), loc~)
-}
-
-///|
 fn State::parse_template_literal_expr(self : Self) -> @syntax.Expr {
+  if self.peek_token() is LBRACE {
+    let loc = self.peek_location()
+    self.report_failed_to_parse(self.peek_token(), "template string", loc)
+    self.skip_balanced(TK_LBRACE, TK_RBRACE)
+    return Hole(loc~, kind=Synthesized)
+  }
   match self.peek_token() {
     STRING(x) => {
       let loc = self.peek_location()
@@ -4965,7 +4904,6 @@ fn State::parse_template_literal_expr(self : Self) -> @syntax.Expr {
       let loc = self.loc_start_with(spos)
       MultilineString(elems=List(elems), loc~)
     }
-    LBRACE => self.parse_template_object_expr()
     other => {
       let loc = self.peek_location()
       self.report_failed_to_parse(other, "template string", loc)
@@ -6046,4 +5984,39 @@ pub fn parse_expr(tokens : Array[Triple]) -> (@syntax.Expr, Array[Report]) {
   let loc = self.loc_start_with(loc_start)
   let expr = Statement::compact_rev(@list.List(stmts).rev(), loc~)
   (expr, self.diagnostics)
+}
+
+///|
+fn State::skip_balanced(
+  self : Self,
+  opening : TokenKind,
+  closing : TokenKind,
+) -> Unit {
+  if self.peek_kind() != opening {
+    return
+  }
+  self.skip()
+  let mut depth = 1
+  while depth > 0 && !(self.peek_token() is EOF) {
+    if self.peek_kind() == opening {
+      depth += 1
+    }
+    if self.peek_kind() == closing {
+      depth -= 1
+    }
+    self.skip()
+  }
+}
+
+///|
+fn State::reject_postfixed_derive(self : Self) -> Unit {
+  if self.peek_token() is DERIVE {
+    let loc = self.peek_location()
+    self.report_error({
+      loc,
+      msg: "Postfixed `derive` is no longer supported; use `#derive(...)`.",
+    })
+    self.skip()
+    self.skip_balanced(TK_LPAREN, TK_RPAREN)
+  }
 }

@@ -835,23 +835,6 @@ test "structured declarations keep their spelling in scalar token payloads" {
   }
   @test.assert_eq(api_payload_leaf(using_item) is None, true)
 
-  let deriving_result = @untyped_cst.parse_structure("type U derive(Eq)")
-  guard api_find_node(deriving_result.root(), fn(node) {
-      node.kind is Clause_DerivingDirective
-    })
-    is Some(deriving) else {
-    fail("expected deriving directive")
-  }
-  @test.assert_eq(api_payload_leaf(deriving) is None, true)
-  @test.assert_eq(
-    api_find_node(deriving, fn(node) {
-      node.kind is Syntax_Token(TK_UIDENT) &&
-      api_leaf_payload(node) is Some(String("Eq"))
-    })
-    is Some(_),
-    true,
-  )
-
   let enum_result = @untyped_cst.parse_structure("enum E { A }")
   guard api_find_node(enum_result.root(), fn(node) {
       node.kind is Clause_ConstructorDecl

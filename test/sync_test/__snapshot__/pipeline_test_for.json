@@ -15,7 +15,6 @@
               "name": "basic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -361,7 +360,6 @@
               "name": "nested"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -987,7 +985,6 @@
               "name": "multi_binder"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1959,7 +1956,6 @@
               "name": "for_return"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2438,7 +2434,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               },
@@ -3173,7 +3168,6 @@
               "name": "for_break_continue"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3912,7 +3906,6 @@
               "name": "simultaneous_update"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4611,7 +4604,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

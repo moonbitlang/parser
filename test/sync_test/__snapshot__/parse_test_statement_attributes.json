@@ -15,7 +15,6 @@
               "name": "attributed_statements"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -403,7 +402,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -574,7 +572,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -694,7 +691,6 @@
                                     "loc": null,
                                     "children": {}
                                   },
-                                  "has_error": null,
                                   "is_async": null
                                 }
                               },
@@ -810,7 +806,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": {
                                         "kind": "Async",
                                         "loc": null,
@@ -1784,7 +1779,6 @@
               "name": "attributed_break_and_continue"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1975,7 +1969,6 @@
               "name": "attributed_return"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2080,7 +2073,6 @@
               "name": "attributed_raise"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",

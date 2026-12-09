@@ -180,12 +180,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -264,7 +259,6 @@
           "name": "output"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -982,7 +976,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               },
@@ -1231,7 +1224,6 @@
               "name": "from_array"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2076,7 +2068,6 @@
               "name": "map_with_error"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3082,12 +3073,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -3108,7 +3094,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -3568,7 +3553,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -3584,11 +3568,6 @@
                             ]
                           }
                         }
-                      },
-                      "kind": {
-                        "kind": "TryOperatorKind::Exclamation",
-                        "loc": null,
-                        "children": {}
                       }
                     }
                   },
@@ -4005,7 +3984,6 @@
                                                 "loc": null,
                                                 "children": {}
                                               },
-                                              "has_error": null,
                                               "is_async": null
                                             }
                                           }
@@ -4153,11 +4131,6 @@
                                         ]
                                       }
                                     }
-                                  },
-                                  "kind": {
-                                    "kind": "TryOperatorKind::Exclamation",
-                                    "loc": null,
-                                    "children": {}
                                   }
                                 }
                               },

@@ -330,7 +330,6 @@
               "name": "bytes_to_string"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -604,7 +603,6 @@
                                     "loc": null,
                                     "children": {}
                                   },
-                                  "has_error": null,
                                   "is_async": null
                                 }
                               }
@@ -682,7 +680,6 @@
               "name": "show"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1142,7 +1139,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -3073,7 +3069,6 @@
               "name": "join"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3292,7 +3287,6 @@
               "name": "pick"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3511,7 +3505,6 @@
               "name": "f"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",

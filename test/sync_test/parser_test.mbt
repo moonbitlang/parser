@@ -12,7 +12,7 @@ test "pipeline_test_capture_js_builtin_string" (t : @test.Test) {
 
 ///|
 test "pipeline_test_except" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -122,7 +122,7 @@ test "pipeline_test_string_unsafe_get" (t : @test.Test) {
 
 ///|
 test "pipeline_test_derive" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -162,7 +162,7 @@ test "pipeline_test_array_copy2" (t : @test.Test) {
 
 ///|
 test "parse_test_bytes_interp_template_writing" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -197,7 +197,7 @@ test "pipeline_test_add_string" (t : @test.Test) {
 
 ///|
 test "pipeline_test_bytesview_in_error" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -277,7 +277,7 @@ test "pipeline_test_bind_ty_args" (t : @test.Test) {
 
 ///|
 test "pipeline_test_inline_raise" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -317,7 +317,7 @@ test "pipeline_test_array_spread_map" (t : @test.Test) {
 
 ///|
 test "pipeline_test_error_to_json" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -327,7 +327,7 @@ test "pipeline_test_contify_bug" (t : @test.Test) {
 
 ///|
 test "pipeline_test_catch_all" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -352,7 +352,7 @@ test "pipeline_test_bytesview_mtype" (t : @test.Test) {
 
 ///|
 test "pipeline_test_suberror_derive" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -392,12 +392,12 @@ test "pipeline_test_readonlyarray" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valtype_generic" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
 test "pipeline_test_valtype_single_elem_rec" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -522,7 +522,7 @@ test "pipeline_test_bad_bytes_sub_string" (t : @test.Test) {
 
 ///|
 test "pipeline_test_compare_and_eq" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -537,7 +537,7 @@ test "pipeline_test_boxed_u64_object" (t : @test.Test) {
 
 ///|
 test "pipeline_test_obj_in_arr" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -547,7 +547,7 @@ test "pipeline_test_bytes" (t : @test.Test) {
 
 ///|
 test "pipeline_test_bitstring_rev" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -557,7 +557,7 @@ test "pipeline_test_option_test" (t : @test.Test) {
 
 ///|
 test "pipeline_test_templated_writing" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -632,7 +632,7 @@ test "pipeline_test_tuple_struct_ind_rec" (t : @test.Test) {
 
 ///|
 test "pipeline_test_derive_hash" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -677,12 +677,12 @@ test "pipeline_test_view_intrinsics" (t : @test.Test) {
 
 ///|
 test "pipeline_test_fnmatch" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
 test "pipeline_test_async_question" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -752,7 +752,7 @@ test "parse_test_trait_obj_fn_apply" (t : @test.Test) {
 
 ///|
 test "pipeline_test_newtype_interface" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -772,7 +772,7 @@ test "pipeline_test_seq_range_if" (t : @test.Test) {
 
 ///|
 test "pipeline_test_augmented4" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -787,7 +787,7 @@ test "pipeline_test_local_method" (t : @test.Test) {
 
 ///|
 test "pipeline_test_vector2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -867,7 +867,7 @@ test "pipeline_test_int64_bitwise" (t : @test.Test) {
 
 ///|
 test "pipeline_test_tuple_struct5" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -897,7 +897,7 @@ test "pipeline_test_object_as_object" (t : @test.Test) {
 
 ///|
 test "pipeline_test_async_and_err" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -972,7 +972,7 @@ test "pipeline_test_iter_by_default_places" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valtype_tuple_struct" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -997,7 +997,7 @@ test "parse_test_toplevel_test" (t : @test.Test) {
 
 ///|
 test "pipeline_test_derive2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1042,7 +1042,7 @@ test "parse_test_negative_literal_pattern" (t : @test.Test) {
 
 ///|
 test "pipeline_test_defer_effect" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1087,7 +1087,7 @@ test "pipeline_test_labelled_block" (t : @test.Test) {
 
 ///|
 test "pipeline_test_as_view_wrap_ok" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1162,7 +1162,7 @@ test "pipeline_test_error_to_string" (t : @test.Test) {
 
 ///|
 test "pipeline_test_json_roundtrip" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1177,7 +1177,7 @@ test "pipeline_test_view_taking_intrinsics" (t : @test.Test) {
 
 ///|
 test "pipeline_test_error_handle9" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1222,7 +1222,7 @@ test "pipeline_test_mutable_alias" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valtype_self_ref2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1287,7 +1287,7 @@ test "pipeline_test_obj_self_is_null" (t : @test.Test) {
 
 ///|
 test "pipeline_test_test_lift_data" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1307,7 +1307,7 @@ test "pipeline_test_label_loop_foreach3" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_basic" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1347,7 +1347,7 @@ test "pipeline_test_trait_obj2" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_array2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1397,7 +1397,7 @@ test "pipeline_test_num_test" (t : @test.Test) {
 
 ///|
 test "pipeline_test_error_handle7" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1552,7 +1552,7 @@ test "pipeline_test_compare_test" (t : @test.Test) {
 
 ///|
 test "pipeline_test_constr_field2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1607,12 +1607,12 @@ test "parse_test_enumview" (t : @test.Test) {
 
 ///|
 test "pipeline_test_static_toplevel_let_big_enum" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
 test "pipeline_test_bitstring_mixed2" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -1647,7 +1647,7 @@ test "pipeline_test_constr_pattern_no_payload" (t : @test.Test) {
 
 ///|
 test "pipeline_test_lisp_tokenizer" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1682,7 +1682,7 @@ test "pipeline_test_init_return" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_ref_capture" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1692,7 +1692,7 @@ test "pipeline_test_with_pattern_overloading" (t : @test.Test) {
 
 ///|
 test "pipeline_test_explicit_method" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1857,7 +1857,7 @@ test "pipeline_test_rename_mono" (t : @test.Test) {
 
 ///|
 test "pipeline_test_layout_table_pressure" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1867,7 +1867,7 @@ test "parse_test_local_attrs" (t : @test.Test) {
 
 ///|
 test "pipeline_test_tuple_struct2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -1962,7 +1962,7 @@ test "pipeline_test_err_use_core" (t : @test.Test) {
 
 ///|
 test "pipeline_test_bitstring_complex" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -1997,7 +1997,7 @@ test "pipeline_test_refeq" (t : @test.Test) {
 
 ///|
 test "pipeline_test_generator2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2007,7 +2007,7 @@ test "pipeline_test_get_slice_corner_case" (t : @test.Test) {
 
 ///|
 test "pipeline_test_templated_writing_lambda" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2027,7 +2027,7 @@ test "pipeline_test_match_readonlyarray" (t : @test.Test) {
 
 ///|
 test "parse_test_escape" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -2057,7 +2057,7 @@ test "pipeline_test_todo_wrap_ok" (t : @test.Test) {
 
 ///|
 test "pipeline_test_array_valtype_ref" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2097,7 +2097,7 @@ test "pipeline_test_match_stringview2" (t : @test.Test) {
 
 ///|
 test "parse_test_conditional_template_writing_ambiguous" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2122,7 +2122,7 @@ test "pipeline_test_handle_error_upcast" (t : @test.Test) {
 
 ///|
 test "pipeline_test_simple_bitstring" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -2142,7 +2142,7 @@ test "pipeline_test_contify_return_tail" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_global" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2162,7 +2162,7 @@ test "pipeline_test_well_known_single" (t : @test.Test) {
 
 ///|
 test "pipeline_test_contify_local_error_raising" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2177,7 +2177,7 @@ test "parse_test_explicit_record" (t : @test.Test) {
 
 ///|
 test "pipeline_test_assoc_array" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2207,7 +2207,7 @@ test "pipeline_test_005" (t : @test.Test) {
 
 ///|
 test "pipeline_test_bitstring_array_byte" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -2332,7 +2332,7 @@ test "pipeline_test_nested_valtype_layout" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_ref_array" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2352,7 +2352,7 @@ test "pipeline_test_is_lexmatch" (t : @test.Test) {
 
 ///|
 test "pipeline_test_tuple_struct" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2392,7 +2392,7 @@ test "pipeline_test_empty_json" (t : @test.Test) {
 
 ///|
 test "pipeline_test_newtype5" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2497,7 +2497,7 @@ test "pipeline_test_match_string_length" (t : @test.Test) {
 
 ///|
 test "pipeline_test_const_init_order" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2527,7 +2527,7 @@ test "pipeline_test_string_range_equal" (t : @test.Test) {
 
 ///|
 test "pipeline_test_pipe_arrow_fn" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2537,7 +2537,7 @@ test "pipeline_test_constant_error_constructor" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_array" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2612,7 +2612,7 @@ test "pipeline_test_newtype_rec_funcref_erasure" (t : @test.Test) {
 
 ///|
 test "pipeline_test_static_toplevel_let" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2622,7 +2622,7 @@ test "pipeline_test_ctz_test" (t : @test.Test) {
 
 ///|
 test "pipeline_test_bitstring_range" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -2692,7 +2692,7 @@ test "pipeline_test_array_int16" (t : @test.Test) {
 
 ///|
 test "pipeline_test_op_as_view" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2777,7 +2777,7 @@ test "pipeline_test_012" (t : @test.Test) {
 
 ///|
 test "pipeline_test_struct_constructor" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2812,7 +2812,7 @@ test "pipeline_test_int_of_error_test2" (t : @test.Test) {
 
 ///|
 test "parse_test_augmented" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2832,7 +2832,7 @@ test "pipeline_test_match_string" (t : @test.Test) {
 
 ///|
 test "pipeline_test_error_to_repr" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2857,7 +2857,7 @@ test "parse_test_defer" (t : @test.Test) {
 
 ///|
 test "pipeline_test_typing_coverage" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -2952,12 +2952,12 @@ test "pipeline_test_question_optional_arg" (t : @test.Test) {
 
 ///|
 test "pipeline_test_default_arg_effect" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
 test "pipeline_test_newtype2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3017,7 +3017,7 @@ test "pipeline_test_empty_error" (t : @test.Test) {
 
 ///|
 test "pipeline_test_augmented" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3072,7 +3072,7 @@ test "pipeline_test_iter_literal" (t : @test.Test) {
 
 ///|
 test "pipeline_test_vector" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3082,12 +3082,12 @@ test "parse_test_import" (t : @test.Test) {
 
 ///|
 test "pipeline_test_mcore_inline_err" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
 test "pipeline_test_typing_coverage_errors" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3192,7 +3192,7 @@ test "pipeline_test_eq_type" (t : @test.Test) {
 
 ///|
 test "pipeline_test_debug" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3277,7 +3277,7 @@ test "pipeline_test_pipe" (t : @test.Test) {
 
 ///|
 test "pipeline_test_option_char" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3337,12 +3337,12 @@ test "pipeline_test_github_16" (t : @test.Test) {
 
 ///|
 test "pipeline_test_contify_handle_error" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
 test "pipeline_test_derive_from_json_default" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3382,7 +3382,7 @@ test "pipeline_test_valtype_self_ref1" (t : @test.Test) {
 
 ///|
 test "pipeline_test_large_struct" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3392,7 +3392,7 @@ test "parse_test_underscore_test" (t : @test.Test) {
 
 ///|
 test "pipeline_test_large_enum_with_payload" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3407,7 +3407,7 @@ test "pipeline_test_num_literal" (t : @test.Test) {
 
 ///|
 test "pipeline_test_001" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3442,7 +3442,7 @@ test "pipeline_test_utf16_escape" (t : @test.Test) {
 
 ///|
 test "pipeline_test_obj_in_struct" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3502,7 +3502,7 @@ test "pipeline_test_issue915" (t : @test.Test) {
 
 ///|
 test "pipeline_test_tuple_struct_inner" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3527,7 +3527,7 @@ test "pipeline_test_uint64_conversion" (t : @test.Test) {
 
 ///|
 test "pipeline_test_error_handle6" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3562,12 +3562,12 @@ test "pipeline_test_unicode_with_sign" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_error" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
 test "pipeline_test_tuple_struct_interface" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3607,7 +3607,7 @@ test "parse_test_package" (t : @test.Test) {
 
 ///|
 test "pipeline_test_error_polymorphism" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3622,7 +3622,7 @@ test "parse_test_catch_noraise" (t : @test.Test) {
 
 ///|
 test "pipeline_test_newtype3" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3652,12 +3652,12 @@ test "pipeline_test_int_of_error_test1" (t : @test.Test) {
 
 ///|
 test "pipeline_test_conditional_template_writing" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
 test "pipeline_test_errdefer" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3672,12 +3672,12 @@ test "pipeline_test_newtype_of_func" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valtype_single_elem_fields" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
 test "pipeline_test_valtype_single_elem" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3687,7 +3687,7 @@ test "pipeline_test_closure3" (t : @test.Test) {
 
 ///|
 test "pipeline_test_uninit_array" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3732,7 +3732,7 @@ test "pipeline_test_async_trait2" (t : @test.Test) {
 
 ///|
 test "pipeline_test_eval_order" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3827,7 +3827,7 @@ test "pipeline_test_mut" (t : @test.Test) {
 
 ///|
 test "pipeline_test_error_poly_raise" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3872,7 +3872,7 @@ test "pipeline_test_partial_match" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_capture" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3922,7 +3922,7 @@ test "pipeline_test_fib3" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valtype_single_elem_option" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -3952,12 +3952,12 @@ test "pipeline_test_array_intrinsic" (t : @test.Test) {
 
 ///|
 test "parse_test_utf16_escape" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
 test "pipeline_test_list_comprehension" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4042,7 +4042,7 @@ test "pipeline_test_match_bytes" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valtype_indirect_rec" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4152,7 +4152,7 @@ test "pipeline_test_error_no_payload" (t : @test.Test) {
 
 ///|
 test "pipeline_test_error_poly_dce" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4207,7 +4207,7 @@ test "pipeline_test_err_refutable_pat" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_cast2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4292,7 +4292,7 @@ test "pipeline_test_switch_int64" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valtype_ref_error" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4382,7 +4382,7 @@ test "pipeline_test_iter_range" (t : @test.Test) {
 
 ///|
 test "parse_test_bits_pattern" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -4572,7 +4572,7 @@ test "parse_test_get_slice" (t : @test.Test) {
 
 ///|
 test "parse_test_extend_soft_keyword" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4622,7 +4622,7 @@ test "pipeline_test_letrec_normal" (t : @test.Test) {
 
 ///|
 test "pipeline_test_templated_writing_lambda_async" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4647,7 +4647,7 @@ test "pipeline_test_empty_array_test" (t : @test.Test) {
 
 ///|
 test "pipeline_test_guard" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4697,7 +4697,7 @@ test "parse_test_semi_pattern_test" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valtype_ref_enum" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4722,7 +4722,7 @@ test "pipeline_test_nested_loop" (t : @test.Test) {
 
 ///|
 test "pipeline_test_value_enum_ref_struct" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4732,7 +4732,7 @@ test "pipeline_test_method_on_object2" (t : @test.Test) {
 
 ///|
 test "parse_test_string_escape_error" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -4772,7 +4772,7 @@ test "pipeline_test_fixedarray_make_with_blit" (t : @test.Test) {
 
 ///|
 test "pipeline_test_bitstring_mixed" (t : @test.Test) {
-  t.run()
+  syntax_only_test(t)
 }
 
 ///|
@@ -4842,7 +4842,7 @@ test "pipeline_test_int16_compare" (t : @test.Test) {
 
 ///|
 test "pipeline_test_tuple_struct_pipe2" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4907,7 +4907,7 @@ test "pipeline_test_stringview_literal" (t : @test.Test) {
 
 ///|
 test "pipeline_test_bytes_interp_template_writing" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4932,7 +4932,7 @@ test "parse_test_try_with_parentheses" (t : @test.Test) {
 
 ///|
 test "pipeline_test_lexmatch_unix_path" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -4967,7 +4967,7 @@ test "pipeline_test_inline_arg_order" (t : @test.Test) {
 
 ///|
 test "pipeline_test_tuple_struct6" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -5022,7 +5022,7 @@ test "pipeline_test_pattern_guard" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valstruct_in_array" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -5037,7 +5037,7 @@ test "pipeline_test_reorder" (t : @test.Test) {
 
 ///|
 test "pipeline_test_error_handle8" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -5102,7 +5102,7 @@ test "pipeline_test_foreach_with_init" (t : @test.Test) {
 
 ///|
 test "pipeline_test_with_pattern_side_effect" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -5117,7 +5117,7 @@ test "pipeline_test_stale_fuse_rc_info" (t : @test.Test) {
 
 ///|
 test "pipeline_test_tuple_struct3" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -5157,7 +5157,7 @@ test "pipeline_test_mutable_join" (t : @test.Test) {
 
 ///|
 test "pipeline_test_valstruct_error" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -5192,7 +5192,7 @@ test "pipeline_test_for_capture_loop_var" (t : @test.Test) {
 
 ///|
 test "pipeline_test_newtype" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -5217,7 +5217,7 @@ test "pipeline_test_optional_arg4" (t : @test.Test) {
 
 ///|
 test "pipeline_test_async_join" (t : @test.Test) {
-  t.run()
+  deprecated_test(t)
 }
 
 ///|
@@ -5338,4 +5338,19 @@ test "pipeline_test_output_escape" (t : @test.Test) {
 ///|
 test "pipeline_test_let_var" (t : @test.Test) {
   t.run()
+}
+
+///|
+test "parse_test_using" (t : @test.Test) {
+  deprecated_test(t)
+}
+
+///|
+test "parse_test_range_pattern" (t : @test.Test) {
+  syntax_only_test(t)
+}
+
+///|
+test "parse_test_struct_constructor" (t : @test.Test) {
+  syntax_only_test(t)
 }

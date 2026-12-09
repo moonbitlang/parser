@@ -88,9 +88,21 @@ test "attributed assignments control flow and statement tails format safely" {
       "letrec f=fn(n:Int)->Int{n}",
     ] {
     for tail in ["", "; finish()"] {
-      let source = "fn  f(){\n#first\n#second\n" + stmt + tail + "\n}"
+      let source = if stmt == "break" || stmt == "continue" {
+        "fn  f(){while true{\n#first\n#second\n" + stmt + tail + "\n}}"
+      } else {
+        "fn  f(){\n#first\n#second\n" + stmt + tail + "\n}"
+      }
       let formatted = assert_modern_syntax_format_pipeline(source)
-      assert_true(formatted.contains("#first\n  #second\n"))
+      assert_true(
+        formatted.contains(
+          if stmt == "break" || stmt == "continue" {
+            "#first\n    #second\n"
+          } else {
+            "#first\n  #second\n"
+          },
+        ),
+      )
     }
   }
 }

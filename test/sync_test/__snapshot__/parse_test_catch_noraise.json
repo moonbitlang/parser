@@ -15,7 +15,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -193,7 +192,6 @@
                   }
                 ]
               },
-              "catch_all": false,
               "try_else": {
                 "kind": "Expr::Try::CaseList",
                 "loc": null,

@@ -24,7 +24,6 @@ pub(all) enum CstDeclarationChild {
   Clause(CstNode)
   DeclBodyKind(CstNode)
   Declare(CstNode)
-  Deriving(CstNode)
   EffectOp(CstNode)
   Error(CstNode)
   Expr(CstNode)
@@ -111,7 +110,6 @@ pub fn CstNode::case_lex_scan_case(loc~ : @basic.Location, source_span~ : (Int32
 pub fn CstNode::case_match_case(loc~ : @basic.Location, source_span~ : (Int32, Int32), pattern~ : Self, kw? : Self, cond? : Self, op? : Self, error~ : ArrayView[Self], body~ : Self) -> Self
 pub fn CstNode::children_with_label(Self, String) -> Array[Self]
 pub fn CstNode::clause_constructor_decl(loc~ : @basic.Location, source_span~ : (Int32, Int32), attrs~ : ArrayView[Self], error? : Self, vis? : Self, name? : Self, params? : Self, op? : Self, tag? : Self, constructor_tag? : Self, semantic_name? : Self) -> Self
-pub fn CstNode::clause_deriving_directive(loc~ : @basic.Location, source_span~ : (Int32, Int32), name~ : ArrayView[Self], arg? : Self, semantic_name? : Self) -> Self
 pub fn CstNode::clause_extend_item(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstRecoveryChild]) -> Self
 pub fn CstNode::clause_import_package(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstRecoveryChild]) -> Self
 pub fn CstNode::clause_return_type(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstDeclarationChild]) -> Self
@@ -216,9 +214,9 @@ pub fn CstNode::expr_regex_match(loc~ : @basic.Location, source_span~ : (Int32, 
 pub fn CstNode::expr_return(loc~ : @basic.Location, source_span~ : (Int32, Int32), kw~ : Self, expr? : Self) -> Self
 pub fn CstNode::expr_rev_pipe(loc~ : @basic.Location, source_span~ : (Int32, Int32), lhs~ : Self, op~ : Self, rhs~ : Self) -> Self
 pub fn CstNode::expr_sequence(loc~ : @basic.Location, source_span~ : (Int32, Int32), body~ : Self) -> Self
-pub fn CstNode::expr_template_writing(loc~ : @basic.Location, source_span~ : (Int32, Int32), expr~ : Self, op~ : Self, template~ : Self, conditional? : Self) -> Self
+pub fn CstNode::expr_template_writing(loc~ : @basic.Location, source_span~ : (Int32, Int32), expr~ : Self, op~ : Self, template~ : Self) -> Self
 pub fn CstNode::expr_try(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstRecoveryChild]) -> Self
-pub fn CstNode::expr_try_operator(loc~ : @basic.Location, source_span~ : (Int32, Int32), kw~ : Self, body~ : Self, try_operator_kind? : Self) -> Self
+pub fn CstNode::expr_try_operator(loc~ : @basic.Location, source_span~ : (Int32, Int32), kw~ : Self, body~ : Self) -> Self
 pub fn CstNode::expr_tuple(loc~ : @basic.Location, source_span~ : (Int32, Int32), body~ : Self) -> Self
 pub fn CstNode::expr_unary(loc~ : @basic.Location, source_span~ : (Int32, Int32), op~ : Self, operator~ : Self, expr~ : Self) -> Self
 pub fn CstNode::expr_unit(loc~ : @basic.Location, source_span~ : (Int32, Int32), body~ : Self, faked~ : Self) -> Self
@@ -235,7 +233,6 @@ pub fn CstNode::first_child_of_kind(Self, (NodeKind) -> Bool) -> Self?
 pub fn CstNode::first_child_with_label(Self, String) -> Self?
 pub fn CstNode::flag_async(value~ : Bool, loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
 pub fn CstNode::flag_augmented(value~ : Bool, loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
-pub fn CstNode::flag_conditional(value~ : Bool, loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
 pub fn CstNode::flag_declare(value~ : Bool, loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
 pub fn CstNode::flag_exclamation(value~ : Bool, loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
 pub fn CstNode::flag_faked(value~ : Bool, loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
@@ -298,7 +295,6 @@ pub fn CstNode::list_constructor_list(loc~ : @basic.Location, source_span~ : (In
 pub fn CstNode::list_constructor_parameter_list(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstListChild]) -> Self
 pub fn CstNode::list_constructor_pattern_argument_list(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstListChild]) -> Self
 pub fn CstNode::list_continue_argument_list(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstListChild]) -> Self
-pub fn CstNode::list_deriving_list(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstListChild]) -> Self
 pub fn CstNode::list_extend_item_list(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstListChild]) -> Self
 pub fn CstNode::list_for_binding_list(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstListChild]) -> Self
 pub fn CstNode::list_for_each_binding_list(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstListChild]) -> Self
@@ -400,7 +396,6 @@ pub fn CstNode::trailing_mark_comma(loc~ : @basic.Location, source_span~ : (Int3
 pub fn CstNode::trailing_mark_none(loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
 pub fn CstNode::trailing_mark_semi(loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
 pub fn CstNode::trait_method_declaration(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstDeclarationChild]) -> Self
-pub fn CstNode::try_operator_kind_exclamation(loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
 pub fn CstNode::type_any(loc~ : @basic.Location, source_span~ : (Int32, Int32), name~ : Self) -> Self
 pub fn CstNode::type_application(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstRecoveryChild]) -> Self
 pub fn CstNode::type_arrow(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstRecoveryChild]) -> Self
@@ -450,7 +445,6 @@ pub(all) enum CstRecoveryChild {
   Comment(CstNode)
   Component(CstNode)
   Cond(CstNode)
-  Conditional(CstNode)
   Const(CstNode)
   Constant(CstNode)
   ConstructorExtraInfo(CstNode)
@@ -461,7 +455,6 @@ pub(all) enum CstRecoveryChild {
   DeclBodyKind(CstNode)
   Declare(CstNode)
   Default(CstNode)
-  Deriving(CstNode)
   DotDotBinder(CstNode)
   EffectOp(CstNode)
   Element(CstNode)
@@ -549,7 +542,6 @@ pub(all) enum CstRecoveryChild {
   TrailingBlankLine(CstNode)
   Trait(CstNode)
   Trivia(CstNode)
-  TryOperatorKind(CstNode)
   Type_(CstNode)
   TypeDesc(CstNode)
   TypeName(CstNode)
@@ -841,7 +833,6 @@ pub enum NodeKind {
   TrailingMark_Comma
   TrailingMark_Semi
   TrailingMark_None
-  TryOperatorKind_Exclamation
   QuantifierKind_Forall
   QuantifierKind_Exists
   UsingKind_Value
@@ -856,7 +847,6 @@ pub enum NodeKind {
   Flag_Mutable
   Flag_Pun
   Flag_ReturnSelf
-  Flag_Conditional
   Flag_HasTry
   Flag_MatchAbsent
   Flag_Faked
@@ -883,7 +873,6 @@ pub enum NodeKind {
   Clause_ImportPackage
   Clause_ExtendItem
   Clause_WithBinding
-  Clause_DerivingDirective
   List_ArgumentList
   List_ParameterList
   List_TraitMethodParameterList
@@ -912,7 +901,6 @@ pub enum NodeKind {
   List_UsingItemList
   List_ImportPackageList
   List_ExtendItemList
-  List_DerivingList
   List_MatchCaseList
   List_LexScanCaseList
   List_RegexBindingList

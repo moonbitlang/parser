@@ -15,7 +15,6 @@
               "name": "unsafe_write_uint64_le"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -534,7 +533,6 @@
               "name": "unsafe_write_uint64_be"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1139,7 +1137,6 @@
               "name": "unsafe_write_uint32_le"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1701,7 +1698,6 @@
               "name": "unsafe_write_uint32_be"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2306,7 +2302,6 @@
               "name": "unsafe_write_uint16_le"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2868,7 +2863,6 @@
               "name": "unsafe_write_uint16_be"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3473,7 +3467,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

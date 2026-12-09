@@ -195,9 +195,6 @@ pub(open) trait MapVisitor {
   fn visit_MultilineStringElem_String(Self, String) -> MultilineStringElem = _
   fn visit_MultilineStringElem_Interp(Self, @list.List[InterpElem]) -> MultilineStringElem = _
 
-  // TryOperatorKind
-  fn visit_TryOperatorKind(Self, TryOperatorKind) -> TryOperatorKind = _
-
   // DotDotBinder
   fn visit_DotDotBinder(Self, DotDotBinder) -> DotDotBinder = _
   fn visit_DotDotBinder_BinderAs(Self, Binder) -> DotDotBinder = _
@@ -303,9 +300,6 @@ pub(open) trait MapVisitor {
     args~ : @list.List[ConstrPatArg],
     loc~ : Location,
   ) -> Pattern = _
-
-  // DerivingDirective
-  fn visit_DerivingDirective(Self, DerivingDirective) -> DerivingDirective = _
 
   // TypeDecl
   fn visit_TypeDecl(Self, TypeDecl) -> TypeDecl = _
@@ -739,7 +733,6 @@ pub(open) trait MapVisitor {
   fn visit_Expr_TryOperator(
     Self,
     body~ : Expr,
-    kind~ : TryOperatorKind,
     try_loc~ : Location,
     loc~ : Location,
   ) -> Expr = _
@@ -1460,14 +1453,8 @@ impl MapVisitor with fn visit_Expr_Try(
 }
 
 ///|
-impl MapVisitor with fn visit_Expr_TryOperator(
-  env,
-  body~,
-  kind~,
-  try_loc~,
-  loc~,
-) {
-  MapVisitor::visit_Expr_TryOperator(env.base(), body~, kind~, try_loc~, loc~)
+impl MapVisitor with fn visit_Expr_TryOperator(env, body~, try_loc~, loc~) {
+  MapVisitor::visit_Expr_TryOperator(env.base(), body~, try_loc~, loc~)
 }
 
 ///|
@@ -1918,11 +1905,6 @@ impl MapVisitor with fn visit_MultilineStringElem_Interp(env, interp_elems) {
 }
 
 ///|
-impl MapVisitor with fn visit_TryOperatorKind(env, try_operator_kind) {
-  MapVisitor::visit_TryOperatorKind(env.base(), try_operator_kind)
-}
-
-///|
 impl MapVisitor with fn visit_DotDotBinder(env, dot_dot_binder) {
   MapVisitor::visit_DotDotBinder(env.base(), dot_dot_binder)
 }
@@ -2101,11 +2083,6 @@ impl MapVisitor with fn visit_Pattern_With(env, pat~, bindings~, loc~) {
 ///|
 impl MapVisitor with fn visit_Pattern_SpecialConstr(env, binder~, args~, loc~) {
   MapVisitor::visit_Pattern_SpecialConstr(env.base(), binder~, args~, loc~)
-}
-
-///|
-impl MapVisitor with fn visit_DerivingDirective(env, deriving_directive) {
-  MapVisitor::visit_DerivingDirective(env.base(), deriving_directive)
 }
 
 ///|
@@ -2687,10 +2664,7 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_TypeDesc
 ) {
   match type_desc {
     Abstract => Abstract
-    ExtensibleEnum(constr_decls) =>
-      ExtensibleEnum(
-        constr_decls.map(constrs => constrs.map(x => env.0.visit_ConstrDecl(x))),
-      )
+    ExtensibleEnum => ExtensibleEnum
     Error(exception_decl) => env.0.visit_TypeDesc_Error(exception_decl)
     Variant(constr_decls) => env.0.visit_TypeDesc_Variant(constr_decls)
     ExtendEnum(target~, constructors~) => {
@@ -3237,14 +3211,6 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Multilin
 }
 
 ///|
-pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_TryOperatorKind(
-  _,
-  try_operator_kind,
-) {
-  try_operator_kind
-}
-
-///|
 pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_DotDotBinder(
   env,
   dot_dot_binder,
@@ -3633,24 +3599,13 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Pattern_
 }
 
 ///|
-pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_DerivingDirective(
-  env,
-  deriving_directive,
-) {
-  let type_name = env.0.visit_TypeName(deriving_directive.type_name)
-  let args = deriving_directive.args.map(x => env.0.visit_Argument(x))
-  let loc = deriving_directive.loc
-  { type_name, args, loc, }
-}
-
-///|
 pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_TypeDecl(
   env,
   type_decl,
 ) {
   let params = type_decl.params.map(x => env.0.visit_TypeDeclBinder(x))
   let components = env.0.visit_TypeDesc(type_decl.components)
-  let deriving = type_decl.deriving.map(x => env.0.visit_DerivingDirective(x))
+
   let type_vis = env.0.visit_Visibility(type_decl.type_vis)
   let tycon = type_decl.tycon
   let tycon_loc = type_decl.tycon_loc
@@ -3666,7 +3621,6 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_TypeDecl
     attrs,
     doc,
     type_vis,
-    deriving,
     loc,
     is_declare,
   }
@@ -4805,13 +4759,11 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Try
 pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_TryOperator(
   env,
   body~,
-  kind~,
   try_loc~,
   loc~,
 ) {
   let body = env.0.visit_Expr(body)
-  let kind = env.0.visit_TryOperatorKind(kind)
-  TryOperator(body~, kind~, try_loc~, loc~)
+  TryOperator(body~, try_loc~, loc~)
 }
 
 ///|
@@ -5113,14 +5065,14 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr(
         else_loc~,
         loc~,
       )
-    TryOperator(body~, kind~, try_loc~, loc~) =>
-      env.0.visit_Expr_TryOperator(body~, kind~, try_loc~, loc~)
+    TryOperator(body~, try_loc~, loc~) =>
+      env.0.visit_Expr_TryOperator(body~, try_loc~, loc~)
     Map(elems~, loc~) => env.0.visit_Expr_Map(elems~, loc~)
     Group(expr~, group~, loc~) => env.0.visit_Expr_Group(expr~, group~, loc~)
-    TemplateWriting(expr~, template~, is_conditional~, loc~) => {
+    TemplateWriting(expr~, template~, loc~) => {
       let expr = env.0.visit_Expr(expr)
       let template = env.0.visit_Expr(template)
-      TemplateWriting(expr~, template~, is_conditional~, loc~)
+      TemplateWriting(expr~, template~, loc~)
     }
     StaticAssert(asserts~, body~) =>
       env.0.visit_Expr_StaticAssert(asserts~, body~)
@@ -5267,7 +5219,6 @@ pub extend MapVisitorBase with MapVisitor::{
   visit_ConstrName,
   visit_Constructor,
   visit_ArrayPatterns_Open,
-  visit_DerivingDirective,
   visit_Expr_Apply,
   visit_Parameter_Labelled,
   visit_FuncStubs_Embedded,
@@ -5309,7 +5260,6 @@ pub extend MapVisitorBase with MapVisitor::{
   visit_Impl_TopFuncDef,
   visit_Expr_Constr,
   visit_ErrorType,
-  visit_TryOperatorKind,
   visit_Pattern_Constant,
   visit_Impl_TopTypeDef,
   visit_Expr_Interp,

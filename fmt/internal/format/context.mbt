@@ -145,8 +145,7 @@ fn @syntax.Expr::classify(expr : Self) -> ExprKind {
         Dot(pkg~, id~) => InfixKind("@" + pkg + "." + id)
       }
     Pipe(_) | RevPipe(_) => PipeKind
-    TemplateWriting(is_conditional~, ..) =>
-      PostfixKind(if is_conditional { "<?" } else { "<+" })
+    TemplateWriting(..) => PostfixKind("<+")
     Quantifier(_) => PrefixKind
     Implies(_) => PostfixKind("→")
     Match(_)

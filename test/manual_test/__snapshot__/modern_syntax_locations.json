@@ -142,7 +142,6 @@
               "name": "modern"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",

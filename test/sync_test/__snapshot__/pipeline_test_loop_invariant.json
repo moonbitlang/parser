@@ -15,7 +15,6 @@
               "name": "test_loop_invariant_basic"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -439,7 +438,6 @@
               "name": "test_loop_invariant_multiple"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1024,7 +1022,6 @@
               "name": "test_loop_invariant_bound"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1492,7 +1489,6 @@
               "name": "test_loop_invariant_decreasing"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1916,7 +1912,6 @@
               "name": "test_loop_invariant_with_array"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2577,7 +2572,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

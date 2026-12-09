@@ -99,7 +99,7 @@ fn parse_expr_postfix(state : ParserState, boundary : ExprBoundary) -> CstNode {
         children,
       )
     }
-    Some((LT_PLUS, _, _)) | Some((LT_QUESTION, _, _)) => {
+    Some((LT_PLUS, _, _)) => {
       let children : Array[(String?, CstNode)] = [(Some("expr"), lhs)]
       if state.consume_any() is Some(op) {
         push_child(children, Some("op"), op)
@@ -115,26 +115,6 @@ fn parse_expr_postfix(state : ParserState, boundary : ExprBoundary) -> CstNode {
       )
       state.construct_from_children(
         fn(loc, source_span, children) {
-          push_bool_marker(
-            children,
-            loc,
-            source_span,
-            "conditional",
-            fn(loc, source_span, children) {
-              let value = match @construction.payload_from_children(children) {
-                Some(Bool(value)) => value
-                _ => false
-              }
-              @node.CstNode::flag_conditional(value~, loc~, source_span~)
-            },
-            children
-            .iter()
-            .any(fn(entry) {
-              entry.0 is Some("op") &&
-              entry.1.has_child_kind(fn(kind) { kind is Flag_Conditional })
-            }),
-          )
-
           let expr = @construction.first_child_with_label_from(children, "expr").unwrap_or(
             missing_at_end(loc~, source_span~),
           )
@@ -144,16 +124,12 @@ fn parse_expr_postfix(state : ParserState, boundary : ExprBoundary) -> CstNode {
           let template = @construction.first_child_with_label_from(
             children, "template",
           ).unwrap_or(missing_at_end(loc~, source_span~))
-          let conditional = @construction.first_child_with_label_from(
-            children, "conditional",
-          )
           @node.CstNode::expr_template_writing(
             loc~,
             source_span~,
             expr~,
             op~,
             template~,
-            conditional?,
           )
         },
         children,
@@ -170,38 +146,6 @@ fn parse_template_literal(
 ) -> CstNode {
   discard_expr_trivia(state)
   match state.peek() {
-    Some((LBRACE, _, _)) => {
-      let body = parse_delimited(
-        state,
-        TK_LBRACE,
-        TK_RBRACE,
-        parse_template_field,
-        fn(loc, source_span, children) {
-          push_marker_child(
-            children,
-            loc,
-            source_span,
-            "trailing",
-            list_trailing_mark_kind(children),
-          )
-          @node.CstNode::list_map_field_list(
-            loc~,
-            source_span~,
-            entries=list_children(children),
-          )
-        },
-        sep_kind=TK_COMMA,
-      )
-      state.construct_from_children(
-        fn(loc, source_span, children) {
-          let body = @construction.first_child_with_label_from(children, "body").unwrap_or(
-            missing_at_end(loc~, source_span~),
-          )
-          @node.CstNode::expr_map(loc~, source_span~, body~)
-        },
-        [(Some("body"), body)],
-      )
-    }
     Some(
       (
         STRING(_)
@@ -234,40 +178,6 @@ fn parse_template_literal(
       )
     }
   }
-}
-
-///|
-fn parse_template_field(state : ParserState) -> CstNode {
-  let children : Array[(String?, CstNode)] = []
-  let reports_before_key = state.reports.length()
-  push_child(children, Some("key"), state.expect_token(TK_STRING))
-  push_children(children, state.consume_trivia())
-  if state.reports.length() == reports_before_key {
-    push_child(children, Some("op"), state.expect_token(TK_COLON))
-  }
-  if state.reports.length() == reports_before_key {
-    let reports_before_value = state.reports.length()
-    let expr = parse_expr_until(state, [TK_COMMA, TK_RBRACE, TK_EOF])
-    push_child(
-      children,
-      Some("expr"),
-      state.required_expr_node(expr, reports_before_value),
-    )
-  } else {
-    let scan = state.recover_until([TK_COMMA, TK_RBRACE], balance_groups=true)
-    push_recovered_errors(children, scan.skipped)
-  }
-  state.construct_from_children(
-    fn(loc, source_span, children) {
-      push_direct_semantic_constant(children)
-      @node.CstNode::field_map_expression(
-        loc~,
-        source_span~,
-        entries=recovery_children(children),
-      )
-    },
-    children,
-  )
 }
 
 ///|

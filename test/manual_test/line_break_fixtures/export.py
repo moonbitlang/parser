@@ -9,6 +9,27 @@ UPSTREAM = HERE.parents[3] / 'ideas'
 REVISION = 'fc73534c6cffa6e3092fb5c37329477b26b0562f'
 
 
+def modern_ast_schema(value):
+    """Apply only the source AST schema removals documented in MIGRATION.md."""
+    if isinstance(value, list):
+        return [modern_ast_schema(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    kind = value.get('kind')
+    children = value.get('children')
+    if isinstance(children, dict):
+        fields = {
+            'FunDecl': ['has_error'], 'Func::Lambda': ['has_error'],
+            'TraitMethodDecl': ['has_error'], 'Impl::TopImpl': ['has_error'],
+            'TypeDecl': ['deriving'], 'TypeDesc::ExtensibleEnum': ['value'],
+            'Expr::Try': ['catch_all'], 'Expr::TryOperator': ['kind'],
+            'Expr::TemplateWriting': ['is_conditional'],
+        }
+        for field in fields.get(kind, []):
+            children.pop(field, None)
+    return {key: modern_ast_schema(item) for key, item in value.items()}
+
+
 def sources():
     # The examples in upstream lib/xml/lex/test/lex_test.ml, unchanged.
     yield from [
@@ -89,7 +110,7 @@ def main():
                     formatted = subprocess.check_output([
                         str(UPSTREAM / '_build/default/bin/moonfmt_main.exe'), str(path)
                     ], text=True)
-                    valid.append({'source': source, 'impls': ast['impls'], 'formatted': formatted})
+                    valid.append({'source': source, 'impls': modern_ast_schema(ast['impls']), 'formatted': formatted})
         (HERE / 'expected.json').write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=True) for r in rows) + '\n]\n')
         (HERE / 'previous_valid.json').write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=True) for r in valid) + '\n]\n')
         print(f'Exported {len(rows)} lexer cases and {len(valid)} valid AST/format cases from {REVISION}')

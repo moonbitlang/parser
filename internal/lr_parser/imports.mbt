@@ -45,7 +45,6 @@ using @syntax {
   type Impl,
   type TypeVarBinder,
   type TypeDeclBinder,
-  type DerivingDirective,
   type LongIdent,
   type Argument,
   type Expr,

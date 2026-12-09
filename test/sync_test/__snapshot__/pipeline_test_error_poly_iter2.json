@@ -15,7 +15,6 @@
               "name": "from_array"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -457,7 +456,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               }
@@ -483,7 +481,6 @@
               "name": "each"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -942,7 +939,6 @@
               "name": "collect"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1447,7 +1443,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -1509,7 +1504,6 @@
               "name": "map"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2187,7 +2181,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -2216,7 +2209,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               }
@@ -2242,7 +2234,6 @@
               "name": "filter"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2945,7 +2936,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -2974,7 +2964,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               }
@@ -3020,12 +3009,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -3046,7 +3030,6 @@
               "name": "take"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3919,7 +3902,6 @@
                                                                               }
                                                                             ]
                                                                           },
-                                                                          "catch_all": false,
                                                                           "try_else": null,
                                                                           "has_try": true
                                                                         }
@@ -3945,7 +3927,6 @@
                                                                 "loc": null,
                                                                 "children": {}
                                                               },
-                                                              "has_error": null,
                                                               "is_async": null
                                                             }
                                                           }
@@ -4050,7 +4031,6 @@
                                               }
                                             ]
                                           },
-                                          "catch_all": false,
                                           "try_else": null,
                                           "has_try": false
                                         }
@@ -4240,7 +4220,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               }
@@ -4286,12 +4265,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -4312,7 +4286,6 @@
               "name": "find"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4926,7 +4899,6 @@
                                                     "loc": null,
                                                     "children": {}
                                                   },
-                                                  "has_error": null,
                                                   "is_async": null
                                                 }
                                               }
@@ -5038,7 +5010,6 @@
                               }
                             ]
                           },
-                          "catch_all": false,
                           "try_else": null,
                           "has_try": true
                         }
@@ -5088,7 +5059,6 @@
               "name": "it"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5425,7 +5395,6 @@
                                                     "loc": null,
                                                     "children": {}
                                                   },
-                                                  "has_error": null,
                                                   "is_async": null
                                                 }
                                               }
@@ -5648,7 +5617,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -5821,7 +5789,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -5917,7 +5884,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -6267,7 +6233,6 @@
                                                 "loc": null,
                                                 "children": {}
                                               },
-                                              "has_error": null,
                                               "is_async": null
                                             }
                                           }

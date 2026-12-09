@@ -100,12 +100,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -211,12 +206,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -322,12 +312,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -417,12 +402,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -443,7 +423,6 @@
               "name": "error_to_string"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -574,7 +553,6 @@
               "name": "f1"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -744,7 +722,6 @@
               "name": "f2"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -914,7 +891,6 @@
               "name": "f3"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1084,7 +1060,6 @@
               "name": "f4"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1251,7 +1226,6 @@
           "name": "output"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -1560,7 +1534,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -1763,7 +1736,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": null,
                       "has_try": true
                     }
@@ -1931,7 +1903,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": null,
                       "has_try": true
                     }
@@ -2099,7 +2070,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": null,
                       "has_try": true
                     }
@@ -2292,7 +2262,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": null,
                       "has_try": true
                     }
@@ -2462,7 +2431,6 @@
                       }
                     ]
                   },
-                  "catch_all": false,
                   "try_else": null,
                   "has_try": true
                 }
@@ -2522,7 +2490,6 @@
           "name": "output"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -2982,7 +2949,6 @@
           "name": "output"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,

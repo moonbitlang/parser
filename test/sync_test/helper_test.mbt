@@ -221,3 +221,57 @@ fn init {
     e => println(Repr(e))
   }
 }
+
+///|
+/// Historical upstream sources whose syntax is now explicitly rejected. Keep
+/// their source and token exports intact, and require errors from every parser.
+fn deprecated_test(t : @test.Test) -> Unit raise Error {
+  let name = t.name()
+  let source = @fs.read_file_to_string(
+    "test/sync_test/__snapshot__/" + name + source_extension(name),
+  )
+  for parser in [@parser.Parser::Handrolled, MoonYacc] {
+    let (_, reports) = @parser.parse_string(source, name~, parser~)
+    if reports.is_empty() {
+      fail("accepted deprecated fixture: " + name)
+    }
+  }
+  let parsed = @untyped_cst.parse_structure(source, name~)
+  if parsed.diagnostics_view().is_empty() {
+    fail("CST accepted deprecated fixture: " + name)
+  }
+  let (impls, reports) = parsed.to_impls()
+  assert_true(impls.is_empty())
+  assert_eq(reports.length(), parsed.diagnostics_view().length())
+}
+
+///|
+/// These sources parse successfully but are not compiler-valid success fixtures.
+/// Compare parser ASTs, including locations, without rewriting upstream exports.
+fn syntax_only_test(t : @test.Test) -> Unit raise Error {
+  let name = t.name()
+  let source = @fs.read_file_to_string(
+    "test/sync_test/__snapshot__/" + name + source_extension(name),
+  )
+  let (hand, hand_reports) = @parser.parse_string(
+    source,
+    name~,
+    parser=Handrolled,
+  )
+  let (yacc, yacc_reports) = @parser.parse_string(
+    source,
+    name~,
+    parser=MoonYacc,
+  )
+  let parsed = @untyped_cst.parse_structure(source, name~)
+  assert_true(hand_reports.is_empty(), msg=name)
+  assert_true(yacc_reports.is_empty(), msg=name)
+  assert_true(parsed.diagnostics_view().is_empty(), msg=name)
+  let (cst, reports) = parsed.to_impls()
+  assert_true(reports.is_empty(), msg=name)
+  @basic.show_loc.protect(String, () => {
+    let hand_json = Json(hand.map(impl_ => impl_.json_repr()))
+    assert_eq(hand_json, Json(yacc.map(impl_ => impl_.json_repr())), msg=name)
+    assert_eq(hand_json, Json(cst.map(impl_ => impl_.json_repr())), msg=name)
+  })
+}

@@ -1,5 +1,7 @@
 ///|
 fn boundary_expr(source : String) -> @syntax.Expr raise {
+  let control = source.has_prefix("break ") || source.has_prefix("continue ")
+  let source = if control { "while true { " + source + " }" } else { source }
   assert_ast_equiv("fn boundary() { " + source + " }", label=source)
   assert_expr_ast_equiv(source)
   let parsed = @untyped_cst.parse_expression(source)
@@ -7,7 +9,12 @@ fn boundary_expr(source : String) -> @syntax.Expr raise {
   let (expr, reports) = parsed.to_expr()
   @test.assert_eq(reports.length(), 0)
   guard expr is Some(expr) else { fail("expected expression: \{source}") }
-  expr
+  if control {
+    guard expr is While(loop_body~, ..) else { fail("expected enclosing loop") }
+    loop_body
+  } else {
+    expr
+  }
 }
 
 ///|
@@ -60,14 +67,6 @@ test "expression boundary: arrow body includes field access" {
 ///|
 test "expression boundary: pipe follows string template" {
   guard boundary_expr("writer <+ \"text\" |> f")
-    is Pipe(lhs=TemplateWriting(..), ..) else {
-    fail("expected Pipe(TemplateWriting)")
-  }
-}
-
-///|
-test "expression boundary: pipe follows object template" {
-  guard boundary_expr("writer <+ { \"key\": value } |> f")
     is Pipe(lhs=TemplateWriting(..), ..) else {
     fail("expected Pipe(TemplateWriting)")
   }
@@ -134,13 +133,12 @@ test "expression boundary: pipe arrows retain block semantics" {
 test "expression boundary: all template literals leave outer suffixes" {
   let templates = [
     "\"text\"", "b\"text\"", "\"text \\{value}\"", "b\"text \\{value}\"", "\n#|text\n#|next\n",
-    "\n$|text \\{value}\n$|next\n", "\n#|text\n$|next \\{value}\n", "{}", "{ \"key\": value, }",
+    "\n$|text \\{value}\n$|next\n", "\n#|text\n$|next \\{value}\n",
   ]
-  for op in ["<+", "<?"] {
+  for op in ["<+"] {
     for template in templates {
       let source = "writer " + op + " " + template
-      guard boundary_expr(source) is TemplateWriting(is_conditional~, ..) &&
-        is_conditional == (op == "<?") else {
+      guard boundary_expr(source) is TemplateWriting(..) else {
         fail("expected template writing with the correct conditional flag")
       }
       guard boundary_expr(source + " |> f |> g")
@@ -173,34 +171,12 @@ test "expression boundary: all template literals leave outer suffixes" {
 }
 
 ///|
-test "expression boundary: template fields contain full expressions" {
-  for op in ["<+", "<?"] {
-    let source = "writer " +
-      op +
-      " { \"pipe\": value |> f, \"catch\": f() catch { _ => 0 } } |> g"
-    guard boundary_expr(source)
-      is Pipe(lhs=TemplateWriting(template=Map(elems~, ..), ..), ..) else {
-      fail("expected object template inside outer pipe")
-    }
-    let fields = elems.to_array()
-    @test.assert_eq(fields.length(), 2)
-    @test.assert_eq(fields[0].expr is Pipe(..), true)
-    @test.assert_eq(fields[1].expr is Try(..), true)
-    ignore(
-      boundary_expr(
-        "writer " + op + " { \"fn\": x => { x } |> f, \"map\": { 1: value } }",
-      ),
-    )
-  }
-}
-
-///|
 test "expression boundary: comments and Unicode retain tokens and locations" {
   for newline in ["\n", "\r\n"] {
     for
       expr in [
         "x => { // body 🐇\nx } |> f", "value |> x => // block 🦀\n{ x } |> f",
-        "writer <+ { // template 🐇\n\"你好🦀\": value } |> f", "writer <? { // key 🦀\n\"你好🐇\" // colon\n: value |> f,\n\"catch\": f() catch { _ => 0 } } catch { _ => () }",
+        "writer <+ \"你好🦀\" |> f",
       ] {
       let source = expr.replace_all(old="\n", new=newline)
       ignore(boundary_expr(source))
@@ -278,8 +254,8 @@ test "expression boundary: pipe arrow recovery leaves outer expressions" {
 }
 
 ///|
-test "expression boundary: every template key must be a string" {
-  for op in ["<+", "<?"] {
+test "expression boundary: all template objects are rejected" {
+  for op in ["<+"] {
     for key in ["name", "1", "true", "b\"key\"", "\"key \\{value}\""] {
       for prefix in ["", "\"valid\": value |> f, "] {
         let expr = "writer " +

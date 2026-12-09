@@ -90,7 +90,11 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         } else {
           ()
         }
-        phase = decl_phase_after_name(kind, is_suberror)
+        phase = if kind is Function && is_declare {
+          Complete
+        } else {
+          decl_phase_after_name(kind, is_suberror)
+        }
         accepts_params = true
       }
       Some((LBRACKET, _, _)) if phase is AwaitingName && kind is Function =>
@@ -676,28 +680,39 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
           phase = AwaitingBody
         }
       }
+      Some((DERIVE, start, end)) if depth == 0 => {
+        state.report(
+          mk_loc(start, end),
+          "Postfixed `derive` is no longer supported; use `#derive(...)`.",
+        )
+        if state.consume_any() is Some(token) {
+          push_child(children, Some("error"), token)
+        }
+        let mut nesting = 0
+        let mut reading = state.current_is(TK_LPAREN)
+        while reading {
+          match state.peek() {
+            Some((LPAREN, _, _)) => nesting += 1
+            Some((RPAREN, _, _)) => {
+              nesting -= 1
+              if nesting == 0 {
+                reading = false
+              }
+            }
+            Some((EOF, _, _)) | None => break
+            _ => ()
+          }
+          if state.consume_any() is Some(token) {
+            push_child(children, Some("error"), token)
+          }
+        }
+      }
       Some((PLUS_EQUAL, _, _)) if is_extenum => {
         extenum_extension = true
         if state.consume_any() is Some(op) {
           push_child(children, Some("op"), op)
         } else {
           ()
-        }
-      }
-      Some((DERIVE, _, _)) if depth == 0 => {
-        if state.consume_any() is Some(kw) {
-          push_child(children, Some("kw"), kw)
-        } else {
-          ()
-        }
-        if state.current_is(TK_LPAREN) {
-          push_child(children, Some("deriving"), parse_deriving_list(state))
-        } else {
-          push_child(
-            children,
-            Some("deriving"),
-            state.missing_token_node(TK_LPAREN),
-          )
         }
       }
       Some((found, start, end)) if kind is Function &&
@@ -840,6 +855,14 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
           push_child(children, Some("body"), body)
           phase = Complete
         } else if kind is Enum {
+          if is_extenum && !extenum_extension {
+            if state.peek() is Some((_, start, end)) {
+              state.report(
+                mk_loc(start, end),
+                "Extensible enum constructors require a separate `+=` extension.",
+              )
+            }
+          }
           saw_body = true
           push_child(children, Some("body"), parse_enum_constructor_list(state))
           phase = Complete

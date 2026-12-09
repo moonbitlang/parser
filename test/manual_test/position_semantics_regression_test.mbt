@@ -57,11 +57,11 @@ test "declaration spans and docs start after trivia in every parser" {
     "pub extern \"C\" fn f() = \"code\"", "extern \"C\" fn f() =\n  #|code", "fn f() = \"m\" \"f\"",
     "fn f() = \"code\"", "fn f() =\n  #|code", "let value = 1", "pub let value : Int = 1",
     "#deprecated\npub let value = 1", "const VALUE = 1", "#deprecated\ndeclare pub let value : Int",
-    "type T", "#deprecated\ndeclare pub type T[A]", "type T = Int", "pub type T[A] = Array[A] derive(Eq)",
-    "suberror E", "pub suberror E derive(Eq)", "#deprecated\ndeclare pub suberror E",
-    "suberror E { Bad } derive(Eq)", "struct S { value : Int } derive(Eq)", "pub struct S(Int) derive(Eq)",
-    "#deprecated\ndeclare pub struct S[A] { value : A }", "enum E { A } derive(Eq)",
-    "#deprecated\ndeclare pub enum E[A] { A(A) }", "using @pkg { type T }", "#deprecated\npub using @pkg { f }",
+    "type T", "#deprecated\ndeclare pub type T[A]", "type T = Int", "pub type T[A] = Array[A]",
+    "suberror E", "pub suberror E", "#deprecated\npub suberror E", "suberror E { Bad }",
+    "struct S { value : Int }", "pub struct S(Int)", "#deprecated\npub struct S[A] { value : A }",
+    "enum E { A }", "#deprecated\npub enum E[A] { A(A) }", "using @pkg { type T }",
+    "#deprecated\npub using @pkg { f }",
   ]
   for declaration in declarations {
     let source = prefix + declaration + "\n// trailing\n"

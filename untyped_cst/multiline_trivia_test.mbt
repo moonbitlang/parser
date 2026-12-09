@@ -1,7 +1,11 @@
 ///|
 fn assert_multiline_trivia(lines : ArrayView[(String, Int32)]) -> Unit raise {
   for in_function in [false, true] {
-    let prefix = if in_function { "fn f() {\n" } else { "" }
+    let prefix = if in_function {
+      "fn f() { let text =\n"
+    } else {
+      "let text =\n"
+    }
     let indent = if in_function { "  " } else { "" }
     let mut source = prefix
     for i, (text, _) in lines {
@@ -13,18 +17,14 @@ fn assert_multiline_trivia(lines : ArrayView[(String, Int32)]) -> Unit raise {
     if in_function {
       source += "\n}"
     }
-    let parsed = if in_function {
-      @untyped_cst.parse_structure(source)
-    } else {
-      @untyped_cst.parse_expression(source)
-    }
+    let parsed = @untyped_cst.parse_structure(source)
     @test.assert_eq(parsed.diagnostics_view().length(), 0)
     @test.assert_eq(parsed.root().text(source), source[:])
     guard api_find_node(parsed.root(), node => node.kind is Expr_MultilineString)
       is Some(multiline) else {
       fail("expected multiline string in \{source}")
     }
-    let first_line = if in_function { 2 } else { 1 }
+    let first_line = 2
     let start_offset = prefix.length() + indent.length()
     let mut offset = prefix.length()
     let mut cnum = offset
@@ -94,7 +94,7 @@ fn assert_multiline_trivia(lines : ArrayView[(String, Int32)]) -> Unit raise {
     if in_function {
       assert_ast_equiv(source)
     } else {
-      assert_expr_ast_equiv(source)
+      assert_ast_equiv(source)
     }
   }
 }

@@ -15,7 +15,6 @@
               "name": "break_binds_to_enclosing_loop"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -476,7 +475,6 @@
               "name": "continue_binds_to_enclosing_loop"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -979,7 +977,6 @@
               "name": "nested_transparent_blocks"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1536,7 +1533,6 @@
               "name": "labelled_break_still_exits_the_block"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1937,7 +1933,6 @@
               "name": "transparent_block_yields_a_value"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2492,7 +2487,6 @@
               "name": "break_with_payload_binds_to_enclosing_loop"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2842,7 +2836,6 @@
               "name": "same_name_in_both_namespaces"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3400,7 +3393,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

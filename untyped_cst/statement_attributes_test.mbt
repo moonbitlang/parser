@@ -14,8 +14,8 @@ test "statement attributes cover tails and continuations in nested blocks" {
       let body = "#first(\"raw payload\", [a, b])\n// between attributes\n#second\n// before statement\n" +
         stmt +
         tail
-      assert_ast_equiv("fn f() { " + body + "\n}")
-      assert_ast_equiv("fn f() { if true { " + body + "\n} }")
+      assert_ast_equiv("fn f() { while true { " + body + "\n} }")
+      assert_ast_equiv("fn f() { while true { if true { " + body + "\n} } }")
     }
   }
 }

@@ -84,32 +84,6 @@ fn parse_if_expr(state : ParserState) -> CstNode {
 ///|
 fn parse_try_expr(state : ParserState) -> CstNode {
   let children : Array[(String?, CstNode)] = []
-  let is_try_operator = state.current_is(TK_TRY_EXCLAMATION)
-  let builder : (Location, (Int32, Int32), Array[(String?, CstNode)]) -> CstNode = if is_try_operator {
-    fn(loc, source_span, children) {
-      let kw = @construction.first_child_with_label_from(children, "kw").unwrap_or(
-        missing_at_end(loc~, source_span~),
-      )
-      let body = @construction.first_child_with_label_from(children, "body").unwrap_or(
-        missing_at_end(loc~, source_span~),
-      )
-      let try_operator_kind = @construction.first_child_with_label_from(
-        children, "try_operator_kind",
-      )
-      @node.CstNode::expr_try_operator(
-        loc~,
-        source_span~,
-        kw~,
-        body~,
-        try_operator_kind?,
-      )
-    }
-  } else {
-    fn(loc, source_span, children) {
-      let entries = recovery_children(children)
-      @node.CstNode::expr_try(loc~, source_span~, entries~)
-    }
-  }
   if state.consume_any() is Some(kw) {
     push_child(children, Some("kw"), kw)
   } else {
@@ -118,10 +92,8 @@ fn parse_try_expr(state : ParserState) -> CstNode {
   let reports_before_body = state.reports.length()
   let try_body_stops = [TokenKind::TK_CATCH, TK_SEMI, TK_RBRACE, TK_EOF]
   let panic_body_stops = [TokenKind::TK_SEMI, TK_RBRACE, TK_EOF]
-  let body = match (is_try_operator, state.peek_significant()) {
-    (false, Some((TRY_EXCLAMATION | LOOP, _, _))) =>
-      parse_invalid_simple_expr(state, panic_body_stops)
-    (true, Some((tok, _, _))) if token_disallowed_in_try_body(tok) =>
+  let body = match state.peek_significant() {
+    Some((TRY_EXCLAMATION | LOOP, _, _)) =>
       parse_invalid_simple_expr(state, panic_body_stops)
     _ =>
       parse_expr_with_context_restriction(
@@ -156,34 +128,59 @@ fn parse_try_expr(state : ParserState) -> CstNode {
       parse_required_case_block(state, children),
     )
   }
-  if !is_try_operator &&
-    !saw_catch &&
-    state.reports.length() == reports_before_body {
+  if !saw_catch && state.reports.length() == reports_before_body {
     state.report_expected_tokens([TK_CATCH])
   }
   state.construct_from_children(
     fn(loc, source_span, children) {
-      if is_try_operator {
-        push_child(
-          children,
-          Some("try_operator_kind"),
-          @node.CstNode::try_operator_kind_exclamation(
-            loc=empty_loc(loc.end),
-            source_span=empty_span(source_span.1),
-          ),
-        )
-      } else {
-        push_child(
-          children,
-          Some("has_try"),
-          @node.CstNode::flag_has_try(
-            value=true,
-            loc=empty_loc(loc.end),
-            source_span=empty_span(source_span.1),
-          ),
-        )
-      }
-      builder(loc, source_span, children)
+      push_child(
+        children,
+        Some("has_try"),
+        @node.CstNode::flag_has_try(
+          value=true,
+          loc=empty_loc(loc.end),
+          source_span=empty_span(source_span.1),
+        ),
+      )
+      let entries = recovery_children(children)
+      @node.CstNode::expr_try(loc~, source_span~, entries~)
+    },
+    children,
+  )
+}
+
+///|
+fn parse_try_operator_expr(state : ParserState) -> CstNode {
+  let children : Array[(String?, CstNode)] = []
+  if state.consume_any() is Some(kw) {
+    push_child(children, Some("kw"), kw)
+  }
+  let reports_before_body = state.reports.length()
+  let stops = [TokenKind::TK_CATCH, TK_NORAISE, TK_SEMI, TK_RBRACE, TK_EOF]
+  let body = match state.peek_significant() {
+    Some((tok, _, _)) if token_disallowed_in_try_body(tok) =>
+      parse_invalid_simple_expr(state, stops)
+    _ =>
+      parse_expr_pipe(
+        state,
+        { stop_kinds: stops, before_body: false, },
+        allow_arrow=false,
+      )
+  }
+  push_child(
+    children,
+    Some("body"),
+    state.required_expr_node(body, reports_before_body),
+  )
+  state.construct_from_children(
+    fn(loc, source_span, children) {
+      let kw = @construction.first_child_with_label_from(children, "kw").unwrap_or(
+        missing_at_end(loc~, source_span~),
+      )
+      let body = @construction.first_child_with_label_from(children, "body").unwrap_or(
+        missing_at_end(loc~, source_span~),
+      )
+      @node.CstNode::expr_try_operator(loc~, source_span~, kw~, body~)
     },
     children,
   )

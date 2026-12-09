@@ -15,7 +15,6 @@
               "name": "pattern_foreach"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -738,7 +737,6 @@
               "name": "mixed_pattern_sequence"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",

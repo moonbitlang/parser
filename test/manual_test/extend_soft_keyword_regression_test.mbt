@@ -1,7 +1,7 @@
 ///|
 test "extend soft keyword in remaining lower identifier positions" {
   let source =
-    #|using @pkg { extend, extend as extend_alias }
+    #|using @pkg { extend }
     #|
     #|pub(extend) fn g() -> Unit {}
     #|

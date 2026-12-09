@@ -519,8 +519,8 @@ test "missing list close inserts missing node and diagnostic" {
 test "top-level starts have resolved implementation nodes" {
   let cases = [
     "fn f() {}", "async fn f() {}", "let x = 1", "const X = 1", "type T = Int", "struct S {}",
-    "enum E { A }", "suberror E { A }", "extenum E { A }", "enumview V { C } for A with view(x) { C }",
-    "trait T {}", "impl T with f(self) { self }", "test \"t\" {}", "using @pkg {func as func2}",
+    "enum E { A }", "suberror E { A }", "pub extenum E", "enumview V { C } for A with view(x) { C }",
+    "trait T {}", "impl T with f(self) { self }", "test \"t\" {}", "using @pkg {func}",
     "extern \"js\" fn f() = \"f\"", "declare fn f()", "pub fn f() {}", "priv type T = Int",
     "#deprecated\nfn f() {}",
   ]
@@ -672,7 +672,7 @@ test "pattern grammar cases produce pattern nodes" {
     ("fn f() { let [.. _] = value; () }", "[.. _]"),
     ("fn f() { let [.. \"lit\"] = value; () }", "[.. \"lit\"]"),
     ("fn f() { let [.. b\"lit\"] = value; () }", "[.. b\"lit\"]"),
-    ("fn f() { let i6(x) = value; () }", "i6(x)"),
+    ("fn f() { let i6be(x) = value; () }", "i6be(x)"),
   ]
   for case in cases {
     let (source, expected_pattern) = case
@@ -781,12 +781,12 @@ test "expression cases preserve source text" {
     "42", "name", "f(1, 2)", "object.method(1)", "object.field", "array[0]", "(a, b)",
     "[1, 2]", "{ \"x\": 1 }", "T::{ x: 1 }", "x => x + 1", "if ok { yes } else { no }",
     "match value { Some(x) => x; _ => y }", "try f() catch { _ => g }", "try! f()",
-    "raise err", "return value", "break value", "continue", "while ok { work() } nobreak { done }",
-    "for i in xs { i }", "defer cleanup()", "guard ok else { return }", "a |> b + c",
-    "a <| b + c", "-x", "a + b * c", "x = y", "x += y", "0..<n", "x as T", "x is Some(_)",
-    "{ let x = 1; x }", "lexmatch s { re\"a\" => 1 }", "lexscan s { re\"a\" => 1 }",
-    "s =~ re\"a\"", "∀ i : Int, i >= 0", "∃ i : Int, i >= 0", "a → b", "letrec f = fn () { 0 }",
-    "proof_assert a == b", "proof_let witness = mk_proof()",
+    "raise err", "return value", "while true { break value }", "while true { continue }",
+    "while ok { work() } nobreak { done }", "for i in xs { i }", "defer cleanup()",
+    "guard ok else { return }", "a |> b + c", "a <| b + c", "-x", "a + b * c", "x = y",
+    "x += y", "0..<n", "x as T", "x is Some(_)", "{ let x = 1; x }", "lexmatch s { re\"a\" => 1 }",
+    "lexscan s { re\"a\" => 1 }", "s =~ re\"a\"", "∀ i : Int, i >= 0", "∃ i : Int, i >= 0",
+    "a → b", "letrec f = fn () { 0 }", "proof_assert a == b", "proof_let witness = mk_proof()",
   ]
   for source in cases {
     assert_expression_acceptance(source, source, true)
@@ -1459,7 +1459,7 @@ test "type declarations expose final declaration and type-description kinds" {
       fn(kind) { kind is TypeDesc_Variant },
     ),
     (
-      "extenum Open { A }",
+      "pub extenum Open",
       fn(kind) { kind is Impl_ExtensibleEnum },
       fn(kind) { kind is TypeDesc_ExtensibleEnum },
     ),
@@ -1545,12 +1545,8 @@ test "orthogonal syntax facts are boolean marker children" {
     has_bool_kind(cascade.root(), fn(kind) { kind is Flag_ReturnSelf }, true),
     true,
   )
-  let template = @untyped_cst.parse_expression("some <? \"value\"")
+  let template = @untyped_cst.parse_expression("some <+ \"value\"")
   @test.assert_eq(template.diagnostics_view().length(), 0)
-  @test.assert_eq(
-    has_bool_kind(template.root(), fn(kind) { kind is Flag_Conditional }, true),
-    true,
-  )
   let catching = @untyped_cst.parse_expression(
     "try value catch { _ => fallback }",
   )

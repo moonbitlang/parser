@@ -15,7 +15,6 @@
               "name": "test_for_where"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -401,7 +400,6 @@
               "name": "test_for_where_single_field"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -798,7 +796,6 @@
               "name": "test_for_where_no_condition"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",

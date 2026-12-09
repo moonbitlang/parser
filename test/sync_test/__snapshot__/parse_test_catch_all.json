@@ -15,7 +15,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -262,7 +261,6 @@
                   }
                 ]
               },
-              "catch_all": false,
               "try_else": null,
               "has_try": true
             }

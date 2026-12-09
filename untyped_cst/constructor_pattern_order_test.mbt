@@ -192,7 +192,7 @@ test "with patterns retain every comment after the opening parenthesis" {
       ("close", ")", 1),
     ])
     let prefix = "match value { "
-    let source = constructor_pattern_source(prefix, pieces, " => y }")
+    let source = constructor_pattern_source(prefix, pieces, " | _ => y }")
     let node = refactor_find_node(
       source,
       kind => kind is Pattern_With,
@@ -208,7 +208,7 @@ test "with patterns retain every comment after the opening parenthesis" {
 ///|
 test "missing with patterns retain an end-anchored placeholder before with" {
   for comments in ["", "// keep\n ", "// keep 🐇\n // next 🦀\n "] {
-    let source = "match value { (" + comments + "with y = 1) => y }"
+    let source = "match value { (" + comments + "with y = 1) | _ => y }"
     let parsed = @untyped_cst.parse_expression(source)
     @test.assert_eq(parsed.diagnostics_view().length(), 0)
     let node = api_find_node(parsed.root(), node => node.kind is Pattern_With).unwrap()
@@ -235,7 +235,7 @@ test "missing with patterns retain an end-anchored placeholder before with" {
     @test.assert_eq(missing.text(source), ""[:])
     @test.assert_eq(
       node.source_span,
-      (14, source.length() - " => y }".length()),
+      (14, source.length() - " | _ => y }".length()),
     )
     let utf16_extra = if comment_count == 2 { 2 } else { 0 }
     @test.assert_eq(missing.loc.end.cnum, node.source_span.1 - utf16_extra)

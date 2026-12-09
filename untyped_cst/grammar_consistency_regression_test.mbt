@@ -209,7 +209,7 @@ test "consistency: infix contexts require parentheses around pipelines" {
   }
   for
     source in [
-      "try x |> f catch { _ => () }", "for x in xs |> f {}", "for x = value |> f; x > 0; x = x |> next {}",
+      "try x |> f catch { _ => () }", "for x in (xs |> f) {}", "for x = value |> f; x > 0; x = (x |> next) {}",
       "[for x in (xs |> f) if (x |> pred) => x |> f]",
     ] {
     ignore(boundary_expr(source))

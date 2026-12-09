@@ -53,6 +53,17 @@ fn Fmt::compose(fmt : Self, expr : @syntax.Expr, ctx : Context) -> Doc {
 }
 
 ///|
+// These expressions need grouping specifically in ordinary for updates and
+// foreach targets, even though the expression grammar accepts them here.
+fn Fmt::compose_for_header(fmt : Self, expr : @syntax.Expr) -> Doc {
+  match expr {
+    TemplateWriting(..) | Quantifier(..) | Implies(..) =>
+      parens(fmt.compose(expr, Expr))
+    _ => fmt.compose(expr, Infix(Other))
+  }
+}
+
+///|
 fn Fmt::compose_assign_rhs(
   fmt : Self,
   expr : @syntax.Expr,

@@ -451,7 +451,7 @@ structure_item -> Impl
       doc=DocString::empty(),
     )
   }
-  | type_header deriving_directive_list {
+  | type_header {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     TopTypeDef(
       {
@@ -461,14 +461,13 @@ structure_item -> Impl
         components: Abstract,
         type_vis,
         doc : DocString::empty(),
-        deriving: $2,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | suberror_header deriving_directive_list {
+  | suberror_header {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, start) = $1
     let exception_decl : ExceptionDecl = NoPayload
     TopTypeDef(
@@ -479,7 +478,6 @@ structure_item -> Impl
         components: Error(exception_decl),
         type_vis,
         doc : DocString::empty(),
-        deriving: $2,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
@@ -487,7 +485,7 @@ structure_item -> Impl
     )
 
   }
-  | suberror_header "{" list_semis(enum_constructor) "}" deriving_directive_list {
+  | suberror_header "{" list_semis(enum_constructor) "}" {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, start) = $1
     let exception_decl : ExceptionDecl = EnumPayload($3)
     TopTypeDef(
@@ -498,14 +496,13 @@ structure_item -> Impl
         components: Error(exception_decl),
         type_vis,
         doc : DocString::empty(),
-        deriving: $5,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | struct_header "{" record_decl_body "}" deriving_directive_list {
+  | struct_header "{" record_decl_body "}" {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     let (fields, constr_decl) = $3
     TopTypeDef(
@@ -516,14 +513,13 @@ structure_item -> Impl
         components: Record(fields~, constr_decl~),
         type_vis,
         doc : DocString::empty(),
-        deriving: $5,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | struct_header "(" non_empty_list_commas(type_) ")" deriving_directive_list {
+  | struct_header "(" non_empty_list_commas(type_) ")" {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     TopTypeDef(
       {
@@ -533,14 +529,13 @@ structure_item -> Impl
         components: TupleStruct($3),
         type_vis,
         doc : DocString::empty(),
-        deriving: $5,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | enum_header "{" list_semis(enum_constructor) "}" deriving_directive_list {
+  | enum_header "{" list_semis(enum_constructor) "}" {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     TopTypeDef(
       {
@@ -550,47 +545,28 @@ structure_item -> Impl
         components: Variant($3),
         type_vis,
         doc : DocString::empty(),
-        deriving: $5,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | attributes is_declare visibility "extenum" UIDENT optional_type_parameters_no_constraints "{" list_semis(enum_constructor) "}" deriving_directive_list {
-    let tycon_loc = mk_loc($loc($5))
-    TopTypeDef(
-      {
-        tycon : $5,
-        tycon_loc,
-        params : $6,
-        components : ExtensibleEnum(Some($8)),
-        type_vis : $3,
-        doc : DocString::empty(),
-        deriving : $10,
-        loc : mk_loc($sloc),
-        attrs : $1,
-        is_declare : $2
-      }
-    )
-  }
-  | attributes is_declare visibility "extenum" UIDENT optional_type_parameters_no_constraints deriving_directive_list {
+  | attributes is_declare visibility "extenum" UIDENT optional_type_parameters_no_constraints {
     TopTypeDef(
       {
         tycon: $5,
         tycon_loc: mk_loc($loc($5)),
         params: $6,
-        components: ExtensibleEnum(None),
+        components: ExtensibleEnum,
         type_vis: $3,
         doc: DocString::empty(),
-        deriving: $7,
         loc: mk_loc($sloc),
         attrs: $1,
         is_declare: $2,
       }
     )
   }
-  | attributes is_declare visibility "extenum" extenum_extension_target "+=" "{" list_semis(enum_constructor) "}" deriving_directive_list {
+  | attributes is_declare visibility "extenum" extenum_extension_target "+=" "{" list_semis(enum_constructor) "}" {
     let (tycon, tycon_loc, params, target) = $5
     TopTypeDef(
       {
@@ -600,7 +576,6 @@ structure_item -> Impl
         components : ExtendEnum(target~, constructors = $8),
         type_vis : $3,
         doc : DocString::empty(),
-        deriving : $10,
         loc : mk_loc($sloc),
         attrs : $1,
         is_declare : $2
@@ -721,7 +696,7 @@ structure_item -> Impl
       }
     )
   }
-  | type_header "=" type_ deriving_directive_list {
+  | type_header "=" type_ {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     TopTypeDef(
       {
@@ -731,7 +706,6 @@ structure_item -> Impl
         components: Alias($3),
         type_vis,
         doc : DocString::empty(),
-        deriving: $4,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
@@ -1023,45 +997,12 @@ using_binder -> (AliasTarget, UsingKind):
     }
     ({ binder, target : None }, Value)
   }
-  | lident_string "as" lident_string {
-    let binder = Binder::{
-      name : $3,
-      loc : mk_loc($loc($3))
-    }
-    let target = Label::{
-      name : $1,
-      loc : mk_loc($loc($1))
-    }
-    ({ binder, target : Some(target) }, Value)
-  }
-  | UIDENT "as" UIDENT {
-    let binder = Binder::{
-      name : $3,
-      loc : mk_loc($loc($3))
-    }
-    let target = Label::{
-      name : $1,
-      loc : mk_loc($loc($1))
-    }
-    ({ binder, target : Some(target) }, Value)
-  }
   | "type" UIDENT {
     let binder = Binder::{
       name : $2,
       loc : mk_loc($loc($2))
     }
     ({ binder, target : None }, Type)
-  }
-  | "type" UIDENT "as" UIDENT {
-    let binder = Binder::{
-      name : $4,
-      loc : mk_loc($loc($4))
-    }
-    let target = Label::{
-      name : $2,
-      loc : mk_loc($loc($2))
-    }
-    ({ binder, target : Some(target) }, Type)
   }
   | "trait" UIDENT {
     let binder = Binder::{
@@ -1070,27 +1011,6 @@ using_binder -> (AliasTarget, UsingKind):
     }
     ({ binder, target : None }, Trait)
   }
-  | "trait" UIDENT "as" UIDENT {
-    let binder = Binder::{
-      name : $4,
-      loc : mk_loc($loc($4))
-    }
-    let target = Label::{
-      name : $2,
-      loc : mk_loc($loc($2))
-    }
-    ({ binder, target : Some(target) }, Trait)
-  }
-
-deriving_directive -> DerivingDirective
-  : type_name { { type_name: $1, args: List([]), loc: mk_loc($sloc) } }
-  | type_name "(" list_commas(argument) ")" { { type_name: $1, args: $3, loc: mk_loc($sloc) } }
-  ;
-
-deriving_directive_list -> List[DerivingDirective]
-  :  { List([]) }
-  | "derive" "(" list_commas(deriving_directive) ")" { $3 }
-  ;
 
 trait_method_fn_header -> List[TypeVarBinder]
   : { List([]) }
@@ -1285,20 +1205,6 @@ template_rhs -> Expr
   | non_empty_list(multiline_string) {
     MultilineString(elems = $1, loc = mk_loc($sloc))
   }
-  | "{" list_commas(template_object_elem) "}" {
-    Map(elems = $2, loc = mk_loc($sloc))
-  }
-  ;
-
-template_object_elem -> MapExprElem
-  : STRING ":" expr {
-    {
-      key: String($1),
-      expr: $3,
-      key_loc: mk_loc($loc($1)),
-      loc: mk_loc($sloc)
-    }
-  }
   ;
 
 expr_statement_no_break_continue_return -> Expr
@@ -1403,7 +1309,7 @@ try_expr -> Expr
     )
   }
   | "try!" pipe_expr {
-    TryOperator(body = $2, kind = Exclamation, try_loc = mk_loc($loc($1)), loc = mk_loc($sloc))
+    TryOperator(body = $2, try_loc = mk_loc($loc($1)), loc = mk_loc($sloc))
   }
   ;
 
@@ -1524,7 +1430,7 @@ optional_where_clause -> WhereClause?
   | { None }
 
 for_expr -> Expr
-  : loop_label_colon "for" for_binders SEMI option(infix_expr) SEMI list_commas_no_trailing(separated_pair(binder, "=", expr)) block_expr optional_nobreak optional_where_clause {
+  : loop_label_colon "for" for_binders SEMI option(infix_expr) SEMI list_commas_no_trailing(separated_pair(binder, "=", infix_expr)) block_expr optional_nobreak optional_where_clause {
     For(
       binders = $3,
       condition = $5,
@@ -1563,7 +1469,7 @@ for_expr -> Expr
   ;
 
 foreach_expr -> Expr
-  : loop_label_colon "for" non_empty_list_commas(pattern) "in" expr foreach_optional_loop_vars block_expr optional_nobreak optional_where_clause {
+  : loop_label_colon "for" non_empty_list_commas(pattern) "in" infix_expr foreach_optional_loop_vars block_expr optional_nobreak optional_where_clause {
     let (init, continue_block) = $6
     ForEach(
       patterns = $3,
@@ -1766,11 +1672,9 @@ postfix_expr -> Expr
     RegexMatch(expr = $1, pat~, bindings~, loc = mk_loc($sloc))
   }
   | range_expr "<+" template_rhs {
-    TemplateWriting(expr = $1, template = $3, is_conditional = false, loc = mk_loc($sloc))
+    TemplateWriting(expr = $1, template = $3, loc = mk_loc($sloc))
   }
-  | range_expr "<?" template_rhs {
-    TemplateWriting(expr = $1, template = $3, is_conditional = true, loc = mk_loc($sloc))
-  }
+
   | range_expr { $1 }
   ;
 

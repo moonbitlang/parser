@@ -63,11 +63,6 @@ fn parse_string_at(
     }
   }
 
-  let (impls, diagnostics) = match parser {
-    MoonYacc => parse_by_moonyacc(tokens)
-    Handrolled => @handrolled_parser.parse(tokens)
-  }
-  @docstring.attach_docstrings_to_impls(docstrings[:], impls)
   let reports = errors.filter_map(fn(error) {
     let (start, end, err) = error
     match err {
@@ -75,6 +70,11 @@ fn parse_string_at(
       _ => Some(Report::{ loc: { start, end, }, msg: Show::to_string(err), })
     }
   })
+  let (impls, diagnostics) = match parser {
+    MoonYacc => parse_by_moonyacc(tokens)
+    Handrolled => @handrolled_parser.parse(tokens)
+  }
+  @docstring.attach_docstrings_to_impls(docstrings[:], impls)
   reports.append(diagnostics)
   (impls, reports)
 }
