@@ -1,0 +1,89 @@
+# Modern syntax and AST migration
+
+The source parsers report lexical and grammar errors. The shared post-parse
+validation framework has been removed, including its declaration, literal,
+pattern and control-flow checks. A successful parse produces a syntax tree;
+it does not establish that the compiler will accept the program.
+
+CST diagnostics are available immediately. Lowering a result with diagnostics
+returns no AST. A successful CST parse is lowered only when `to_impls` or
+`to_expr` is called. `.mbtx` body diagnostics retain original file locations.
+
+## Grammar removals
+
+The following forms remain rejected by the parser implementations themselves:
+
+| Removed source form | Replacement |
+| --- | --- |
+| Array rest alias `[.. as rest]`, including `[head, .. as rest, tail]` | Use `[.. rest]` or `[head, .. rest, tail]` |
+| `extend` as an identifier, named argument or label (`extend~`, `extend~~`) | Rename the identifier; `extend` is a hard keyword |
+| `struct S { ... } derive(Eq)` | Put `#derive(Eq)` before the declaration |
+| `extenum E { A }` | Use `pub extenum E`, followed by `extenum E += { A }` |
+| `writer <? "text"` | Use explicit control flow and ordinary `<+` writing |
+| `writer <+ { "key": value }` | Construct the value explicitly and use the appropriate writing API |
+| A direct parenthesized arrow after `\|>`, such as `value \|> (x) => { ... }` | Use `value \|> x => { ... }`, or group the entire function expression |
+| `try? expr`, `f!()` or `fn f!()` | Use the current error-handling syntax |
+| Functional `loop` expressions or `for { ... }` | Use a `for` loop with explicit binders or `for ;; { ... }` |
+| `typealias`, `traitalias`, `fnalias`, `type!`, or `extern type T` | Use current type declarations, imports and attributes |
+| `using @pkg { value as renamed }` | Import the original name or refer to `@pkg.value` |
+| Bare `try! f() catch { ... }` or `try! f() noraise { ... }` | Group the try operator or its operand explicitly |
+| `try ... catch { ... } else { ... }`, including the form omitting `try` | Use `noraise` for the success cases |
+
+Removing post-parse validation does not restore productions that have already
+been removed from the grammars. It does allow grammar-valid trees previously
+rejected by that validation, including partial-application placeholders,
+private extensible-enum declarations, old operator method names, historical
+literal escapes, and declarations with compiler-invalid signatures or modifiers.
+Patterns and control transfers are preserved without checking their semantic
+constraints. Interpolation source is retained without the removed validation
+pass reparsing it.
+
+Array patterns continue to accept `.. rest`, `..`, `.._`, constant/String/Bytes
+spreads and ordinary pattern aliases such as `pattern as name`. Historical
+`DotDotBinder::BinderAs` and CST constructors remain available for existing
+trees, but successful source parsing no longer produces them.
+
+The `extend` token remains available for declarations, including declarations
+with comments and line breaks after the keyword. Dot names `x.extend()` and
+`@pkg.extend()` remain accepted; `x..extend()` and `T::extend` are rejected.
+The same identifier restriction applies to `.mbti` files and attribute payloads.
+An unparseable attribute payload retains its `raw` text with `parsed=None`.
+These boundaries are enforced by the lexer and grammars without a shared
+post-parse validation pass, and do not change the public parser interfaces.
+
+Interface `.mbti` derivation suffixes and enum representations are unchanged.
+CST lowering preserves the distinction between an omitted `noraise` branch
+(`try_else=None`) and a present empty branch (`try_else=Some([])`). The historical
+`try_else` AST/JSON name is unchanged.
+
+## API changes
+
+`handrolled_parser.parse` now takes only the token array; its `validate` option
+has been removed. `yacc_parser.structure` and `yacc_parser.expression` keep their
+signatures, including `initial_pos`, but their `ParseError` no longer contains
+`InvalidSyntax`. They report `UnexpectedToken` or `UnexpectedEndOfInput` for
+grammar errors. The LR implementation remains in `internal/lr_parser`.
+
+Source AST changes:
+
+- Remove `DerivingDirective` and `TypeDecl.deriving` and their visitor hooks.
+- `TypeDesc::ExtensibleEnum` has no constructor payload.
+- `Expr::TemplateWriting` contains only `expr`, `template` and `loc`.
+- Remove `TryOperatorKind`; `Expr::TryOperator` contains `body`, `try_loc` and
+  `loc`.
+
+JSON removes `TypeDecl.children.deriving`,
+`Expr::TemplateWriting.children.is_conditional`,
+`Expr::TryOperator.children.kind`, `Expr::Try.children.catch_all`, and the
+obsolete `has_error` fields on functions, trait methods and impl methods.
+`TypeDesc::ExtensibleEnum.children` is now an empty object.
+
+CST removes the derivation directive/list constructors, conditional flag and
+try-operator kind marker. The template-writing and try-operator constructors
+no longer accept the corresponding optional children. Update exhaustive
+`NodeKind` matches and constructor calls accordingly.
+
+The formatter uses parsing diagnostics and AST preservation checks. It no longer
+runs the removed contextual validation or promises unchanged-source fallback for
+forms rejected only by that validation. Grammar errors still trigger fallback.
+It does not migrate extensible-enum bodies or derivation suffixes.

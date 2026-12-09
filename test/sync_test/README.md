@@ -15,7 +15,10 @@ To refresh expected output, use the upstream build's
 `_build/default/bin/moon_objinfo.exe` with `-dump-ast` or `-dump-tokens`.
 AST fixtures must have both `has_parse_error=false` and
 `has_deprecated_syntax=false`. An empty `.exp.error` file is not sufficient.
-Syntax lint warnings do not exclude otherwise valid fixtures. The parse-test
+These flags do not cover complete type checking or W40/W85/W86 (multiline
+escapes and unlabelled jumps in labelled loops). The parsers no longer run a
+shared contextual validation pass. Other syntax lint warnings do not exclude
+otherwise valid fixtures. The parse-test
 range patterns and regex interpolation fixture export tokens only; unterminated
 regexes belong in lexer/recovery tests.
 
@@ -28,10 +31,36 @@ header and compares all three body parsers.
 Reading raw `.mbtx` with `mooninfo -dump-ast` is not a substitute for this step.
 
 Token snapshots retain the historical `STAR` → `["INFIX3", "*"]` compatibility
-normalization. When refreshing AST snapshots, restore the redundant singleton
-`TryOperatorKind::Exclamation` field that upstream removed, preserving this
-library's existing public JSON schema and older snapshots. These are explicit
-schema adapters; neither changes source syntax or parser diagnostics.
+normalization. AST references apply only the schema removals documented in
+[MIGRATION.md](../../MIGRATION.md): derivation fields, extensible-enum payloads,
+conditional template flags, the singleton try-operator kind, and obsolete
+`has_error`/`catch_all` placeholders. Sources and token exports remain intact.
+
+`rejected-fixtures.txt` lists historical imports rejected by the grammars.
+Their generated parser tests require rejection by all three parsers;
+their token tests continue to compare upstream exports. Add modern syntax
+success tests separately. Do not hide or discard diagnostics to keep an old
+fixture in the successful AST corpus.
+
+`lexer-rejected-fixtures.txt` separately classifies historical imports that now
+produce lexical errors. Their generated lexer tests require at least one lexical
+error and still compare every token and span with a fresh upstream export.
+All other lexer tests continue to require zero lexical errors. The historical
+`parse_test_extend_soft_keyword` source and AST reference are retained; its token
+reference is re-exported with `moon_objinfo.exe -dump-tokens` from the upstream
+build at `35bb4d6c7495d5d009d62c42383172687f0e4d2f` because `extend~` now
+lexes as `EXTEND` followed by an illegal `~`. Array `.. as rest` imports are in
+the parser rejection list; focused tests cover each removed form independently.
+
+`syntax-only-fixtures.txt` lists historical imports accepted after removing
+contextual validation. These tests require successful parsing and equivalent
+ASTs, including locations, without treating the sources as compiler-valid or
+changing their upstream exports. Token tests continue to use the original
+references. This includes `parse_test_struct_constructor`, whose `fn constr`
+name is rejected by the upstream declaration checker rather than its grammar.
+Both lists can include token-only fixtures without requiring a successful AST
+export.
+
 Refresh only the intended fixtures. The runner generator discovers their
 `.mbt`/`.mbtx` sources without rewriting unrelated snapshot files.
 

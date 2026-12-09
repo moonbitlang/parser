@@ -7,7 +7,8 @@ review. `previous_cases.json` preserves that review's source corpus.
 `previous_valid.json` contains fresh upstream AST and formatter output for the
 63 accepted cases in that corpus. Both upstream AST exclusion flags are false,
 and the first lexer scan has no errors. All three source parsers and this
-formatter are checked against these results.
+formatter are checked against these results. The stored ASTs apply only the
+explicit JSON schema removals documented in `../../../MIGRATION.md`.
 
 Run `python3 test/manual_test/line_break_fixtures/export.py` from any directory
 to re-export after building the upstream OCaml tools. The script checks that the
