@@ -746,6 +746,7 @@ test "expr complex types to_json" {
       exclamation=false,
       guard_loc=dummy_loc,
       loc=dummy_loc,
+      attrs=List([]),
     ).json_repr(),
     content={
       "kind": "Expr::Guard",
@@ -771,7 +772,7 @@ test "expr complex types to_json" {
     },
   )
   json_inspect(
-    @syntax.Defer(expr=unit_expr, body=unit_expr, loc=dummy_loc).json_repr(),
+    @syntax.Defer(expr=unit_expr, body=unit_expr, loc=dummy_loc, attrs=List([])).json_repr(),
     content={
       "kind": "Expr::Defer",
       "loc": null,
@@ -814,6 +815,7 @@ test "expr complex types to_json" {
       expr=unit_expr,
       body=unit_expr,
       loc=dummy_loc,
+      attrs=List([]),
     ).json_repr(),
     content={
       "kind": "Expr::Let",
@@ -844,6 +846,7 @@ test "expr complex types to_json" {
       expr=unit_expr,
       body=unit_expr,
       loc=dummy_loc,
+      attrs=List([]),
     ).json_repr(),
     content={
       "kind": "Expr::LetMut",

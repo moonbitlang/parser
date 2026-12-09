@@ -1526,3 +1526,39 @@ pub fn CstNode::parameter_type_decl_from_entries(
     entries_from_cstrecoverychild(entries),
   )
 }
+
+///|
+pub fn CstNode::expr_attributes(
+  loc~ : Location,
+  source_span~ : (Int32, Int32),
+  entries~ : ArrayView[CstRecoveryChild],
+) -> CstNode {
+  node(
+    Expr_Attributes,
+    loc,
+    source_span,
+    entries_from_cstrecoverychild(entries),
+  )
+}
+
+///|
+/// Retain an attributed statement's kind and append its syntax after the prefix.
+pub fn CstNode::with_statement_prefix(
+  self : CstNode,
+  prefix : ArrayView[(String?, CstNode)],
+) -> CstNode {
+  guard prefix.get(0) is Some((_, first)) else { self }
+  let children : Array[(String?, CstNode)] = []
+  for child in prefix {
+    children.push(child)
+  }
+  for child in self.children {
+    children.push(child)
+  }
+  node(
+    self.kind,
+    first.loc.merge(self.loc),
+    (first.source_span.0, self.source_span.1),
+    children,
+  )
+}

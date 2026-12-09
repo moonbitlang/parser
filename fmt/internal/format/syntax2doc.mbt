@@ -2906,7 +2906,8 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       }
       Collapsible(if_ + cond, ifso + ifnot)
     }
-    Guard(cond~, otherwise~, body~, exclamation~, loc=_, ..) => {
+    Guard(cond~, otherwise~, body~, exclamation~, loc=_, attrs~, ..) => {
+      let attrs = fmt.statement_attributes(attrs)
       let guard_ = text(if exclamation { "guard!" } else { "guard" })
       let cond = space + fmt.compose(cond, Infix(Other))
       let otherwise = if otherwise is Some(e) {
@@ -2916,7 +2917,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       }
       let body = hardline + fmt.compose(body, Stmt)
       let doc = guard_ + cond + otherwise + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
     Is(expr~, pat~, loc=_) => {
       // The right-hand side of the `is` expression is a simple pattern.
@@ -2973,26 +2974,30 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       }
       Normal(group(expr + space + text("=~") + space + pat))
     }
-    Defer(expr~, body~, loc=_) => {
+    Defer(expr~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let defer_ = text("defer")
       let expr = space + fmt.compose(expr, Pipeline) // TODO: compose_rhs
       let body = hardline + fmt.compose(body, Stmt)
       let doc = defer_ + expr + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
-    ErrDefer(expr~, body~, loc=_) => {
+    ErrDefer(expr~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let errdefer_ = text("errdefer")
       let expr = space + fmt.compose(expr, Pipeline)
       let body = hardline + fmt.compose(body, Stmt)
       let doc = errdefer_ + expr + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
-    LetFn(name~, func~, body~, loc=_) => {
+    LetFn(name~, func~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let func = fmt.func(func, binder=name).to_doc()
       let body = hardline + fmt.compose(body, Stmt)
-      Normal(func + body)
+      Normal(attrs + func + body)
     }
-    LetAnd(bindings~, body~, loc=_) => {
+    LetAnd(bindings~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       fn rec_binding2doc(
         triple : (@syntax.Binder, @syntax.Type?, @syntax.Func),
       ) {
@@ -3016,9 +3021,10 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
         separate_map(bindings, hardline + text("and") + space, rec_binding2doc)
       let body = hardline + fmt.compose(body, Stmt)
       let doc = letrec_ + bindings + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
-    Let(pattern~, expr~, body~, loc=_) => {
+    Let(pattern~, expr~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let lhs = if pattern is Constraint(pat~, ty~, loc=_) {
         let pattern = fmt.pattern(pat)
         let ty = fmt.ty(ty)
@@ -3030,8 +3036,10 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       let doc = group(text("let") + space + lhs + space + equal + expr) +
         hardline +
         fmt.compose(body, Stmt)
-      Normal(doc)
+      Normal(attrs + doc)
     }
+    Attributes(attrs~, body~, loc=_) =>
+      Normal(fmt.statement_attributes(attrs) + fmt.compose(body, ExprStmt))
     Sequence(exprs~, last_expr~, loc~) => {
       let before_comment = fmt.before_comment(Some(Node(loc)))
       let exprs = separate(exprs.map(e => fmt.compose(e, ExprStmt)), hardline)
@@ -3159,7 +3167,8 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
         )
       Collapsible(match_ + cond, cases)
     }
-    LetMut(binder~, ty~, expr~, body~, loc=_) => {
+    LetMut(binder~, ty~, expr~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let let_ = text("let") + space + text("mut")
       let binder = space + fmt.binder(binder)
       let ty = if ty is Some(ty) {
@@ -3172,7 +3181,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       let expr = space + fmt.compose(expr, Expr) // TODO: compose_rhs
       let body = hardline + fmt.compose(body, Stmt)
       let doc = let_ + binder + ty + assign + expr + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
     Pipe(lhs~, rhs~, loc=_) => {
       fn pipe2doc(lhs : @syntax.Expr, rhs) {

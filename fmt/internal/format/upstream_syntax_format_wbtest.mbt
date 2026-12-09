@@ -6,7 +6,7 @@ test "selected upstream syntax formats and reparses without fallback" {
       "pipeline_test_bytes_regex_match.mbt", "pipeline_test_bytes_regex_automaton.mbt",
       "pipeline_test_range_pattern.mbt", "parse_test_attribute.mbt", "format_test_attribute2.mbt",
       "pipeline_test_derive_debug.mbt", "pipeline_test_derive_from_json.mbtx", "pipeline_test_derive_to_json.mbtx",
-      "parse_test_return.mbt", "parse_test_try_simple.mbt",
+      "parse_test_statement_attributes.mbtx", "parse_test_return.mbt", "parse_test_try_simple.mbt",
     ] {
     let source = @fs.read_file_to_string("test/sync_test/__snapshot__/" + name)
     let split = @frontmatter.split(source)

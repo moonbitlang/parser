@@ -166,6 +166,7 @@ pub fn CstNode::expr_array_set(loc~ : @basic.Location, source_span~ : (Int32, In
 pub fn CstNode::expr_array_spread(loc~ : @basic.Location, source_span~ : (Int32, Int32), body~ : Self, array_kind~ : Self) -> Self
 pub fn CstNode::expr_as(loc~ : @basic.Location, source_span~ : (Int32, Int32), expr~ : Self, op~ : Self, type_~ : Self) -> Self
 pub fn CstNode::expr_assign(loc~ : @basic.Location, source_span~ : (Int32, Int32), lhs? : Self, name~ : ArrayView[Self], semantic_name? : Self, op~ : Self, operator~ : Self, rhs~ : Self, augmented? : Self) -> Self
+pub fn CstNode::expr_attributes(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstRecoveryChild]) -> Self
 pub fn CstNode::expr_block(loc~ : @basic.Location, source_span~ : (Int32, Int32), body~ : Self, group? : Self) -> Self
 pub fn CstNode::expr_break(loc~ : @basic.Location, source_span~ : (Int32, Int32), kw~ : Self, label? : Self, expr? : Self) -> Self
 pub fn CstNode::expr_bytes_interp(loc~ : @basic.Location, source_span~ : (Int32, Int32), token~ : Self) -> Self
@@ -424,6 +425,7 @@ pub fn CstNode::using_kind_value(loc~ : @basic.Location, source_span~ : (Int32, 
 pub fn CstNode::visibility_default(loc~ : @basic.Location, source_span~ : (Int32, Int32)) -> Self
 pub fn CstNode::visibility_priv(loc~ : @basic.Location, source_span~ : (Int32, Int32), kw~ : Self) -> Self
 pub fn CstNode::visibility_pub(loc~ : @basic.Location, source_span~ : (Int32, Int32), entries~ : ArrayView[CstRecoveryChild]) -> Self
+pub fn CstNode::with_statement_prefix(Self, ArrayView[(String?, Self)]) -> Self
 
 pub(all) enum CstRecoveryChild {
   Accessor(CstNode)
@@ -657,6 +659,7 @@ pub enum NodeKind {
   Expr_Let
   Expr_LetMut
   Expr_LetAnd
+  Expr_Attributes
   Expr_LetFn
   Expr_Return
   Expr_Raise

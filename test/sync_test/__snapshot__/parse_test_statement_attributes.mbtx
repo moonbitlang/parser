@@ -1,0 +1,71 @@
+///|
+fn attributed_statements() -> Unit {
+  #stmt.let_binding
+  let immutable : Int = 1
+  #stmt.mutable_binding
+  let mut mutable : Int = 2
+  #stmt.deprecated_var
+  let mut deprecated : Int = 3
+  #stmt.letrec_binding
+  #stmt.second_attribute
+  letrec even : (Int) -> Bool = n => n == 0
+  and odd : (Int) -> Bool = n => n != 0
+  #stmt.local_function
+  fn local_value(value : Int) -> Int {
+    value
+  }
+  #stmt.async_function
+  async fn async_local(value : Int) -> Int {
+    value
+  }
+  #stmt.guard_without_else
+  guard immutable > 0
+  #stmt.guard_with_else
+  guard mutable > 0 else {
+    return
+  }
+  #stmt.guard_exclamation
+  guard! deprecated > 0
+  #stmt.defer_action
+  defer cleanup()
+  #stmt.errdefer_action
+  errdefer cleanup_error()
+  #stmt.proof_assert_quantified
+  proof_assert ∀ i : Int, i == i
+  #stmt.proof_assert_infix
+  proof_assert immutable == immutable
+  #stmt.proof_let
+  proof_let witness = immutable
+  #stmt.assignment
+  mutable = mutable + 1
+  #stmt.augmented_assignment
+  mutable += 1
+  #stmt.expression
+  local_value(immutable)
+  #stmt.hole
+  ...
+}
+
+///|
+fn attributed_break_and_continue() -> Unit {
+  while true {
+    #stmt.break_statement
+    break
+  }
+  while false {
+    #stmt.continue_statement
+    continue
+  }
+}
+
+///|
+fn attributed_return() -> Unit {
+  #stmt.return_statement
+  return
+}
+
+///|
+fn attributed_raise() -> Unit {
+  #stmt.raise_statement
+  raise Failure("attributed")
+}

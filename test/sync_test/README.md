@@ -42,3 +42,11 @@ files in `../ideas/test/format_test/`. Their complete original sources and
 fresh `moon_objinfo.exe -dump-ast` / `-dump-tokens` exports cover block-line UUID
 documentation, multiline aliases, declaration boundaries, and match/where
 comments. All six AST exports have both exclusion flags set to `false`.
+
+`parse_test_statement_attributes.mbtx` is copied from
+`../ideas/test/parse_test/statement_attributes.mbtx` at commit
+`fc73534c6cffa6e3092fb5c37329477b26b0562f`. Its only source adaptation replaces
+`var` with `let mut`; the upstream file is retained. The adapted source has fresh
+upstream AST and token exports, with both exclusion flags `false`, using the
+schema adapters above. This fixture has no frontmatter, so its body positions
+are unchanged when exported through a temporary `.mbt` file.

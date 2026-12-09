@@ -168,6 +168,8 @@ pub enum NodeKind {
   Expr_LetMut
   /// Corresponds to `@syntax.Expr::LetAnd`.
   Expr_LetAnd
+  /// Attributes on an expression statement.
+  Expr_Attributes
   /// Corresponds to `@syntax.Expr::LetFn`.
   Expr_LetFn
   /// Corresponds to `@syntax.Expr::Return`.
@@ -813,6 +815,7 @@ pub fn NodeKind::is_expr(self : NodeKind) -> Bool {
     | Expr_Let
     | Expr_LetMut
     | Expr_LetAnd
+    | Expr_Attributes
     | Expr_LetFn
     | Expr_Return
     | Expr_Raise

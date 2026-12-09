@@ -3931,6 +3931,11 @@ test "pipeline_test_bytesview_in_array" (t : @test.Test) {
 }
 
 ///|
+test "parse_test_statement_attributes" (t : @test.Test) {
+  t.run()
+}
+
+///|
 test "pipeline_test_last_constr_with_arg" (t : @test.Test) {
   t.run()
 }

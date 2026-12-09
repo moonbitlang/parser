@@ -49,3 +49,14 @@ fn attribute2doc(attr : Attribute) -> Doc {
 fn Fmt::attributes(_ : Fmt, attrs : List[Attribute]) -> Doc {
   concat_map(attrs, x => attribute2doc(x) + hardline)
 }
+
+///|
+fn Fmt::statement_attributes(fmt : Fmt, attrs : List[Attribute]) -> Doc {
+  concat_map(attrs, attr => {
+    ignore(fmt.checkpoint(attr.loc.start))
+    let before = fmt.placeholder()
+    ignore(fmt.checkpoint(attr.loc.end))
+    let after = fmt.placeholder()
+    before + attribute2doc(attr) + after + hardline
+  })
+}

@@ -169,6 +169,7 @@ fn @syntax.Expr::classify(expr : Self) -> ExprKind {
     | Raise(_)
     | ProofAssert(_)
     | ProofLet(_)
+    | Attributes(_)
     | Hole(kind=Todo, ..) => ExprStmtKind
     Guard(_)
     | Defer(_)

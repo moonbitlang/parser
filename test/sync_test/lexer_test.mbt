@@ -6062,6 +6062,11 @@ test "lexing pipeline_test_007" (t : @test.Test) {
 }
 
 ///|
+test "lexing parse_test_statement_attributes" (t : @test.Test) {
+  lexer_test(t)
+}
+
+///|
 test "lexing pipeline_test_bytes_make_nonzero" (t : @test.Test) {
   lexer_test(t)
 }

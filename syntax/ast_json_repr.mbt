@@ -492,8 +492,8 @@ pub fn Expr::json_repr(self : Expr) -> Json {
         "ifso": ifso.json_repr(),
         "ifnot": option_json_repr(ifnot, Expr::json_repr),
       })
-    Guard(cond~, otherwise~, body~, exclamation~, loc~, ..) =>
-      tagged_node("Expr::Guard", loc, {
+    Guard(cond~, otherwise~, body~, exclamation~, loc~, attrs~, ..) =>
+      attributed_node("Expr::Guard", loc, attrs, {
         "cond": cond.json_repr(),
         "otherwise": option_json_repr(otherwise, Expr::json_repr),
         "body": body.json_repr(),
@@ -521,24 +521,24 @@ pub fn Expr::json_repr(self : Expr) -> Json {
           },
         ),
       })
-    Defer(expr~, body~, loc~) =>
-      tagged_node("Expr::Defer", loc, {
+    Defer(expr~, body~, loc~, attrs~) =>
+      attributed_node("Expr::Defer", loc, attrs, {
         "expr": expr.json_repr(),
         "body": body.json_repr(),
       })
-    ErrDefer(expr~, body~, loc~) =>
-      tagged_node("Expr::ErrDefer", loc, {
+    ErrDefer(expr~, body~, loc~, attrs~) =>
+      attributed_node("Expr::ErrDefer", loc, attrs, {
         "expr": expr.json_repr(),
         "body": body.json_repr(),
       })
-    LetFn(name~, func~, body~, loc~) =>
-      tagged_node("Expr::LetFn", loc, {
+    LetFn(name~, func~, body~, loc~, attrs~) =>
+      attributed_node("Expr::LetFn", loc, attrs, {
         "name": name.json_repr(),
         "func": func.json_repr(),
         "body": body.json_repr(),
       })
-    LetAnd(bindings~, body~, loc~) =>
-      tagged_node("Expr::LetAnd", loc, {
+    LetAnd(bindings~, body~, loc~, attrs~) =>
+      attributed_node("Expr::LetAnd", loc, attrs, {
         "bindings": list_json_repr("Expr::LetAnd::BindingList", loc, bindings, fn(
           binding,
         ) {
@@ -551,12 +551,25 @@ pub fn Expr::json_repr(self : Expr) -> Json {
         }),
         "body": body.json_repr(),
       })
-    Let(pattern~, expr~, body~, loc~) =>
-      tagged_node("Expr::Let", loc, {
+    Let(pattern~, expr~, body~, loc~, attrs~) =>
+      attributed_node("Expr::Let", loc, attrs, {
         "pattern": pattern.json_repr(),
         "expr": expr.json_repr(),
         "body": body.json_repr(),
       })
+    Attributes(attrs~, body~, loc~) => {
+      let children : Map[String, Json] = Map([])
+      if !attrs.is_empty() {
+        children["attrs"] = list_json_repr(
+          "Expr::Attributes::AttrList",
+          loc,
+          attrs,
+          Attribute::json_repr,
+        )
+      }
+      children["body"] = body.json_repr()
+      tagged_node("Expr::Attributes", loc, children)
+    }
     Sequence(exprs~, last_expr~, loc~) =>
       tagged_node("Expr::Sequence", loc, {
         "exprs": list_json_repr(
@@ -659,8 +672,8 @@ pub fn Expr::json_repr(self : Expr) -> Json {
         }),
       })
     }
-    LetMut(binder~, ty~, expr~, body~, loc~) =>
-      tagged_node("Expr::LetMut", loc, {
+    LetMut(binder~, ty~, expr~, body~, loc~, attrs~) =>
+      attributed_node("Expr::LetMut", loc, attrs, {
         "binder": binder.json_repr(),
         "ty": option_json_repr(ty, Type::json_repr),
         "expr": expr.json_repr(),
@@ -2027,4 +2040,22 @@ fn ImportPackage::json_repr(self : ImportPackage) -> Json {
     "path": Json::string(self.path),
     "alias": option_json_repr(self.alias_, Json::string),
   })
+}
+
+///|
+fn attributed_node(
+  kind : String,
+  loc : Location,
+  attrs : @list.List[Attribute],
+  children : Map[String, Json],
+) -> Json {
+  if !attrs.is_empty() {
+    children["attrs"] = list_json_repr(
+      kind + "::AttrList",
+      loc,
+      attrs,
+      Attribute::json_repr,
+    )
+  }
+  tagged_node(kind, loc, children)
 }
