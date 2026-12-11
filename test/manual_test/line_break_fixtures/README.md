@@ -27,3 +27,8 @@ The sole existing CST snapshot change expands `regex interp` to
 `regex interpolation`, matching the pinned upstream
 `lib/xml/lex/lex_menhir_token_util.ml` token description. No other snapshots were
 updated to accept local output.
+
+The String and Bytes escape cases retain their pinned source and token exports.
+The test adds explicit removed-escape diagnostics for those two spellings,
+reflecting this parser's source syntax removals without changing the upstream
+diagnostic references.

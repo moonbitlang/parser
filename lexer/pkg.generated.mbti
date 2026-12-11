@@ -37,6 +37,7 @@ pub enum LexicalError {
   InvalidByteLiteral(String)
   Reserved_keyword(String)
   InvalidMetavarSyntax(String)
+  RemovedLiteralEscape(literal~ : String, escape~ : String)
 }
 pub impl Show for LexicalError
 

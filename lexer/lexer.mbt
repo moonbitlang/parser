@@ -242,6 +242,11 @@ fn lex_tokens(
         RE_CHAR_QUOTE,
         after=rest,
       ) => {
+        env.report_removed_literal_escape(
+          Character,
+          raw,
+          start=env.calc_offset(input, base~) + 1,
+        )
         env.add_token_with_loc(
           CHAR(raw.to_owned()),
           start=env.calc_offset(input, base~),
@@ -258,6 +263,11 @@ fn lex_tokens(
         RE_CHAR_QUOTE,
         after=rest,
       ) => {
+        env.report_removed_literal_escape(
+          Character,
+          raw,
+          start=env.calc_offset(input, base~) + 1,
+        )
         env.add_token_with_loc(
           CHAR(raw.to_owned()),
           start=env.calc_offset(input, base~),
@@ -308,6 +318,7 @@ fn lex_tokens(
           env~,
           end_with_newline=false,
           allow_interp=true,
+          literal_kind=RegexText,
           start_pos~,
         )
         let tok : @tokens.Token = match interps {
@@ -333,6 +344,7 @@ fn lex_tokens(
           env~,
           end_with_newline=false,
           allow_interp=true,
+          literal_kind=Text,
           start_pos~,
         )
         let tok : @tokens.Token = match interps {
@@ -353,6 +365,7 @@ fn lex_tokens(
           env~,
           end_with_newline=false,
           allow_interp=true,
+          literal_kind=BytesText,
           start_pos~,
         )
         let tok : @tokens.Token = match interps {
@@ -1169,6 +1182,7 @@ fn lex_tokens(
           env~,
           end_with_newline=true,
           allow_interp=true,
+          literal_kind=Text,
           start_pos~,
         )
         let tok = @tokens.Token::MULTILINE_INTERP(interps)
@@ -1478,6 +1492,7 @@ fn scan_interpolation_source(
           buf~,
           brace_depth~,
           preserve~,
+          literal_kind=ByteCharacter,
           escaped=false,
         )
       }
@@ -1490,6 +1505,7 @@ fn scan_interpolation_source(
           buf~,
           brace_depth~,
           preserve~,
+          literal_kind=Character,
           escaped=false,
         )
       }
@@ -1503,6 +1519,7 @@ fn scan_interpolation_source(
           brace_depth~,
           preserve~,
           allow_interp=true,
+          literal_kind=BytesText,
           escaped=false,
         )
       }
@@ -1516,6 +1533,7 @@ fn scan_interpolation_source(
           brace_depth~,
           preserve~,
           allow_interp=true,
+          literal_kind=RegexText,
           escaped=false,
         )
       }
@@ -1531,6 +1549,7 @@ fn scan_interpolation_source(
           brace_depth~,
           preserve~,
           allow_interp=true,
+          literal_kind=Text,
           escaped=false,
         )
       }
@@ -1604,9 +1623,20 @@ fn scan_interpolation_string_atom(
   brace_depth~ : Int32,
   preserve~ : Bool,
   allow_interp~ : Bool,
+  literal_kind~ : LiteralKind,
   escaped~ : Bool,
 ) -> (StringView, Int32) {
   for input = input, escaped = escaped {
+    if !escaped &&
+      removed_literal_escape_prefix(input, literal_kind) is Some(raw) {
+      env.report_removed_literal_escape(
+        literal_kind,
+        raw,
+        start=env.calc_offset(input, base~),
+      )
+      interpolation_write_view(env, buf, raw)
+      continue input[raw.length():], false
+    }
     lexmatch input with longest {
       re"^$" => {
         interpolation_boundary_error(input, input, base~, env~, brace_depth~)
@@ -1663,9 +1693,20 @@ fn scan_interpolation_char_atom(
   buf~ : StringBuilder,
   brace_depth~ : Int32,
   preserve~ : Bool,
+  literal_kind~ : LiteralKind,
   escaped~ : Bool,
 ) -> (StringView, Int32) {
   for input = input, escaped = escaped {
+    if !escaped &&
+      removed_literal_escape_prefix(input, literal_kind) is Some(raw) {
+      env.report_removed_literal_escape(
+        literal_kind,
+        raw,
+        start=env.calc_offset(input, base~),
+      )
+      interpolation_write_view(env, buf, raw)
+      continue input[raw.length():], false
+    }
     lexmatch input with longest {
       re"^$" => {
         interpolation_boundary_error(input, input, base~, env~, brace_depth~)
@@ -1733,6 +1774,7 @@ fn lex_string(
   env~ : LexEnv,
   end_with_newline~ : Bool,
   allow_interp~ : Bool,
+  literal_kind~ : LiteralKind,
   start_pos~ : Int32,
 ) -> (StringView, Array[InterpElem]) {
   let string_repr_buf = StringBuilder()
@@ -1748,6 +1790,15 @@ fn lex_string(
 
   fn process_string(input : StringView, start_pos : Int32) -> StringView {
     for input = input, start_pos = start_pos {
+      if removed_literal_escape_prefix(input, literal_kind) is Some(raw) {
+        env.report_removed_literal_escape(
+          literal_kind,
+          raw,
+          start=env.calc_offset(input, base~),
+        )
+        string_repr_buf.write_view(raw)
+        continue input[raw.length():], start_pos
+      }
       lexmatch input with longest {
         (
           re"^(?:\")",

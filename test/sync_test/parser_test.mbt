@@ -2027,7 +2027,7 @@ test "pipeline_test_match_readonlyarray" (t : @test.Test) {
 
 ///|
 test "parse_test_escape" (t : @test.Test) {
-  syntax_only_test(t)
+  deprecated_test(t)
 }
 
 ///|

@@ -42,6 +42,9 @@ const RE_SHORT_UNICODE_ESCAPE : Regex = re"\\u[0-9a-fA-F]{4}"
 const RE_BRACED_UNICODE_ESCAPE : Regex = re"\\u[{][0-9a-fA-F]+[}]"
 
 ///|
+const RE_SURROGATE_PAIR_ESCAPE : Regex = re"\\u[dD][89aAbB][0-9a-fA-F]{2}\\u[dD][c-fC-F][0-9a-fA-F]{2}"
+
+///|
 const RE_DEC_DIGITS : Regex = re"[0-9](_|[0-9])*"
 
 ///|

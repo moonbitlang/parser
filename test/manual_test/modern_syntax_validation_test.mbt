@@ -27,7 +27,7 @@ test "modern replacements keep ASTs and source locations consistent" {
       "fn f() { value |> x => { x } |> g }", "fn f() { value <| (x, y) => { x + y } }",
       "fn f() { let a = (x, y) => x + y; let b = fn(x) { x }; let _ = _ }", "fn f() { let op_get = 1; let op_set = { op_as_view: op_get }; op_set.op_as_view }",
       "let x = b'\\x41'\nlet y = b'\\o101'\nlet z = '\\u{1f600}'", "let x = re\"\\u0041\\x41\\ \\`\"\nlet y = reb\"\\x41\"",
-      "let x = \"\\x41\\o101\"\nlet y = b\"\\\\u0041\"", "fn f() { for i = 0; i < 1; i = (if true { 1 } else { 2 }) {} }",
+      "let x = \"\\u0041\\u{41}\"\nlet y = b\"\\\\u0041\"", "fn f() { for i = 0; i < 1; i = (if true { 1 } else { 2 }) {} }",
       "fn f() { for x in (if true { [1] } else { [2] }) {} }",
     ] {
     expect_accepted(source, "modern_replacement.mbt")

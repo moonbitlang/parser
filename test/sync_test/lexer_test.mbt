@@ -1991,7 +1991,7 @@ test "lexing parse_test_tuple_multiline_str" (t : @test.Test) {
 
 ///|
 test "lexing parse_test_escape" (t : @test.Test) {
-  lexer_test(t)
+  lexer_rejected_test(t)
 }
 
 ///|
