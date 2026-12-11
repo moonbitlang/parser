@@ -1,0 +1,20 @@
+import {
+  "moonbitlang/parser/syntax",
+  "moonbitlang/parser/syntax/util",
+  "moonbitlang/lexer/tokens",
+  "moonbitlang/lexer/basic",
+  "moonbitlang/parser/attribute",
+  "moonbitlang/core/list",
+  "moonbitlang/core/debug",
+}
+
+warnings = "-unused_constructor-deprecated"
+
+formatter(ignore: [ "parser.mbt" ])
+
+rule(
+  name: "moonyacc",
+  command: "moonx moonbitlang/yacc@0.7.27 --no-comments $input -o $output",
+)
+
+dev_build(rule: "moonyacc", input: "parser.mbty", output: "parser.mbt")

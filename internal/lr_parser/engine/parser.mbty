@@ -5,8 +5,8 @@
 %position<Position>
 %derive<Debug> ParseError
 
-%start structure
-%start expression
+%start raw_structure
+%start raw_expression
 
 %token<CharLiteral> CHAR
 %token<String> INT
@@ -58,7 +58,7 @@
 %token ASYNC "async"
 %token EQUAL "="
 %token EQ_TILDE "=~"
-%token LPAREN "("
+%token<ReductionContext> LPAREN "("
 %token RPAREN ")"
 %token COMMA ","
 %token MINUS "-"
@@ -68,7 +68,7 @@
 %token<String> DOT_UIDENT
 %token<Int> DOT_INT
 %token DOT_LPAREN ".("
-%token COLONCOLON "::"
+%token<ReductionContext> COLONCOLON "::"
 %token COLON ":"
 %token<Bool> SEMI
 %token LBRACKET "["
@@ -87,7 +87,7 @@
 %token BARBAR "||"
 %token<String> PACKAGE_NAME
 %token AS "as"
-%token PIPE "|>"
+%token<ReductionContext> PIPE "|>"
 %token PIPE_LEFT "<|"
 %token LT_PLUS "<+"
 %token LT_QUESTION "<?"
@@ -130,12 +130,12 @@
 %token IMPLIES "→"
 %token LETREC "letrec"
 %token ENUMVIEW "enumview"
-%token EXTENUM "extenum"
+%token<ReductionContext> EXTENUM "extenum"
 %token DECLARE         "declare"
 %token NORAISE "noraise"
 %token NOCANCEL "nocancel"
 %token NOBREAK         "nobreak"
-%token WHERE           "where"
+%token<ReductionContext> WHERE           "where"
 %token TRY_QUESTION    "try?"
 %token TRY_EXCLAMATION "try!"
 %token LEXMATCH        "lexmatch"
@@ -428,7 +428,7 @@ impl_body -> DeclBody
   | "=" STRING { DeclStubs(Embedded(language = None, code = CodeString($2))) }
   ;
 
-expression -> Expr
+raw_expression -> Expr
   : expr EOF { $1 }
   ;
 
@@ -437,7 +437,7 @@ val_header -> (List[Attribute], Bool, Bool, Visibility, Binder, Type?, Position)
   | attributes is_declare visibility "const" UIDENT opt_annot { ($1, true, $2, $3, { name : $5, loc : mk_loc($loc($5)) }, $6, $symbolstartpos) }
   ;
 
-structure -> List[Impl]
+raw_structure -> List[Impl]
   : list_semis(structure_item) EOF { $1 }
   ;
 

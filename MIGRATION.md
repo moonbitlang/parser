@@ -78,7 +78,12 @@ declarations.
 has been removed. `yacc_parser.structure` and `yacc_parser.expression` keep their
 signatures, including `initial_pos`, but their `ParseError` no longer contains
 `InvalidSyntax`. They report `UnexpectedToken` or `UnexpectedEndOfInput` for
-grammar errors. The LR implementation remains in `internal/lr_parser`.
+grammar errors. The LR entry points remain in `internal/lr_parser`; the generated
+implementation and its source grammar live in `internal/lr_parser/engine`.
+The engine uses private tokens carrying a context local to each parse call for
+syntax failures detected by reductions. Public lexer tokens and parse errors
+retain their existing representation. Returning a recorded failure does not
+traverse or validate the resulting AST.
 
 The lexer adds `LexicalError::RemovedLiteralEscape`, containing the literal kind
 and original escape spelling. Source parsing reports this diagnostic directly.

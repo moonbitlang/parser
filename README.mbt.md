@@ -23,7 +23,8 @@ source AST, JSON, CST and parser error changes.
 ├── syntax/             # AST for MoonBit source code
 ├── handrolled_parser/  # hand-written LL(k) parser with error recovery
 ├── yacc_parser/        # public MoonYacc parser entry points
-├── internal/lr_parser/ # generated LR implementation and source grammar
+├── internal/lr_parser/ # LR entry points and public-token adapters
+│   └── engine/         # generated LR implementation and source grammar
 ├── mbti_ast/           # AST for .mbti interface files
 ├── mbti_parser/        # moonyacc LR parser for .mbti interface files
 ├── moon_config/        # moon.mod and moon.pkg configuration parsing

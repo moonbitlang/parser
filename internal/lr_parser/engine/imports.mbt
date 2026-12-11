@@ -10,9 +10,6 @@ using @tokens {
 }
 
 ///|
-using @tokens {type Token, type TokenKind}
-
-///|
 /// Import AST types 
 using @syntax {
   type Constant,
