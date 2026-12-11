@@ -15,6 +15,7 @@ pub enum LexicalError {
   InvalidByteLiteral(String)
   Reserved_keyword(String)
   InvalidMetavarSyntax(String)
+  RemovedLiteralEscape(literal~ : String, escape~ : String)
 }
 
 ///|
@@ -46,6 +47,10 @@ pub impl Show for LexicalError with fn output(self, logger) {
       InvalidByteLiteral(s) => "invalid byte literal: \{s}"
       Reserved_keyword(s) => "reserved keyword: \{s}"
       InvalidMetavarSyntax(s) => "invalid metavariable syntax: \{s}"
+      RemovedLiteralEscape(literal~, escape~) => {
+        let replacement = if literal == "Bytes" { "\\xHH" } else { "\\u{...}" }
+        "The escape `\{escape}` is no longer supported in \{literal} literals; use `\{replacement}`."
+      }
     },
   )
 }

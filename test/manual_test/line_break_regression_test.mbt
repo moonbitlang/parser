@@ -60,6 +60,26 @@ test "line boundaries match fresh pinned upstream tokens and diagnostics" {
       }
       unique.sort_by((a, b) => a.stringify().compare(b.stringify()))
       let expected_errors = fixture.errors.copy()
+      // Keep upstream exports intact; these two old escape spellings now
+      // additionally produce source-lexing errors in this parser.
+      let removed_escapes : Array[(String, String, String)] = match
+        fixture.source {
+        "\"\\n\\r\\u2028\\u{2029}\\x00\\o377\"" =>
+          [("1:20-1:24", "String", "\\x00"), ("1:24-1:29", "String", "\\o377")]
+        "b\"\\n\\r\\u2028\\u{2029}\\x00\\o377\"" =>
+          [
+            ("1:7-1:13", "Bytes", "\\u2028"),
+            ("1:13-1:21", "Bytes", "\\u{2029}"),
+          ]
+        _ => []
+      }
+      for (loc, literal, escape) in removed_escapes {
+        let replacement = if literal == "Bytes" { "\\xHH" } else { "\\u{...}" }
+        expected_errors.push({
+          "loc": loc,
+          "msg": "The escape `\{escape}` is no longer supported in \{literal} literals; use `\{replacement}`.",
+        })
+      }
       expected_errors.sort_by((a, b) => a.stringify().compare(b.stringify()))
       assert_eq(
         Json(unique),

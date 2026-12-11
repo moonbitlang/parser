@@ -6,7 +6,6 @@ test "file entry points parse declarations without contextual validation" {
       "declare type T = Int", "declare trait T {}", "fn f {}", "fn main() {}", "fn init() {}",
       "struct S { fn make() -> S }", "extenum E", "priv extenum E", "pub(all) extenum E",
       "fn T::op_get(self : T) {}", "fn f() { guard! true else { () }; g(_) }", "fn f() { label~: while true { break } }",
-      "let c = '\\x41'", "let s = b\"\\u0041\"", "let s = \"\\uD83D\\uDE00\"",
     ] {
     expect_accepted(source, "syntax_only.mbt")
     let lex = @lexer.tokens_from_string(source, comment=false)
@@ -23,7 +22,7 @@ test "expression entry points preserve ASTs without contextual validation" {
       "g(((_)))", "(_).method()", "x.op_get()", "T::op_as_view", "x |> (fn(a) { a })",
       "x |> (((a : Int) => a))", "x is [u7le(v)]", "x is value..<=_", "x is (0 with value = 1)",
       "{ break }", "{ continue }", "label~: while true { break }", "{ guard! true else { () }; value }",
-      "'\\x41'", "b\"\\u0041\"", "\"😀\\{g(_)}\"",
+      "\"😀\\{g(_)}\"",
     ] {
     let lex = @lexer.tokens_from_string(source, comment=false)
     assert_true(lex.errors.is_empty(), msg=source)

@@ -64,6 +64,11 @@ export.
 Refresh only the intended fixtures. The runner generator discovers their
 `.mbt`/`.mbtx` sources without rewriting unrelated snapshot files.
 
+`parse_test_escape` is classified as both parser-rejected and lexer-rejected
+because it contains removed Char/String hex and octal escapes. Its original
+source, AST reference and token reference remain unchanged. Modern escapes and
+the retained Byte/Bytes/regex spellings have separate focused success tests.
+
 The `format_test_block_line_doc`, `format_test_or_alias_pattern`,
 `format_test_enumview`, `format_test_extend`, `format_test_pattern_guard_comment`,
 and `format_test_where_clause` fixtures come from the correspondingly named

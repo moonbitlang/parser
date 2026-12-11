@@ -29,14 +29,25 @@ The following forms remain rejected by the parser implementations themselves:
 | Bare `try! f() catch { ... }` or `try! f() noraise { ... }` | Group the try operator or its operand explicitly |
 | `try ... catch { ... } else { ... }`, including the form omitting `try` | Use `noraise` for the success cases |
 
+The lexer also rejects Char/String hex and octal escapes, String surrogate-pair
+escape spellings, and Bytes Unicode escapes. Use scalar Unicode escapes in
+Char/String and byte escapes in Bytes instead.
+
 Removing post-parse validation does not restore productions that have already
 been removed from the grammars. It does allow grammar-valid trees previously
 rejected by that validation, including partial-application placeholders,
-private extensible-enum declarations, old operator method names, historical
-literal escapes, and declarations with compiler-invalid signatures or modifiers.
+private extensible-enum declarations, old operator method names, and
+declarations with compiler-invalid signatures or modifiers.
 Patterns and control transfers are preserved without checking their semantic
 constraints. Interpolation source is retained without the removed validation
 pass reparsing it.
+
+Literal escape removals are checked while scanning the original spelling, with
+separate rules for Char, Byte, String, Bytes and regex text. Byte/Bytes hex and
+octal escapes, regex escapes, raw multiline text and escaped backslashes remain
+accepted. The lexer retains recovery token contents and reports removed
+spellings at their source spans, including within the existing interpolation
+scanner. It does not decode literals or add a second interpolation parse.
 
 Array patterns continue to accept `.. rest`, `..`, `.._`, constant/String/Bytes
 spreads and ordinary pattern aliases such as `pattern as name`. Historical
@@ -68,6 +79,11 @@ has been removed. `yacc_parser.structure` and `yacc_parser.expression` keep thei
 signatures, including `initial_pos`, but their `ParseError` no longer contains
 `InvalidSyntax`. They report `UnexpectedToken` or `UnexpectedEndOfInput` for
 grammar errors. The LR implementation remains in `internal/lr_parser`.
+
+The lexer adds `LexicalError::RemovedLiteralEscape`, containing the literal kind
+and original escape spelling. Source parsing reports this diagnostic directly.
+Token-level parser entry points continue to consume the tokens they are given;
+they do not repeat lexical validation.
 
 Source AST changes:
 
