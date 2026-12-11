@@ -315,8 +315,9 @@ fn parse_visibility_clause(state : ParserState) -> CstNode {
     }
     _ => push_child(children, Some("kw"), state.missing_token_node(TK_PUB))
   }
-  if is_pub && state.current_is(TK_LPAREN) {
+  if is_pub && state.consume_trivia_before(children, [TK_LPAREN]) {
     push_child(children, Some("open"), state.expect_token(TK_LPAREN))
+    push_children(children, state.consume_trivia())
     match state.peek() {
       Some((LIDENT(_), _, _)) | Some((READONLY, _, _)) =>
         if state.consume_any() is Some(attr) {
@@ -344,6 +345,7 @@ fn parse_visibility_clause(state : ParserState) -> CstNode {
           state.missing_token_node_silent(TK_LIDENT),
         )
     }
+    push_children(children, state.consume_trivia())
     push_child(children, Some("close"), state.expect_token(TK_RPAREN))
   }
   state.construct_from_children(visibility_builder, children)

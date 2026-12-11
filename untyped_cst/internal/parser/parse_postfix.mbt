@@ -243,7 +243,7 @@ fn parse_expr_postfix_suffix(state : ParserState, lhs : CstNode) -> CstNode? {
       } else {
         ()
       }
-      if state.current_is(TK_LPAREN) {
+      if state.consume_trivia_before(children, [TK_LPAREN]) {
         push_child(children, Some("arg"), parse_argument_list(state))
         Some(
           state.construct_from_children(
@@ -333,6 +333,7 @@ fn parse_expr_postfix_suffix(state : ParserState, lhs : CstNode) -> CstNode? {
       } else {
         ()
       }
+      push_children(children, state.consume_trivia())
       match state.peek() {
         Some((LIDENT(_), _, _)) =>
           if state.consume_any() is Some(field) {
@@ -349,7 +350,7 @@ fn parse_expr_postfix_suffix(state : ParserState, lhs : CstNode) -> CstNode? {
         }
         None => valid_field = false
       }
-      if valid_field && state.current_is(TK_LPAREN) {
+      if valid_field && state.consume_trivia_before(children, [TK_LPAREN]) {
         push_child(children, Some("arg"), parse_argument_list(state))
       } else if valid_field {
         push_child(children, Some("arg"), state.missing_token_node(TK_LPAREN))
