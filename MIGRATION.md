@@ -56,6 +56,11 @@ CST lowering preserves the distinction between an omitted `noraise` branch
 (`try_else=None`) and a present empty branch (`try_else=Some([])`). The historical
 `try_else` AST/JSON name is unchanged.
 
+`where` clauses require braces and explicit `label: expression` fields. Record
+field puns are not accepted in this context. Missing syntax is diagnosed during
+parsing, before CST lowering, while recovery retains the source and later
+declarations.
+
 ## API changes
 
 `handrolled_parser.parse` now takes only the token array; its `validate` option

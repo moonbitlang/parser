@@ -2602,7 +2602,7 @@ fn State::parse_where_clause(self : State) -> @syntax.WhereClause? {
     let (fields, _) = self.series_with_follow(
       delim=TK_COMMA,
       follow_set=[TK_RBRACE],
-      State::parse_field_def,
+      State::parse_where_field,
     )
     let fields = @list.List(fields)
     self.expect_token(TK_RBRACE)
@@ -2611,6 +2611,24 @@ fn State::parse_where_clause(self : State) -> @syntax.WhereClause? {
   } else {
     None
   }
+}
+
+///|
+fn State::parse_where_field(self : State) -> @syntax.FieldDef {
+  if self.mode is Panic(loc~, ..) {
+    return {
+      label: { name: "?", loc, },
+      expr: Hole(loc~, kind=Synthesized),
+      is_pun: false,
+      loc,
+    }
+  }
+  let spos = self.peek_spos()
+  let label = self.parse_label(context="where field")
+  self.expect_token(TK_COLON)
+  let expr = self.parse_expr()
+  let loc = self.loc_start_with(spos)
+  { label, expr, is_pun: false, loc, }
 }
 
 ///|
