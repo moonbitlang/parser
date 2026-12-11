@@ -36,6 +36,7 @@ pipeline_test_error_handle7
 pipeline_test_error_handle8
 pipeline_test_error_handle9
 pipeline_test_error_poly_dce
+pipeline_test_error_poly_iter
 pipeline_test_error_poly_raise
 pipeline_test_error_polymorphism
 pipeline_test_error_to_json

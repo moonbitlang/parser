@@ -712,8 +712,16 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         let scan = state.recover_until([TK_LBRACE, TK_SEMI])
         push_recovered_errors(children, scan.skipped)
       }
-      Some((WHERE, _, _)) if kind is Function =>
-        push_child(children, Some("where"), parse_where_clause(state))
+      Some((WHERE, _, _)) if kind is Function => {
+        let clause = parse_where_clause(state)
+        if clause.first_child_with_label("body") is Some(body) &&
+          child_label_is_missing(body, "open") {
+          // The missing where opener already reports the required brace at
+          // this boundary, so a missing function body must not repeat it.
+          reported_missing_body = true
+        }
+        push_child(children, Some("where"), clause)
+      }
       Some((EXCLAMATION, _, _)) if kind is Function && !(phase is AwaitingName) =>
         if state.consume_error_for_progress() is Some(error) {
           push_child(children, Some("error"), error)
@@ -747,7 +755,11 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
           done = true
         }
       Some((RBRACE, start, end)) if kind is Function && !saw_body => {
-        state.report_expected_tokens_at(RBRACE, mk_loc(start, end), [TK_LBRACE])
+        if !reported_missing_body {
+          state.report_expected_tokens_at(RBRACE, mk_loc(start, end), [
+            TK_LBRACE,
+          ])
+        }
         if state.consume_any() is Some(bad) {
           push_child(children, Some("error"), bad)
         } else {
