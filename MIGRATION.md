@@ -79,6 +79,11 @@ field puns are not accepted in this context. Missing syntax is diagnosed during
 parsing, before CST lowering, while recovery retains the source and later
 declarations.
 
+C-style `for` update values and `for ... in ...` iteration targets require
+infix expressions. Parenthesize control-flow expressions, arrow functions or
+pipelines in those positions. C-style initialization values and the extra
+initialization/update values of `for ... in ...` retain their existing syntax.
+
 ## API changes
 
 `handrolled_parser.parse` now takes only the token array; its `validate` option

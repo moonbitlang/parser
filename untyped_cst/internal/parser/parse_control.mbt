@@ -476,8 +476,71 @@ fn parse_foreach_pattern(state : ParserState) -> CstNode {
 ///|
 fn parse_foreach_iter_expr(state : ParserState) -> CstNode {
   let reports_before_expr = state.reports.length()
-  let expr = parse_expr_before_body(state, foreach_iter_expr_stops())
+  let expr = parse_for_infix_expr(
+    state,
+    foreach_iter_expr_stops(),
+    recover_at_body=false,
+  )
   state.required_expr_node(expr, reports_before_expr)
+}
+
+///|
+fn for_infix_expr_stops(stops : Array[TokenKind]) -> Array[TokenKind] {
+  // Expression-only starts must not be consumed as infix operands. Nested
+  // parentheses and function bodies establish their own expression boundaries.
+  [
+    TK_FAT_ARROW,
+    TK_IF,
+    TK_MATCH,
+    TK_WHILE,
+    TK_FOR,
+    TK_TRY,
+    TK_TRY_EXCLAMATION,
+    TK_LEXMATCH,
+    TK_LEXSCAN,
+    TK_FORALL,
+    TK_EXISTS,
+    TK_POST_LABEL,
+    TK_POST_LABEL_TRANSPARENT,
+    TK_LET,
+    TK_LETREC,
+    TK_GUARD,
+    TK_GUARD_EXCLAMATION,
+    TK_DEFER,
+    TK_ERRDEFER,
+    TK_RAISE,
+    TK_BREAK,
+    TK_CONTINUE,
+    TK_RETURN,
+    TK_PROOF_ASSERT,
+    TK_PROOF_LET,
+    TK_ELLIPSIS,
+    ..stops,
+  ]
+}
+
+///|
+fn parse_for_infix_expr(
+  state : ParserState,
+  stop_kinds : Array[TokenKind],
+  recover_at_body~ : Bool = true,
+) -> CstNode {
+  discard_expr_trivia(state)
+  let infix_stops = for_infix_expr_stops(stop_kinds)
+  match state.peek() {
+    Some((tok, _, _)) if kind_in(tok.kind(), infix_stops) &&
+      !kind_in(tok.kind(), stop_kinds) =>
+      parse_invalid_simple_expr(
+        state,
+        if recover_at_body {
+          [TK_LBRACE, ..stop_kinds]
+        } else {
+          stop_kinds
+        },
+      )
+    _ =>
+      parse_expr_infix(state, { stop_kinds: infix_stops, before_body: true, })
+  }
 }
 
 ///|
@@ -489,6 +552,7 @@ fn foreach_iter_expr_stops() -> Array[TokenKind] {
 fn parse_foreach_expr(state : ParserState) -> CstNode {
   let reports_before_header = state.reports.length()
   let children : Array[(String?, CstNode)] = []
+  let mut iterator_failed = false
   if state.consume_any() is Some(kw) {
     push_child(children, Some("kw"), kw)
   } else {
@@ -505,29 +569,42 @@ fn parse_foreach_expr(state : ParserState) -> CstNode {
       ()
     }
     let expr = parse_foreach_iter_expr(state)
+    iterator_failed = expr.kind is Expr_MissingExpr
     if !expr.children.is_empty() {
       push_child(children, Some("expr"), expr)
     }
   }
   if state.current_is(TK_SEMI) {
     consume_for_header_separator(state, children)
-    push_child(children, Some("init"), parse_for_binding_list(state))
+    if !iterator_failed {
+      push_child(children, Some("init"), parse_for_binding_list(state))
+    }
     if state.current_is(TK_SEMI) {
       consume_for_header_separator(state, children)
-      push_child(children, Some("continue"), parse_for_binding_list(state))
-      if state.current_is(TK_SEMI) || state.current_is(TK_NEWLINE) {
-        state.report_expected_tokens([TK_COMMA, TK_LBRACE])
+      if !iterator_failed {
+        push_child(children, Some("continue"), parse_for_binding_list(state))
+        if state.current_is(TK_SEMI) || state.current_is(TK_NEWLINE) {
+          state.report_expected_tokens([TK_COMMA, TK_LBRACE])
+        }
       }
     }
   }
-  if state.current_is(TK_LBRACE) {
+  // A failed iterator is already synchronizing with the enclosing statement
+  // list; leave a following brace to that owner rather than parsing a body.
+  if !iterator_failed && state.current_is(TK_LBRACE) {
     push_child(children, Some("body"), parse_block_expr(state))
   }
   if !children.iter().any(entry => entry.0 is Some("body")) {
     if state.reports.length() == reports_before_header {
       state.report_expected_tokens([TK_LBRACE])
     }
-    let _ = preserve_decl_after_missing_body(state)
+    let preserve_decl = preserve_decl_after_missing_body(state)
+    if !iterator_failed && !preserve_decl {
+      // Match the enclosing statement boundary when the required body is
+      // absent. In particular, a catch clause cannot become a foreach suffix.
+      let scan = state.recover_until([TK_SEMI, TK_RBRACE])
+      push_recovered_errors(children, scan.skipped)
+    }
     push_child(children, Some("body"), state.missing_expr_node())
   }
   if state.consume_trivia_before(children, [TK_NOBREAK]) {
@@ -590,7 +667,10 @@ fn invalid_for_binding_series_has_underscore(state : ParserState) -> Bool {
 }
 
 ///|
-fn parse_for_binding(state : ParserState) -> CstNode {
+fn parse_for_binding(
+  state : ParserState,
+  infix_only~ : Bool = false,
+) -> CstNode {
   let children : Array[(String?, CstNode)] = []
   let mut invalid_name = false
   let mut recover_invalid_statement_series = false
@@ -802,7 +882,11 @@ fn parse_for_binding(state : ParserState) -> CstNode {
     )
   }
   let reports_before_expr = state.reports.length()
-  let expr = parse_expr_before_body(state, for_clause_stops())
+  let expr = if infix_only {
+    parse_for_infix_expr(state, for_clause_stops())
+  } else {
+    parse_expr_before_body(state, for_clause_stops())
+  }
   let expr = state.required_expr_node(expr, reports_before_expr)
   if !expr.children.is_empty() {
     push_child(children, Some("expr"), expr)
@@ -829,7 +913,10 @@ fn parse_for_binding(state : ParserState) -> CstNode {
 }
 
 ///|
-fn parse_for_binding_list(state : ParserState) -> CstNode {
+fn parse_for_binding_list(
+  state : ParserState,
+  infix_only~ : Bool = false,
+) -> CstNode {
   let children : Array[(String?, CstNode)] = []
   push_children(children, state.consume_trivia())
   let mut done = false
@@ -845,7 +932,12 @@ fn parse_for_binding_list(state : ParserState) -> CstNode {
           done = true
         }
       Some(_) => {
-        push_child(children, Some("item"), parse_for_binding(state))
+        let reports_before_item = state.reports.length()
+        push_child(
+          children,
+          Some("item"),
+          parse_for_binding(state, infix_only~),
+        )
         push_children(children, state.consume_trivia())
         if state.current_is(TK_COMMA) {
           if state.consume_any() is Some(sep) {
@@ -855,7 +947,15 @@ fn parse_for_binding_list(state : ParserState) -> CstNode {
           }
         } else if !state.current_in(for_header_stops()) &&
           !(state.peek() is None) {
-          state.report_expected_tokens([TK_COMMA, TK_SEMI, TK_LBRACE])
+          if !infix_only || state.reports.length() == reports_before_item {
+            state.report_expected_tokens(
+              if infix_only {
+                [TK_COMMA, TK_LBRACE]
+              } else {
+                [TK_COMMA, TK_SEMI, TK_LBRACE]
+              },
+            )
+          }
           let scan = state.recover_until([TK_COMMA, ..for_header_stops()])
           push_recovered_errors(children, scan.skipped)
           if state.current_is(TK_COMMA) {
@@ -1026,8 +1126,14 @@ fn parse_c_style_for_expr(state : ParserState) -> CstNode {
       push_child(children, Some("body"), parse_block_expr(state))
     } else if state.current_is(TK_SEMI) || state.current_is(TK_NEWLINE) {
       consume_for_header_separator(state, children)
-      push_child(children, Some("continue"), parse_for_binding_list(state))
-      if state.current_is(TK_SEMI) {
+      let reports_before_continue = state.reports.length()
+      push_child(
+        children,
+        Some("continue"),
+        parse_for_binding_list(state, infix_only=true),
+      )
+      if state.current_is(TK_SEMI) &&
+        state.reports.length() == reports_before_continue {
         state.report_expected_tokens([TK_COMMA, TK_LBRACE])
       }
       if state.current_is(TK_LBRACE) {

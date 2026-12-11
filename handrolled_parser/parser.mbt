@@ -2713,7 +2713,7 @@ fn State::parse_foreach_loop(
   )
   let patterns = @list.List(patterns)
   self.expect_token(TK_IN)
-  let expr = self.parse_expr()
+  let expr = self.parse_infix_expr(parsed=None)
   let (init, continue_block) = if self.peek_token() is SEMI(_) {
     self.skip()
     let (init, _) = self.series_with_follow(
@@ -2788,7 +2788,7 @@ fn State::parse_for_loop(
         let (continue_block, _) = self.series_with_follow(
           delim=TK_COMMA,
           follow_set=[TK_LBRACE],
-          State::parse_loop_binder_with_value,
+          State::parse_loop_binder_with_infix_value,
         )
         List(continue_block)
       }
