@@ -15,17 +15,27 @@ fn top_item_lookahead_after_visibility(
   offset : Int32,
   is_pub : Bool,
 ) -> Int32 {
+  fn after_trivia(offset : Int32) -> Int32 {
+    let mut offset = offset
+    while state.peek(offset~) is Some((COMMENT(_) | NEWLINE, _, _)) {
+      offset += 1
+    }
+    offset
+  }
   let mut offset = offset + 1
   if !is_pub {
     return offset
   }
+  offset = after_trivia(offset)
   match state.peek(offset~) {
     Some((LPAREN, _, _)) => offset += 1
     _ => return offset
   }
+  offset = after_trivia(offset)
   match state.peek(offset~) {
     Some((LIDENT(_), _, _)) | Some((READONLY, _, _)) => {
       offset += 1
+      offset = after_trivia(offset)
       match state.peek(offset~) {
         Some((RPAREN, _, _)) => offset += 1
         _ => ()
