@@ -71,3 +71,96 @@ test "mbtx parsing and lowering preserve bodies without contextual validation" {
   assert_eq(impls.head().unwrap().loc().start.fname, "syntax_only.mbtx")
   assert_eq(impls.head().unwrap().loc().start.lnum, 5)
 }
+
+///|
+test "syntax-only forms preserve mbtx positions and survive formatting" {
+  let name = "syntax_only.mbtx"
+  for newline in ["\n", "\r\n"] {
+    let header = "---" +
+      newline +
+      "// 😀" +
+      newline +
+      "experimental = true" +
+      newline +
+      "---" +
+      newline
+    for
+      (declaration, marker) in [
+        (
+          "fn f() where { // 🐇" + newline + " reasoning: \"ok\" } {}",
+          "reasoning",
+        ),
+        ("extenum E", "extenum E"),
+        ("priv extenum E", "priv extenum E"),
+        ("pub(all) extenum E", "pub(all) extenum E"),
+        ("fn f() { \"😀\" |> (((x: Int) => x)) }", "|>"),
+        ("fn T::op_get() {}", "op_get"),
+        ("fn f() { \"😀\"..op_set(0, 1) }", "op_set"),
+        ("let x = @pkg.T::op_as_view", "op_as_view"),
+      ] {
+      for prefix in ["", header] {
+        let source = prefix + declaration + newline + "fn after() { 42 }"
+        let (hand, reports) = @parser.parse_mbtx_string(source, name~)
+        assert_true(reports.is_empty(), msg=source)
+        let (yacc, reports) = @parser.parse_mbtx_string(
+          source,
+          name~,
+          parser=MoonYacc,
+        )
+        assert_true(reports.is_empty(), msg=source)
+        let parsed = @untyped_cst.parse_mbtx(source, name~)
+        assert_true(parsed.diagnostics.is_empty(), msg=source)
+        assert_eq(parsed.body.root().source_span, (0, source.length()))
+        let (cst, reports) = parsed.body.to_impls()
+        assert_true(reports.is_empty(), msg=source)
+        @basic.show_loc.protect(Json, () => {
+          let expected = Json(hand.body.map(item => item.json_repr()))
+          assert_eq(
+            Json(yacc.body.map(item => item.json_repr())),
+            expected,
+            msg=source,
+          )
+          assert_eq(
+            Json(cst.map(item => item.json_repr())),
+            expected,
+            msg=source,
+          )
+        })
+        assert_eq(cst.length(), 2)
+        let first = cst.head().unwrap()
+        let start = first.loc().start
+        assert_eq(start.fname, name)
+        assert_eq(start.lnum, if prefix.is_empty() { 1 } else { 5 })
+        assert_eq(start.cnum, prefix.char_length())
+        if marker == "reasoning" {
+          guard first is TopFuncDef(where_clause=Some(clause), ..) else {
+            fail("expected the function's where clause")
+          }
+          let label = clause.fields.head().unwrap().label
+          assert_eq(label.loc.start.lnum, start.lnum + 1)
+          assert_eq(label.name, "reasoning")
+          assert_eq(label.loc.start.column(), 2)
+          assert_eq(label.loc.end.column(), 11)
+        }
+        assert_true(
+          cst.last()
+          is Some(TopFuncDef(fun_decl={ name: { name: "after", .. }, .. }, ..)),
+        )
+        let formatted = @fmt.format_mbtx(source, block_line=false)
+        assert_true(formatted.contains(marker), msg=source)
+        assert_eq(
+          @fmt.format_mbtx(formatted, block_line=false),
+          formatted,
+          msg=source,
+        )
+        let (reparsed, reports) = @parser.parse_mbtx_string(
+          formatted,
+          name~,
+          parser=MoonYacc,
+        )
+        assert_true(reports.is_empty(), msg=formatted)
+        assert_eq(reparsed.body.length(), 2)
+      }
+    }
+  }
+}

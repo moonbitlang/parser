@@ -1,4 +1,5 @@
 parse_test_bits_pattern
+parse_test_get_set
 parse_test_range_pattern
 parse_test_string_escape_error
 parse_test_struct_constructor

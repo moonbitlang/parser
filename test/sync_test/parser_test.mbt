@@ -5356,6 +5356,11 @@ test "pipeline_test_error_poly_iter" (t : @test.Test) {
 }
 
 ///|
+test "parse_test_get_set" (t : @test.Test) {
+  syntax_only_test(t)
+}
+
+///|
 test "parse_test_range_pattern" (t : @test.Test) {
   syntax_only_test(t)
 }

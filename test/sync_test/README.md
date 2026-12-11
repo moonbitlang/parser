@@ -58,8 +58,9 @@ ASTs, including locations, without treating the sources as compiler-valid or
 changing their upstream exports. Token tests continue to use the original
 references. This includes `parse_test_struct_constructor`, whose `fn constr`
 name is rejected by the upstream declaration checker rather than its grammar.
-Both lists can include token-only fixtures without requiring a successful AST
-export.
+Both lists can include token-only fixtures without a successful AST export.
+
+`parse_test_get_set` covers operator method declarations, calls and references.
 
 Refresh only the intended fixtures. The runner generator discovers their
 `.mbt`/`.mbtx` sources without rewriting unrelated snapshot files.
