@@ -1099,6 +1099,17 @@ fn parse_where_clause(state : ParserState) -> CstNode {
         sep_kind=TK_COMMA,
       ),
     )
+  } else {
+    let open = state.missing_token_node(TK_LBRACE)
+    let close = state.missing_token_node_silent(TK_RBRACE)
+    let body = state.construct_from_children(
+      fn(loc, source_span, children) {
+        let entries = list_children(children)
+        @node.CstNode::list_where_field_list(loc~, source_span~, entries~)
+      },
+      [(Some("open"), open), (Some("close"), close)],
+    )
+    push_child(children, Some("body"), body)
   }
   state.construct_from_children(
     fn(loc, source_span, children) {
@@ -1112,14 +1123,24 @@ fn parse_where_clause(state : ParserState) -> CstNode {
 ///|
 fn parse_where_field_item(state : ParserState) -> CstNode {
   let children : Array[(String?, CstNode)] = []
+  let reports_before_field = state.reports.length()
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
         ()
       }
-    _ => ()
+    Some((UIDENT(name), start, end)) => {
+      state.report(
+        mk_loc(start, end),
+        "Unexpected uppercase identifier \{name}, expected lowercase identifier in where field.",
+      )
+      if state.consume_any() is Some(name) {
+        push_child(children, Some("name"), name)
+      }
+    }
+    _ => push_child(children, Some("name"), state.missing_token_node(TK_LIDENT))
   }
   push_children(children, state.consume_trivia())
   if state.current_is(TK_COLON) {
@@ -1128,11 +1149,20 @@ fn parse_where_field_item(state : ParserState) -> CstNode {
     } else {
       ()
     }
+  } else {
+    let colon = if state.reports.length() == reports_before_field {
+      state.missing_token_node(TK_COLON)
+    } else {
+      state.missing_token_node_silent(TK_COLON)
+    }
+    push_child(children, Some("op"), colon)
   }
   let expr = parse_expr_until(state, [TK_COMMA, TK_RBRACE, TK_EOF])
-  if !expr.children.is_empty() {
-    push_child(children, Some("expr"), expr)
-  }
+  push_child(
+    children,
+    Some("expr"),
+    state.required_expr_node(expr, reports_before_field),
+  )
   state.construct_from_children(
     fn(loc, source_span, children) {
       push_structured_name(

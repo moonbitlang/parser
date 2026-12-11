@@ -24,22 +24,30 @@ test "expression entry points preserve ASTs without contextual validation" {
       "{ break }", "{ continue }", "label~: while true { break }", "{ guard! true else { () }; value }",
       "'\\x41'", "b\"\\u0041\"", "\"😀\\{g(_)}\"",
     ] {
-    let lex = @lexer.tokens_from_string(source, comment=false)
-    assert_true(lex.errors.is_empty(), msg=source)
-    let (hand, reports) = @handrolled_parser.parse_expr(lex.tokens)
-    assert_true(reports.is_empty(), msg=source)
-    let tokens = lex.tokens.filter(t => !(t.0 is NEWLINE || t.0 is COMMENT(_)))
-    let yacc = @yacc_parser.expression(tokens) catch {
-      _ => fail("MoonYacc rejected \{source}")
-    }
-    let result = @untyped_cst.parse_expression(source)
-    assert_true(result.diagnostics_view().is_empty(), msg=source)
-    let (cst, reports) = result.to_expr()
-    assert_true(reports.is_empty(), msg=source)
-    assert_eq(result.root().source_span, (0, source.length()))
+    ignore(expect_expression(source))
+  }
+}
+
+///|
+fn expect_expression(source : String) -> @syntax.Expr raise {
+  let lex = @lexer.tokens_from_string(source, comment=false)
+  assert_true(lex.errors.is_empty(), msg=source)
+  let (hand, reports) = @handrolled_parser.parse_expr(lex.tokens)
+  assert_true(reports.is_empty(), msg=source)
+  let tokens = lex.tokens.filter(t => !(t.0 is NEWLINE || t.0 is COMMENT(_)))
+  let yacc = @yacc_parser.expression(tokens) catch {
+    _ => fail("MoonYacc rejected \{source}")
+  }
+  let result = @untyped_cst.parse_expression(source)
+  assert_true(result.diagnostics_view().is_empty(), msg=source)
+  let (cst, reports) = result.to_expr()
+  assert_true(reports.is_empty(), msg=source)
+  assert_eq(result.root().source_span, (0, source.length()))
+  @basic.show_loc.protect(Json, () => {
     assert_eq(hand.json_repr(), yacc.json_repr(), msg=source)
     assert_eq(hand.json_repr(), cst.unwrap().json_repr(), msg=source)
-  }
+  })
+  hand
 }
 
 ///|
