@@ -4,8 +4,8 @@ test "file entry points parse declarations without contextual validation" {
     source in [
       "declare let value : Int = 1", "declare const VALUE : Int = 1", "declare struct S {}",
       "declare type T = Int", "declare trait T {}", "fn f {}", "fn main() {}", "fn init() {}",
-      "struct S { fn make() -> S }", "extenum E", "priv extenum E", "pub(all) extenum E",
-      "fn T::op_get(self : T) {}", "fn f() { guard! true else { () }; g(_) }", "fn f() { label~: while true { break } }",
+      "struct S { fn make() -> S }", "fn T::op_get(self : T) {}", "fn f() { guard! true else { () }; g(_) }",
+      "fn f() { label~: while true { break } }",
     ] {
     expect_accepted(source, "syntax_only.mbt")
     let lex = @lexer.tokens_from_string(source, comment=false)

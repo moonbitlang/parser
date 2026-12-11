@@ -997,6 +997,7 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
       })
     }
     EXTENUM => {
+      let reports_before_owner = self.diagnostics.length()
       self.expect_token(TK_EXTENUM)
       let target = self.parse_extenum_target()
       let (tycon, tycon_loc) = match target.name {
@@ -1035,6 +1036,20 @@ fn State::parse_top(self : Self) -> @syntax.Impl {
       }
 
       self.reject_postfixed_derive()
+      if components is ExtensibleEnum &&
+        self.diagnostics.length() == reports_before_owner {
+        let legacy_loc = match vis {
+          Default => Some(target.loc)
+          Priv(loc~) | Pub(attr=Some("all"), loc~) => Some(loc)
+          _ => None
+        }
+        if legacy_loc is Some(loc) {
+          self.report_error({
+            loc,
+            msg: "This extensible enum owner visibility is no longer supported; use `pub extenum` or a normal enum.",
+          })
+        }
+      }
       let loc = self.loc_start_with(spos)
       TopTypeDef({
         tycon,

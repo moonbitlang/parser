@@ -19,6 +19,7 @@ The following forms remain rejected by the parser implementations themselves:
 | `extend` as an identifier, named argument or label (`extend~`, `extend~~`) | Rename the identifier; `extend` is a hard keyword |
 | `struct S { ... } derive(Eq)` | Put `#derive(Eq)` before the declaration |
 | `extenum E { A }` | Use `pub extenum E`, followed by `extenum E += { A }` |
+| Owner declarations `extenum E`, `priv extenum E`, `pub(all) extenum E` | Use `pub extenum E` or a normal enum; `+=` extensions are unchanged |
 | `writer <? "text"` | Use explicit control flow and ordinary `<+` writing |
 | `writer <+ { "key": value }` | Construct the value explicitly and use the appropriate writing API |
 | A direct parenthesized arrow after `\|>`, such as `value \|> (x) => { ... }` | Use `value \|> x => { ... }`, or group the entire function expression |
@@ -37,7 +38,7 @@ Char/String and byte escapes in Bytes instead.
 Removing post-parse validation does not restore productions that have already
 been removed from the grammars. It does allow grammar-valid trees previously
 rejected by that validation, including partial-application placeholders,
-private extensible-enum declarations, old operator method names, and
+old operator method names, and
 declarations with compiler-invalid signatures or modifiers.
 Patterns and control transfers are preserved without checking their semantic
 constraints. Interpolation source is retained without the removed validation

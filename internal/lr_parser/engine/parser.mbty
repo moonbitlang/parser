@@ -551,6 +551,12 @@ structure_item -> Impl
     )
   }
   | attributes is_declare visibility "extenum" UIDENT optional_type_parameters_no_constraints {
+    match $3 {
+      Default => $4.reject(@tokens.UIDENT($5), $loc($5), [])
+      Priv(loc~) => $4.reject(@tokens.PRIV, (loc.start, loc.end), [])
+      Pub(attr=Some("all"), loc~) => $4.reject(@tokens.PUB, (loc.start, loc.end), [])
+      _ => ()
+    }
     TopTypeDef(
       {
         tycon: $5,

@@ -1050,6 +1050,35 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
       "package-qualified extenum targets are only allowed for `+=` extensions",
     )
   }
+  if is_extenum &&
+    !extenum_extension &&
+    !saw_body &&
+    state.reports.length() == diagnostics_before {
+    let legacy_loc = match
+      @construction.first_child_with_label_from(children, "vis") {
+      None =>
+        @construction.first_child_with_label_from(children, "name").map(name => {
+          name.loc
+        })
+      Some(vis) =>
+        match vis.kind {
+          Visibility_Priv => Some(vis.loc)
+          Visibility_Pub =>
+            if vis.first_child_with_label("attr") is Some(attr) &&
+              attr.string_payload() is Some("all") {
+              Some(vis.loc)
+            } else {
+              None
+            }
+          _ => None
+        }
+    }
+    if legacy_loc is Some(loc) {
+      state.report(
+        loc, "This extensible enum owner visibility is no longer supported; use `pub extenum` or a normal enum.",
+      )
+    }
+  }
   let (final_kind, final_builder) = classify_top_item_construction(
     children, kind, is_suberror, is_extenum, saw_body,
   )
