@@ -31,7 +31,7 @@ fn assert_parser_sync(source : String, name : String) -> Unit raise Error {
 }
 
 ///|
-test "struct constructor fixture agrees across source parsers" {
+test "struct constructor fixture preserves its constructor name" {
   let source = @fs.read_file_to_string(
     "test/sync_test/__snapshot__/parse_test_struct_constructor.mbt",
   ) catch {

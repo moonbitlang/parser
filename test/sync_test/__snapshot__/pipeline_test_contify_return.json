@@ -15,7 +15,6 @@
               "name": "triple"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -247,7 +246,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           }
@@ -402,7 +400,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {

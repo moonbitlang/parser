@@ -177,45 +177,7 @@ impl MapVisitor for SemanticNormalizer with fn visit_ImportPackage(
 ///|
 fn SemanticNormalizer::process(impls : @syntax.Impls) -> @syntax.Impls {
   let normalizer = SemanticNormalizer::{ }
-  impls.flat_map(item => {
-    let item = normalizer.visit_Impl(item)
-    match item {
-      TopTypeDef(decl) if decl.components is ExtensibleEnum(Some(constrs)) => {
-        let declaration_vis = match decl.type_vis {
-          Pub(loc~, attr=Some("all")) =>
-            @syntax.Visibility::Pub(loc~, attr=None)
-          vis => vis
-        }
-        let declaration : @syntax.Impl = TopTypeDef({
-          ..decl,
-          components: ExtensibleEnum(None),
-          type_vis: declaration_vis,
-          deriving: List([]),
-        })
-        let target = @syntax.TypeName::{
-          name: Ident(name=decl.tycon),
-          is_object: false,
-          loc: decl.tycon_loc,
-        }
-        let extension : @syntax.Impl = TopTypeDef({
-          ..decl,
-          components: ExtendEnum(target~, constructors=constrs),
-          doc: @syntax.DocString::empty(),
-          is_declare: false,
-        })
-        List([declaration, extension])
-      }
-      TopTypeDef(decl) if decl.components is ExtensibleEnum(None) => {
-        let type_vis = match decl.type_vis {
-          Pub(loc~, attr=Some("all")) =>
-            @syntax.Visibility::Pub(loc~, attr=None)
-          vis => vis
-        }
-        @list.singleton(TopTypeDef({ ..decl, type_vis, }))
-      }
-      _ => @list.singleton(item)
-    }
-  })
+  impls.map(item => normalizer.visit_Impl(item))
 }
 
 ///|

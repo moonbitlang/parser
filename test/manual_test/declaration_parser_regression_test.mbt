@@ -3,10 +3,11 @@ test "declare let without initializer agrees across source parsers" {
   for
     source in [
       "declare let x", "declare let value : Int", "declare pub let value : Int",
-      "declare let value : Int = 1", "declare let value : Int\nlet other = 1", "declare let value : Int\nfn use() { () }",
+      "declare let value : Int\nlet other = 1", "declare let value : Int\nfn use() { () }",
     ] {
     expect_accepted(source, "declare_let_alignment.mbt")
   }
+  expect_accepted("declare let value : Int = 1", "declare_let_initializer.mbt")
   let source = "declare let value : Int"
   let parsers : Array[@parser.Parser] = [Handrolled, MoonYacc]
   for parser in parsers {
@@ -95,9 +96,7 @@ fn extenum_shape(impls : @syntax.Impls) -> String raise Error {
   match impls.head().unwrap() {
     TopTypeDef(decl) =>
       match decl.components {
-        ExtensibleEnum(None) => "bare"
-        ExtensibleEnum(Some(Empty)) => "empty-body"
-        ExtensibleEnum(Some(More(_))) => "nonempty-body"
+        ExtensibleEnum => "bare"
         _ => fail("expected an extensible enum declaration")
       }
     _ => fail("expected a type declaration")
@@ -106,12 +105,7 @@ fn extenum_shape(impls : @syntax.Impls) -> String raise Error {
 
 ///|
 test "extenum owner forms preserve bare versus body shape across parsers" {
-  for
-    (source, expected) in [
-      ("extenum E", "bare"),
-      ("extenum E {}", "empty-body"),
-      ("extenum E { A }", "nonempty-body"),
-    ] {
+  for (source, expected) in [("pub extenum E", "bare")] {
     let parsers : Array[@parser.Parser] = [Handrolled, MoonYacc]
     for parser in parsers {
       let (impls, reports) = @parser.parse_string(
@@ -122,7 +116,7 @@ test "extenum owner forms preserve bare versus body shape across parsers" {
       assert_true(reports.is_empty())
       assert_eq(extenum_shape(impls), expected)
       let json = impls.head().unwrap().json_repr().stringify()
-      assert_true(json.contains("TypeDesc::ExtensibleEnum::ConstrList"))
+      assert_false(json.contains("TypeDesc::ExtensibleEnum::ConstrList"))
       assert_false(json.contains("Some"))
       assert_false(json.contains("None"))
     }
@@ -136,7 +130,7 @@ test "extenum owner forms preserve bare versus body shape across parsers" {
 }
 
 ///|
-test "extenum qualification declare types and extend binders align" {
+test "extenum qualification declare types and value binders align" {
   expect_rejected("extenum @pkg.E", "qualified_bare_extenum.mbt")
   expect_rejected("extenum @pkg.E { A }", "qualified_body_extenum.mbt")
   expect_accepted(
@@ -144,9 +138,14 @@ test "extenum qualification declare types and extend binders align" {
   )
   for
     source in [
-      "declare struct S {}", "declare struct S(Int)", "declare enum E { A }", "let extend = 1",
-      "declare let extend : Int",
+      "declare type S", "declare type E[A]", "let value = 1", "declare let value : Int",
     ] {
-    expect_accepted(source, "declare_and_extend_alignment.mbt")
+    expect_accepted(source, "declare_and_value_alignment.mbt")
+  }
+  for
+    source in [
+      "declare struct S {}", "declare struct S(Int)", "declare enum E { A }",
+    ] {
+    expect_accepted(source, "declare_type_syntax.mbt")
   }
 }

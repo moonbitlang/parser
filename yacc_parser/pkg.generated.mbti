@@ -17,8 +17,8 @@ pub fn structure(Array[(@tokens.Token, @basic.Position, @basic.Position)], initi
 // Errors
 #derive(@debug.Debug)
 pub suberror ParseError {
-  UnexpectedToken(@tokens.Token, (@basic.Position, @basic.Position), Array[@tokens.TokenKind])
   UnexpectedEndOfInput(@basic.Position, Array[@tokens.TokenKind])
+  UnexpectedToken(@tokens.Token, (@basic.Position, @basic.Position), Array[@tokens.TokenKind])
 }
 
 // Types and methods

@@ -145,8 +145,7 @@ fn @syntax.Expr::classify(expr : Self) -> ExprKind {
         Dot(pkg~, id~) => InfixKind("@" + pkg + "." + id)
       }
     Pipe(_) | RevPipe(_) => PipeKind
-    TemplateWriting(is_conditional~, ..) =>
-      PostfixKind(if is_conditional { "<?" } else { "<+" })
+    TemplateWriting(..) => PostfixKind("<+")
     Quantifier(_) => PrefixKind
     Implies(_) => PostfixKind("→")
     Match(_)
@@ -169,6 +168,7 @@ fn @syntax.Expr::classify(expr : Self) -> ExprKind {
     | Raise(_)
     | ProofAssert(_)
     | ProofLet(_)
+    | Attributes(_)
     | Hole(kind=Todo, ..) => ExprStmtKind
     Guard(_)
     | Defer(_)

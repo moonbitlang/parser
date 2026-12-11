@@ -2,6 +2,39 @@
 let use_utf16_location : Ref[Bool] = Ref(false)
 
 ///|
+fn LexEnv::check_illegal_line_break(
+  self : LexEnv,
+  c : Char,
+  offset : Int32,
+) -> Unit {
+  match c {
+    '\r' | '\u2028' | '\u2029' =>
+      self.add_lexing_error(IllegalLineBreak(c), start=offset, end=offset + 1)
+    _ => ()
+  }
+}
+
+///|
+// Leave the whole LF/CRLF for the main scanner. Illegal separators remain in
+// the text, and are checked before advancing the Unicode position counter.
+fn skip_to_line_end(
+  input : StringView,
+  base~ : StringView,
+  env~ : LexEnv,
+) -> StringView {
+  for input = input {
+    lexmatch input with longest {
+      (re"^$" | re"^" + RE_LINE_BREAK, after=_) => break input
+      (re"^." as c, after=rest) => {
+        env.check_illegal_line_break(c, env.calc_offset(input, base~))
+        env.register_surrogate_pair_for_char(c)
+        continue rest
+      }
+    }
+  }
+}
+
+///|
 fn lex_tokens(
   input : StringView,
   base~ : StringView,
@@ -72,9 +105,11 @@ fn lex_tokens(
       start_offset : Int32,
     ) -> StringView {
       if metavar_enabled() {
+        let start_pos = env.calc_offset(input, base~) + start_offset
+        let _ = skip_to_line_end(raw, base~, env~)
         env.add_lexing_error(
           InvalidMetavarSyntax(raw.to_owned()),
-          start=env.calc_offset(input, base~) + start_offset,
+          start=start_pos,
           end=env.calc_offset(rest, base~),
         )
         rest
@@ -113,6 +148,10 @@ fn lex_tokens(
         env.current_line += 1
         continue rest
       }
+      (re"^" + (RE_ILLEGAL_LINE_BREAK as c), after=rest) => {
+        env.check_illegal_line_break(c, env.calc_offset(input, base~))
+        continue rest
+      }
 
       // Handle whitespace (Unicode spaces)
 
@@ -139,11 +178,11 @@ fn lex_tokens(
       }
 
       // Comments
-      (re"^" + (RE_LINE_COMMENT as raw), after=rest) => {
+      (re"^" + RE_LINE_COMMENT_START, after=rest) => {
         let start_pos = env.calc_offset(input, base~)
-        env.register_surrogate_pair(raw)
+        let rest = skip_to_line_end(rest, base~, env~)
         let end_pos = env.calc_offset(rest, base~)
-        let comment_text = raw.to_owned()
+        let comment_text = input[:rest.start_offset() - input.start_offset()].to_owned()
         if env.is_interpolation {
           env.add_lexing_error(
             start=start_pos,
@@ -172,6 +211,7 @@ fn lex_tokens(
         after=rest,
       ) => {
         let start_pos = env.calc_offset(input, base~)
+        env.check_illegal_line_break(raw, start_pos + 1)
         env.register_surrogate_pair_for_char(raw)
         let end_pos = env.calc_offset(rest, base~)
         env.add_token_with_loc(CHAR([raw]), start=start_pos, end=end_pos)
@@ -202,6 +242,11 @@ fn lex_tokens(
         RE_CHAR_QUOTE,
         after=rest,
       ) => {
+        env.report_removed_literal_escape(
+          Character,
+          raw,
+          start=env.calc_offset(input, base~) + 1,
+        )
         env.add_token_with_loc(
           CHAR(raw.to_owned()),
           start=env.calc_offset(input, base~),
@@ -218,6 +263,11 @@ fn lex_tokens(
         RE_CHAR_QUOTE,
         after=rest,
       ) => {
+        env.report_removed_literal_escape(
+          Character,
+          raw,
+          start=env.calc_offset(input, base~) + 1,
+        )
         env.add_token_with_loc(
           CHAR(raw.to_owned()),
           start=env.calc_offset(input, base~),
@@ -268,6 +318,7 @@ fn lex_tokens(
           env~,
           end_with_newline=false,
           allow_interp=true,
+          literal_kind=RegexText,
           start_pos~,
         )
         let tok : @tokens.Token = match interps {
@@ -293,6 +344,7 @@ fn lex_tokens(
           env~,
           end_with_newline=false,
           allow_interp=true,
+          literal_kind=Text,
           start_pos~,
         )
         let tok : @tokens.Token = match interps {
@@ -313,6 +365,7 @@ fn lex_tokens(
           env~,
           end_with_newline=false,
           allow_interp=true,
+          literal_kind=BytesText,
           start_pos~,
         )
         let tok : @tokens.Token = match interps {
@@ -350,12 +403,10 @@ fn lex_tokens(
       }
 
       // Byte literals - ASCII character
-      (re"^(?:b'[[:ascii:]]')" as raw, after=rest) => {
-        let ascii_char = raw
-          .exact_view(start=2, end=raw.length() - 1)
-          .to_owned() // Remove b' and '
+      (re"^b'" + (RE_BYTE_CONTENT as c) + re"'", after=rest) => {
+        env.check_illegal_line_break(c, env.calc_offset(input, base~) + 2)
         env.add_token_with_loc(
-          BYTE(ascii_char),
+          BYTE([c]),
           start=env.calc_offset(input, base~),
           end=env.calc_offset(rest, base~),
         )
@@ -375,8 +426,7 @@ fn lex_tokens(
 
       // Invalid byte literal
       (re"^(?:b')", after=rest) => {
-        let start = env.calc_offset(base~, input)
-        let rest = lex_invalid_byte(rest, base~, env~, start~)
+        let rest = lex_invalid_byte(rest, base~, env~)
         continue rest
       }
 
@@ -446,6 +496,15 @@ fn lex_tokens(
       // ordinary post labels so the second `~` is part of the token.
       (re"^(?:[a-z_][a-zA-Z0-9_]*~~)" as raw, after=rest) => {
         let ident = raw.exact_view(start=0, end=raw.length() - 2).to_owned()
+        if ident == "extend" {
+          let rest = input[raw.length() - 2:]
+          env.add_token_with_loc(
+            EXTEND,
+            start=env.calc_offset(input, base~),
+            end=env.calc_offset(rest, base~),
+          )
+          continue rest
+        }
         env.add_token_with_loc(
           POST_LABEL_TRANSPARENT(ident),
           start=env.calc_offset(input, base~),
@@ -457,6 +516,15 @@ fn lex_tokens(
       // Post label identifiers (name~) - simplified pattern
       (re"^(?:[a-z_][a-zA-Z0-9_]*~)" as raw, after=rest) => {
         let ident = raw.exact_view(start=0, end=raw.length() - 1).to_owned() // Remove ~
+        if ident == "extend" {
+          let rest = input[raw.length() - 1:]
+          env.add_token_with_loc(
+            EXTEND,
+            start=env.calc_offset(input, base~),
+            end=env.calc_offset(rest, base~),
+          )
+          continue rest
+        }
         env.add_token_with_loc(
           POST_LABEL(ident),
           start=env.calc_offset(input, base~),
@@ -1045,13 +1113,17 @@ fn lex_tokens(
         re"^(?:#)" +
         (re"(?:[a-zA-Z_][a-zA-Z0-9_]*)" as ident) +
         re"(?:\.)" +
-        (re"(?:[a-zA-Z_][a-zA-Z0-9_]*)" as dot_ident) +
-        (re"(?:[^\r\n]*)" as raw_payload),
+        (re"(?:[a-zA-Z_][a-zA-Z0-9_]*)" as dot_ident),
         after=rest,
       ) => {
+        let start_pos = env.calc_offset(input, base~)
+        let payload_start = rest
+        let rest = skip_to_line_end(rest, base~, env~)
+        let raw_payload = payload_start[:rest.start_offset() -
+          payload_start.start_offset()]
         if env.is_interpolation {
           env.add_lexing_error(
-            start=env.calc_offset(input, base~),
+            start=start_pos,
             end=env.calc_offset(rest, base~),
             InterpInvalidAttribute,
           )
@@ -1061,7 +1133,7 @@ fn lex_tokens(
           let raw_payload = raw_payload.to_owned()
           env.add_token_with_loc(
             ATTRIBUTE((ident, Some(dot_ident), raw_payload)),
-            start=env.calc_offset(input, base~),
+            start=start_pos,
             end=env.calc_offset(rest, base~),
           )
         }
@@ -1070,15 +1142,15 @@ fn lex_tokens(
 
       // #ident with payload
 
-      (
-        re"^(?:#)" +
-        (re"(?:[a-zA-Z_][a-zA-Z0-9_]*)" as ident) +
-        (re"(?:[^\r\n]*)" as raw_payload),
-        after=rest,
-      ) => {
+      (re"^(?:#)" + (re"(?:[a-zA-Z_][a-zA-Z0-9_]*)" as ident), after=rest) => {
+        let start_pos = env.calc_offset(input, base~)
+        let payload_start = rest
+        let rest = skip_to_line_end(rest, base~, env~)
+        let raw_payload = payload_start[:rest.start_offset() -
+          payload_start.start_offset()]
         if env.is_interpolation {
           env.add_lexing_error(
-            start=env.calc_offset(input, base~),
+            start=start_pos,
             end=env.calc_offset(rest, base~),
             InterpInvalidAttribute,
           )
@@ -1087,7 +1159,7 @@ fn lex_tokens(
           let raw_payload = raw_payload.to_owned()
           env.add_token_with_loc(
             ATTRIBUTE((ident, None, raw_payload)),
-            start=env.calc_offset(input, base~),
+            start=start_pos,
             end=env.calc_offset(rest, base~),
           )
         }
@@ -1110,6 +1182,7 @@ fn lex_tokens(
           env~,
           end_with_newline=true,
           allow_interp=true,
+          literal_kind=Text,
           start_pos~,
         )
         let tok = @tokens.Token::MULTILINE_INTERP(interps)
@@ -1245,9 +1318,10 @@ fn lex_tokens(
         continue add_metavar_error(raw, rest, '$', 0)
 
       // Multiline string #|
-      (re"^(?:#\|[^\r\n]*)" as multiline_str, after=rest) => {
+      (re"^(?:#\|)", after=rest) => {
         let start_pos = env.calc_offset(input, base~)
-        env.register_surrogate_pair(multiline_str)
+        let rest = skip_to_line_end(rest, base~, env~)
+        let multiline_str = input[:rest.start_offset() - input.start_offset()]
         let end_pos = env.calc_offset(rest, base~)
         if env.is_interpolation {
           env.add_lexing_error(
@@ -1338,6 +1412,31 @@ fn add_interpolation_lexing_error(
 }
 
 ///|
+fn interpolation_boundary_error(
+  input : StringView,
+  rest : StringView,
+  base~ : StringView,
+  env~ : LexEnv,
+  brace_depth~ : Int32,
+) -> Unit {
+  if brace_depth > 0 {
+    add_interpolation_lexing_error(
+      env,
+      base,
+      input,
+      rest,
+      InterpUnbalancedBrace,
+    )
+  }
+  let err = if input.is_empty() {
+    UnterminatedStringInVariableInterploation
+  } else {
+    InterpInvalidNewline
+  }
+  add_interpolation_lexing_error(env, base, input, rest, err)
+}
+
+///|
 // These interpolation scanners currently form a mutually recursive state
 // machine. The `break scan_interpolation_*` transitions below are ordinary
 // cross-function calls: the callee must return before the caller can break out
@@ -1377,19 +1476,11 @@ fn scan_interpolation_source(
           continue rest, brace_depth - 1
         }
       re"^$" => {
-        env.add_lexing_error(
-          start=env.calc_offset(base~, input),
-          end=env.calc_offset(base~, input),
-          UnterminatedString,
-        )
+        interpolation_boundary_error(input, input, base~, env~, brace_depth~)
         break (input, env.calc_offset(base~, input))
       }
-      (re"^" + RE_ASCII_LINE_BREAK, after=_) => {
-        env.add_lexing_error(
-          start=env.calc_offset(base~, input),
-          end=env.calc_offset(base~, input),
-          UnterminatedStringInVariableInterploation,
-        )
+      (re"^" + RE_LINE_BREAK, after=rest) => {
+        interpolation_boundary_error(input, rest, base~, env~, brace_depth~)
         break (input, env.calc_offset(base~, input))
       }
       (re"^(?:b')" as raw, after=rest) => {
@@ -1401,6 +1492,7 @@ fn scan_interpolation_source(
           buf~,
           brace_depth~,
           preserve~,
+          literal_kind=ByteCharacter,
           escaped=false,
         )
       }
@@ -1413,6 +1505,7 @@ fn scan_interpolation_source(
           buf~,
           brace_depth~,
           preserve~,
+          literal_kind=Character,
           escaped=false,
         )
       }
@@ -1426,6 +1519,7 @@ fn scan_interpolation_source(
           brace_depth~,
           preserve~,
           allow_interp=true,
+          literal_kind=BytesText,
           escaped=false,
         )
       }
@@ -1439,6 +1533,7 @@ fn scan_interpolation_source(
           brace_depth~,
           preserve~,
           allow_interp=true,
+          literal_kind=RegexText,
           escaped=false,
         )
       }
@@ -1454,51 +1549,56 @@ fn scan_interpolation_source(
           brace_depth~,
           preserve~,
           allow_interp=true,
+          literal_kind=Text,
           escaped=false,
         )
       }
-      (re"^" + (RE_LINE_COMMENT as raw), after=rest) => {
-        add_interpolation_lexing_error(
-          env,
-          base,
-          input,
-          rest,
+      (re"^" + RE_LINE_COMMENT_START, after=rest) => {
+        let start_pos = env.calc_offset(input, base~)
+        let rest = skip_to_line_end(rest, base~, env~)
+        let raw = input[:rest.start_offset() - input.start_offset()]
+        env.add_lexing_error(
+          start=start_pos,
+          end=env.calc_offset(rest, base~),
           InterpInvalidComment,
         )
-        interpolation_write_view(env, buf, raw)
+        buf.write_view(raw)
         continue rest, brace_depth
       }
-      (re"^(?:\$\|[^\r\n]*)" as raw, after=rest) => {
-        add_interpolation_lexing_error(
-          env,
-          base,
-          input,
-          rest,
+      (re"^(?:\$\|)", after=rest) => {
+        let start_pos = env.calc_offset(input, base~)
+        let rest = skip_to_line_end(rest, base~, env~)
+        let raw = input[:rest.start_offset() - input.start_offset()]
+        env.add_lexing_error(
+          start=start_pos,
+          end=env.calc_offset(rest, base~),
           InterpInvalidMultilineString,
         )
-        interpolation_write_view(env, buf, raw)
+        buf.write_view(raw)
         continue rest, brace_depth
       }
-      (re"^(?:#\|[^\r\n]*)" as raw, after=rest) => {
-        add_interpolation_lexing_error(
-          env,
-          base,
-          input,
-          rest,
+      (re"^(?:#\|)", after=rest) => {
+        let start_pos = env.calc_offset(input, base~)
+        let rest = skip_to_line_end(rest, base~, env~)
+        let raw = input[:rest.start_offset() - input.start_offset()]
+        env.add_lexing_error(
+          start=start_pos,
+          end=env.calc_offset(rest, base~),
           InterpInvalidMultilineString,
         )
-        interpolation_write_view(env, buf, raw)
+        buf.write_view(raw)
         continue rest, brace_depth
       }
-      (re"^(?:#[a-zA-Z_][a-zA-Z0-9_]*[^\r\n]*)" as raw, after=rest) => {
-        add_interpolation_lexing_error(
-          env,
-          base,
-          input,
-          rest,
+      (re"^(?:#[a-zA-Z_][a-zA-Z0-9_]*)", after=rest) => {
+        let start_pos = env.calc_offset(input, base~)
+        let rest = skip_to_line_end(rest, base~, env~)
+        let raw = input[:rest.start_offset() - input.start_offset()]
+        env.add_lexing_error(
+          start=start_pos,
+          end=env.calc_offset(rest, base~),
           InterpInvalidAttribute,
         )
-        interpolation_write_view(env, buf, raw)
+        buf.write_view(raw)
         continue rest, brace_depth
       }
       (re"^(?:[{])" as raw, after=rest) => {
@@ -1506,6 +1606,7 @@ fn scan_interpolation_source(
         continue rest, brace_depth + 1
       }
       (re"^(?:.)" as c, after=rest) => {
+        env.check_illegal_line_break(c, env.calc_offset(input, base~))
         interpolation_write_char(env, buf, c)
         continue rest, brace_depth
       }
@@ -1522,24 +1623,27 @@ fn scan_interpolation_string_atom(
   brace_depth~ : Int32,
   preserve~ : Bool,
   allow_interp~ : Bool,
+  literal_kind~ : LiteralKind,
   escaped~ : Bool,
 ) -> (StringView, Int32) {
   for input = input, escaped = escaped {
+    if !escaped &&
+      removed_literal_escape_prefix(input, literal_kind) is Some(raw) {
+      env.report_removed_literal_escape(
+        literal_kind,
+        raw,
+        start=env.calc_offset(input, base~),
+      )
+      interpolation_write_view(env, buf, raw)
+      continue input[raw.length():], false
+    }
     lexmatch input with longest {
       re"^$" => {
-        env.add_lexing_error(
-          start=env.calc_offset(base~, input),
-          end=env.calc_offset(base~, input),
-          UnterminatedString,
-        )
+        interpolation_boundary_error(input, input, base~, env~, brace_depth~)
         break (input, env.calc_offset(base~, input))
       }
-      (re"^" + RE_ASCII_LINE_BREAK, after=_) => {
-        env.add_lexing_error(
-          start=env.calc_offset(base~, input),
-          end=env.calc_offset(base~, input),
-          UnterminatedStringInVariableInterploation,
-        )
+      (re"^" + RE_LINE_BREAK, after=rest) => {
+        interpolation_boundary_error(input, rest, base~, env~, brace_depth~)
         break (input, env.calc_offset(base~, input))
       }
       (re"^(?:\\[{])" as raw, after=rest) => {
@@ -1559,6 +1663,7 @@ fn scan_interpolation_string_atom(
         }
       }
       (re"^(?:.)" as c, after=rest) => {
+        env.check_illegal_line_break(c, env.calc_offset(input, base~))
         interpolation_write_char(env, buf, c)
         match (c.to_int(), escaped) {
           (34, false) =>
@@ -1588,27 +1693,31 @@ fn scan_interpolation_char_atom(
   buf~ : StringBuilder,
   brace_depth~ : Int32,
   preserve~ : Bool,
+  literal_kind~ : LiteralKind,
   escaped~ : Bool,
 ) -> (StringView, Int32) {
   for input = input, escaped = escaped {
+    if !escaped &&
+      removed_literal_escape_prefix(input, literal_kind) is Some(raw) {
+      env.report_removed_literal_escape(
+        literal_kind,
+        raw,
+        start=env.calc_offset(input, base~),
+      )
+      interpolation_write_view(env, buf, raw)
+      continue input[raw.length():], false
+    }
     lexmatch input with longest {
       re"^$" => {
-        env.add_lexing_error(
-          start=env.calc_offset(base~, input),
-          end=env.calc_offset(base~, input),
-          UnterminatedString,
-        )
+        interpolation_boundary_error(input, input, base~, env~, brace_depth~)
         break (input, env.calc_offset(base~, input))
       }
-      (re"^" + RE_ASCII_LINE_BREAK, after=_) => {
-        env.add_lexing_error(
-          start=env.calc_offset(base~, input),
-          end=env.calc_offset(base~, input),
-          UnterminatedStringInVariableInterploation,
-        )
+      (re"^" + RE_LINE_BREAK, after=rest) => {
+        interpolation_boundary_error(input, rest, base~, env~, brace_depth~)
         break (input, env.calc_offset(base~, input))
       }
       (re"^(?:.)" as c, after=rest) => {
+        env.check_illegal_line_break(c, env.calc_offset(input, base~))
         interpolation_write_char(env, buf, c)
         match (c.to_int(), escaped) {
           (39, false) =>
@@ -1633,40 +1742,29 @@ fn lex_invalid_byte(
   input : StringView,
   base~ : StringView,
   env~ : LexEnv,
-  start~ : Int32,
 ) -> StringView {
-  let invalid_byte_repr_buf = StringBuilder()
-  fn add_invalid_byte(rest : StringView) -> StringView {
-    let payload = invalid_byte_repr_buf.to_string()
-    let end_pos = env.calc_offset(base~, rest)
-    env.add_lexing_error(InvalidByteLiteral(payload), start~, end=end_pos)
-    env.add_token_with_loc(BYTE(payload), start~, end=end_pos)
+  let buf = StringBuilder()
+  fn finish(input : StringView, rest : StringView) -> StringView {
+    let payload = buf.to_string()
+    let start = env.calc_offset(input, base~)
+    let end = env.calc_offset(rest, base~)
+    env.add_lexing_error(InvalidByteLiteral(payload), start~, end~)
+    env.add_token_with_loc(BYTE(payload), start~, end~)
     rest
   }
 
-  fn process_invalid_byte(input : StringView) -> StringView {
-    for input = input {
-      lexmatch input with longest {
-        (re"^(?:')", after=rest) => break add_invalid_byte(rest)
-        (re"^" + RE_ASCII_LINE_BREAK, after=_) => {
-          env.add_lexing_error(
-            start=env.calc_offset(base~, input),
-            end=env.calc_offset(base~, input),
-            UnterminatedStringInVariableInterploation,
-          )
-          break input
-        }
-        re"^$" => break add_invalid_byte(input)
-        (re"^(?:.)" as c, after=rest) => {
-          env.register_surrogate_pair_for_char(c)
-          invalid_byte_repr_buf.write_char(c)
-          continue rest
-        }
+  for input = input {
+    lexmatch input with longest {
+      (re"^'", after=rest) => break finish(input, rest)
+      (re"^$" | re"^" + RE_LINE_BREAK, after=_) => break finish(input, input)
+      (re"^." as c, after=rest) => {
+        env.check_illegal_line_break(c, env.calc_offset(input, base~))
+        env.register_surrogate_pair_for_char(c)
+        buf.write_char(c)
+        continue rest
       }
     }
   }
-
-  process_invalid_byte(input)
 }
 
 ///|
@@ -1676,6 +1774,7 @@ fn lex_string(
   env~ : LexEnv,
   end_with_newline~ : Bool,
   allow_interp~ : Bool,
+  literal_kind~ : LiteralKind,
   start_pos~ : Int32,
 ) -> (StringView, Array[InterpElem]) {
   let string_repr_buf = StringBuilder()
@@ -1691,6 +1790,15 @@ fn lex_string(
 
   fn process_string(input : StringView, start_pos : Int32) -> StringView {
     for input = input, start_pos = start_pos {
+      if removed_literal_escape_prefix(input, literal_kind) is Some(raw) {
+        env.report_removed_literal_escape(
+          literal_kind,
+          raw,
+          start=env.calc_offset(input, base~),
+        )
+        string_repr_buf.write_view(raw)
+        continue input[raw.length():], start_pos
+      }
       lexmatch input with longest {
         (
           re"^(?:\")",
@@ -1768,7 +1876,7 @@ fn lex_string(
             }
             if string_repr_buf.is_empty() {
               env.add_lexing_error(
-                start=env.calc_offset(base~, input),
+                start=interp_end,
                 end=env.calc_offset(base~, rest),
                 InterpMissingExpression,
               )
@@ -1786,7 +1894,7 @@ fn lex_string(
         // EOF
         re"^$" => {
           env.add_lexing_error(
-            start=start_pos,
+            start=env.calc_offset(base~, input),
             end=env.calc_offset(base~, input),
             UnterminatedString,
           )
@@ -1801,14 +1909,10 @@ fn lex_string(
         }
 
         // CRLF
-        (re"^" + RE_ASCII_LINE_BREAK, after=rest) => {
-          let end_pos = env.calc_offset(base~, rest)
+        (re"^" + RE_LINE_BREAK, after=_) => {
+          let end_pos = env.calc_offset(base~, input)
           if !end_with_newline {
-            env.add_lexing_error(
-              start=start_pos,
-              end=end_pos,
-              UnterminatedString,
-            )
+            env.add_lexing_error(start=end_pos, end=end_pos, UnterminatedString)
           }
           if !string_repr_buf.is_empty() {
             add_literal(string_repr_buf.to_string(), start_pos, end_pos)
@@ -1819,6 +1923,7 @@ fn lex_string(
 
         // Any other character
         (re"^(?:.)" as c, after=rest) => {
+          env.check_illegal_line_break(c, env.calc_offset(input, base~))
           env.register_surrogate_pair_for_char(c)
           string_repr_buf.write_char(c)
           continue rest, start_pos

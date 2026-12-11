@@ -100,12 +100,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -126,7 +121,6 @@
               "name": "test_int"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -464,7 +458,6 @@
               "name": "f"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -748,7 +741,6 @@
               "name": "g"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1021,7 +1013,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -1154,11 +1145,6 @@
                                             ]
                                           }
                                         }
-                                      },
-                                      "kind": {
-                                        "kind": "TryOperatorKind::Exclamation",
-                                        "loc": null,
-                                        "children": {}
                                       }
                                     }
                                   },
@@ -1196,11 +1182,6 @@
                             ]
                           }
                         }
-                      },
-                      "kind": {
-                        "kind": "TryOperatorKind::Exclamation",
-                        "loc": null,
-                        "children": {}
                       }
                     }
                   }
@@ -1299,11 +1280,6 @@
                                         ]
                                       }
                                     }
-                                  },
-                                  "kind": {
-                                    "kind": "TryOperatorKind::Exclamation",
-                                    "loc": null,
-                                    "children": {}
                                   }
                                 }
                               },
@@ -1341,11 +1317,6 @@
                         ]
                       }
                     }
-                  },
-                  "kind": {
-                    "kind": "TryOperatorKind::Exclamation",
-                    "loc": null,
-                    "children": {}
                   }
                 }
               }
@@ -1371,7 +1342,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -1720,7 +1690,6 @@
                     "loc": null,
                     "children": {}
                   },
-                  "has_error": null,
                   "is_async": null
                 }
               },
@@ -1864,11 +1833,6 @@
                                         ]
                                       }
                                     }
-                                  },
-                                  "kind": {
-                                    "kind": "TryOperatorKind::Exclamation",
-                                    "loc": null,
-                                    "children": {}
                                   }
                                 }
                               },
@@ -1906,11 +1870,6 @@
                         ]
                       }
                     }
-                  },
-                  "kind": {
-                    "kind": "TryOperatorKind::Exclamation",
-                    "loc": null,
-                    "children": {}
                   }
                 }
               }
@@ -2073,12 +2032,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -2112,7 +2066,6 @@
               "name": "get_a"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2469,7 +2422,6 @@
               "name": "get_aa"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2807,7 +2759,6 @@
               "name": "add"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3287,7 +3238,6 @@
               "name": "add_twice"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -3691,7 +3641,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -3899,11 +3848,6 @@
                                               },
                                               "return_self": false
                                             }
-                                          },
-                                          "kind": {
-                                            "kind": "TryOperatorKind::Exclamation",
-                                            "loc": null,
-                                            "children": {}
                                           }
                                         }
                                       },
@@ -3941,11 +3885,6 @@
                                 ]
                               }
                             }
-                          },
-                          "kind": {
-                            "kind": "TryOperatorKind::Exclamation",
-                            "loc": null,
-                            "children": {}
                           }
                         }
                       }
@@ -4057,11 +3996,6 @@
                                 }
                               }
                             }
-                          },
-                          "kind": {
-                            "kind": "TryOperatorKind::Exclamation",
-                            "loc": null,
-                            "children": {}
                           }
                         }
                       },
@@ -4161,11 +4095,6 @@
                                         ]
                                       }
                                     }
-                                  },
-                                  "kind": {
-                                    "kind": "TryOperatorKind::Exclamation",
-                                    "loc": null,
-                                    "children": {}
                                   }
                                 }
                               }
@@ -4444,11 +4373,6 @@
                                               },
                                               "return_self": false
                                             }
-                                          },
-                                          "kind": {
-                                            "kind": "TryOperatorKind::Exclamation",
-                                            "loc": null,
-                                            "children": {}
                                           }
                                         }
                                       },
@@ -4548,11 +4472,6 @@
                                                         ]
                                                       }
                                                     }
-                                                  },
-                                                  "kind": {
-                                                    "kind": "TryOperatorKind::Exclamation",
-                                                    "loc": null,
-                                                    "children": {}
                                                   }
                                                 }
                                               }
@@ -4669,11 +4588,6 @@
                                                         ]
                                                       }
                                                     }
-                                                  },
-                                                  "kind": {
-                                                    "kind": "TryOperatorKind::Exclamation",
-                                                    "loc": null,
-                                                    "children": {}
                                                   }
                                                 }
                                               },
@@ -4765,11 +4679,6 @@
                                                         ]
                                                       }
                                                     }
-                                                  },
-                                                  "kind": {
-                                                    "kind": "TryOperatorKind::Exclamation",
-                                                    "loc": null,
-                                                    "children": {}
                                                   }
                                                 }
                                               }
@@ -4811,7 +4720,6 @@
               "name": "infer_raise"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -5140,7 +5048,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -5247,11 +5154,6 @@
                         ]
                       }
                     }
-                  },
-                  "kind": {
-                    "kind": "TryOperatorKind::Exclamation",
-                    "loc": null,
-                    "children": {}
                   }
                 }
               },
@@ -5343,11 +5245,6 @@
                         ]
                       }
                     }
-                  },
-                  "kind": {
-                    "kind": "TryOperatorKind::Exclamation",
-                    "loc": null,
-                    "children": {}
                   }
                 }
               }

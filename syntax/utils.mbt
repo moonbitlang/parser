@@ -291,8 +291,10 @@ pub fn desugar_array_augmented_set(
         ),
       ),
       loc~,
+      attrs=List([]),
     ),
     loc~,
+    attrs=List([]),
   )
 }
 
@@ -489,9 +491,10 @@ pub fn loc_of_expression(expr : Expr) -> Location {
     Is(expr=_, pat=_, loc~) => loc
     RegexMatch(expr=_, pat=_, bindings=_, loc~) => loc
     Defer(loc~, ..) | ErrDefer(loc~, ..) => loc
-    LetFn(name=_, func=_, body=_, loc~) => loc
-    LetAnd(bindings=_, body=_, loc~) => loc
-    Let(pattern=_, expr=_, body=_, loc~) => loc
+    LetFn(name=_, func=_, body=_, loc~, attrs=_) => loc
+    LetAnd(bindings=_, body=_, loc~, attrs=_) => loc
+    Let(pattern=_, expr=_, body=_, loc~, attrs=_) => loc
+    Attributes(loc~, ..) => loc
     Sequence(exprs=_, last_expr=_, loc~) => loc
     Tuple(exprs=_, loc~) => loc
     Record(type_name=_, fields=_, trailing=_, loc~) => loc
@@ -503,7 +506,7 @@ pub fn loc_of_expression(expr : Expr) -> Location {
     Mutate(record=_, accessor=_, field=_, augmented_by=_, loc~) => loc
     Match(expr=_, cases=_, match_loc=_, loc~) => loc
     LexScan(loc~, ..) => loc
-    LetMut(binder=_, ty=_, expr=_, body=_, loc~) => loc
+    LetMut(binder=_, ty=_, expr=_, body=_, loc~, attrs=_) => loc
     Pipe(lhs=_, rhs=_, loc~) => loc
     RevPipe(lhs=_, rhs=_, loc~) => loc
     Assign(var_=_, expr=_, augmented_by=_, loc~) => loc
@@ -551,7 +554,7 @@ pub fn loc_of_expression(expr : Expr) -> Location {
     TryOperator(loc~, ..) => loc
     Map(elems=_, loc~) => loc
     Group(expr=_, group=_, loc~) => loc
-    TemplateWriting(expr=_, template=_, is_conditional=_, loc~) => loc
+    TemplateWriting(expr=_, template=_, loc~) => loc
     StaticAssert(asserts=_, body=_) => no_location
   }
 }

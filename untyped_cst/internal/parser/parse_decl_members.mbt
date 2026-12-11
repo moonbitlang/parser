@@ -36,7 +36,7 @@ fn parse_trait_member_item(state : ParserState) -> CstNode {
     push_children(children, state.consume_trivia())
   }
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -54,7 +54,7 @@ fn parse_trait_member_item(state : ParserState) -> CstNode {
       }
     }
     _ => {
-      state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+      state.report_expected_tokens([TK_LIDENT])
       push_child(
         children,
         Some("name"),
@@ -172,7 +172,7 @@ fn parse_trait_method_param_item(state : ParserState) -> CstNode {
   }
   let mut parameter_is_positional = false
   match state.peek() {
-    Some((tok, _, _)) if tok is (LIDENT(_) | POST_LABEL(_) | EXTEND) =>
+    Some((tok, _, _)) if tok is (LIDENT(_) | POST_LABEL(_)) =>
       match state.peek_nth_significant(1) {
         Some((QUESTION, _, _)) | Some((COLON, _, _)) =>
           if state.consume_any() is Some(name) {
@@ -449,9 +449,7 @@ fn parse_constructor_param_item(state : ParserState) -> CstNode {
     _ => ()
   }
   match state.peek() {
-    Some((POST_LABEL(_), _, _))
-    | Some((LIDENT(_), _, _))
-    | Some((EXTEND, _, _)) =>
+    Some((POST_LABEL(_), _, _)) | Some((LIDENT(_), _, _)) =>
       match state.peek_nth_significant(1) {
         Some((COLON, _, _)) =>
           if state.consume_any() is Some(name) {
@@ -557,7 +555,7 @@ fn parse_struct_field_item(state : ParserState) -> CstNode {
     _ => ()
   }
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -575,10 +573,7 @@ fn parse_struct_field_item(state : ParserState) -> CstNode {
       }
     }
     Some((found, start, end)) => {
-      state.report_expected_tokens_at(found, mk_loc(start, end), [
-        TK_LIDENT,
-        TK_EXTEND,
-      ])
+      state.report_expected_tokens_at(found, mk_loc(start, end), [TK_LIDENT])
       push_child(
         children,
         Some("name"),
@@ -589,7 +584,7 @@ fn parse_struct_field_item(state : ParserState) -> CstNode {
       push_child(
         children,
         Some("name"),
-        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT, TK_EXTEND]),
+        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT]),
       )
   }
   push_children(children, state.consume_trivia())
@@ -692,14 +687,14 @@ fn parse_struct_constructor(
   }
   push_children(children, state.consume_trivia())
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
         ()
       }
     _ => {
-      state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+      state.report_expected_tokens([TK_LIDENT])
       push_child(
         children,
         Some("name"),
@@ -793,7 +788,7 @@ fn parse_impl_method_item(state : ParserState) -> CstNode {
   }
   push_children(children, state.consume_trivia())
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -811,7 +806,7 @@ fn parse_impl_method_item(state : ParserState) -> CstNode {
       }
     }
     _ => {
-      state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+      state.report_expected_tokens([TK_LIDENT])
       push_child(
         children,
         Some("name"),
@@ -971,7 +966,7 @@ fn parse_using_name_item(state : ParserState) -> CstNode {
         ()
       }
     }
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("target"), name)
       } else {
@@ -983,71 +978,11 @@ fn parse_using_name_item(state : ParserState) -> CstNode {
         Some("target"),
         state.missing_token_node_with_expected(TK_LIDENT, [
           TK_LIDENT,
-          TK_EXTEND,
           TK_UIDENT,
           TK_TYPE,
           TK_TRAIT,
         ]),
       )
-  }
-  if state.consume_trivia_before(children, [TK_AS]) {
-    if state.consume_any() is Some(as_token) {
-      push_child(children, Some("kw"), as_token)
-    } else {
-      ()
-    }
-    push_children(children, state.consume_trivia())
-    match state.peek() {
-      Some((UIDENT(name), start, end)) => {
-        if name_kind == 0 {
-          state.report(
-            mk_loc(start, end),
-            "Unexpected uppercase identifier \{name}, expected lowercase identifier in value name.",
-          )
-        }
-        if state.consume_any() is Some(alias_name) {
-          push_child(children, Some("name"), alias_name)
-        } else {
-          ()
-        }
-      }
-      Some((LIDENT(name), start, end)) => {
-        if name_kind > 0 {
-          let category = match name_kind {
-            1 => "constant"
-            2 => "type"
-            _ => "trait"
-          }
-          state.report(
-            mk_loc(start, end),
-            "Unexpected lowercase identifier \{name}, expected uppercase identifier in \{category} name.",
-          )
-        }
-        if state.consume_any() is Some(alias_name) {
-          push_child(children, Some("name"), alias_name)
-        } else {
-          ()
-        }
-      }
-      Some((EXTEND, _, _)) =>
-        if state.consume_any() is Some(alias_name) {
-          push_child(children, Some("name"), alias_name)
-        } else {
-          ()
-        }
-      _ => {
-        let expected : Array[TokenKind] = if name_kind == 0 {
-          [TK_LIDENT, TK_EXTEND]
-        } else {
-          [TK_UIDENT]
-        }
-        push_child(
-          children,
-          Some("name"),
-          state.missing_token_node_with_expected(expected[0], expected),
-        )
-      }
-    }
   }
   let using_builder : (Location, (Int32, Int32), Array[(String?, CstNode)]) -> CstNode = match
     name_kind {
@@ -1103,83 +1038,6 @@ fn parse_using_name_item(state : ParserState) -> CstNode {
         name?,
         semantic_name?,
         using_kind?,
-      )
-    },
-    children,
-  )
-}
-
-///|
-fn parse_deriving_list(state : ParserState) -> CstNode {
-  parse_delimited(
-    state,
-    TK_LPAREN,
-    TK_RPAREN,
-    parse_deriving_item,
-    fn(loc, source_span, children) {
-      let entries = list_children(children)
-      @node.CstNode::list_deriving_list(loc~, source_span~, entries~)
-    },
-    sep_kind=TK_COMMA,
-  )
-}
-
-///|
-fn parse_deriving_item(state : ParserState) -> CstNode {
-  let children : Array[(String?, CstNode)] = []
-  match (state.peek(), state.peek(offset=1)) {
-    (
-      Some((PACKAGE_NAME(_), _, _)),
-      Some((DOT_UIDENT(_), _, _))
-      | Some((DOT_LIDENT(_), _, _)),
-    ) => {
-      if state.consume_any() is Some(name) {
-        push_child(children, Some("name"), name)
-      } else {
-        ()
-      }
-      if state.consume_any() is Some(name) {
-        push_child(children, Some("name"), name)
-      } else {
-        ()
-      }
-    }
-    (Some((UIDENT(_), _, _)) | Some((LIDENT(_), _, _)), _) =>
-      if state.consume_any() is Some(name) {
-        push_child(children, Some("name"), name)
-      } else {
-        ()
-      }
-    _ => push_child(children, Some("name"), state.missing_token_node(TK_UIDENT))
-  }
-  if state.consume_trivia_before(children, [TK_LPAREN]) {
-    push_child(children, Some("arg"), parse_argument_list(state))
-  }
-  state.construct_from_children(
-    fn(loc, source_span, children) {
-      push_structured_name(
-        children,
-        "semantic_name",
-        fn(loc, source_span, children) {
-          let long_ident = @construction.first_child_with_label_from(
-            children, "long_ident",
-          ).unwrap_or(missing_at_end(loc~, source_span~))
-          @node.CstNode::name_type(loc~, source_span~, long_ident~)
-        },
-        ["name"],
-      )
-
-      let name = @construction.children_with_label_from(children, "name")
-      let arg = @construction.first_child_with_label_from(children, "arg")
-      let semantic_name = @construction.first_child_with_label_from(
-        children, "semantic_name",
-      )
-      @node.CstNode::clause_deriving_directive(
-        loc~,
-        source_span~,
-        name~,
-        arg?,
-        semantic_name?,
       )
     },
     children,

@@ -278,7 +278,7 @@ test "acceptance equivalence: delimited lists" {
     ("using comma", "using @p { x, y }"),
     ("parameter comma", "fn f(x : Int, y : Int) {}"),
     ("type parameter comma", "type T[A, B]"),
-    ("derive comma", "type T derive(Eq, Show)"),
+    ("derive attribute comma", "#derive(Eq, Show)\ntype T"),
     ("nonempty tuple struct", "struct S(Int)"),
     ("top-level semicolon", "fn f() {}; fn g() {}"),
   ]

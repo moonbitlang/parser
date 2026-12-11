@@ -244,8 +244,8 @@ test "modern replacements and retained underscore contexts are accepted" {
   expect_accepted(
     "import { \"moonbitlang/core\" @core *, \"other\" * }", "import_all_aliases.mbt",
   )
-  expect_accepted("declare let x : Int = 1", "declare_let.mbt")
-  expect_accepted("extenum E", "bare_extenum.mbt")
+  expect_accepted("declare let x : Int", "declare_let.mbt")
+  expect_accepted("pub extenum E", "bare_extenum.mbt")
   expect_accepted(
     (
       #|#non_exhaustive

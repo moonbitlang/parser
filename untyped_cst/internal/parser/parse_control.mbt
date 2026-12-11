@@ -84,32 +84,6 @@ fn parse_if_expr(state : ParserState) -> CstNode {
 ///|
 fn parse_try_expr(state : ParserState) -> CstNode {
   let children : Array[(String?, CstNode)] = []
-  let is_try_operator = state.current_is(TK_TRY_EXCLAMATION)
-  let builder : (Location, (Int32, Int32), Array[(String?, CstNode)]) -> CstNode = if is_try_operator {
-    fn(loc, source_span, children) {
-      let kw = @construction.first_child_with_label_from(children, "kw").unwrap_or(
-        missing_at_end(loc~, source_span~),
-      )
-      let body = @construction.first_child_with_label_from(children, "body").unwrap_or(
-        missing_at_end(loc~, source_span~),
-      )
-      let try_operator_kind = @construction.first_child_with_label_from(
-        children, "try_operator_kind",
-      )
-      @node.CstNode::expr_try_operator(
-        loc~,
-        source_span~,
-        kw~,
-        body~,
-        try_operator_kind?,
-      )
-    }
-  } else {
-    fn(loc, source_span, children) {
-      let entries = recovery_children(children)
-      @node.CstNode::expr_try(loc~, source_span~, entries~)
-    }
-  }
   if state.consume_any() is Some(kw) {
     push_child(children, Some("kw"), kw)
   } else {
@@ -118,10 +92,8 @@ fn parse_try_expr(state : ParserState) -> CstNode {
   let reports_before_body = state.reports.length()
   let try_body_stops = [TokenKind::TK_CATCH, TK_SEMI, TK_RBRACE, TK_EOF]
   let panic_body_stops = [TokenKind::TK_SEMI, TK_RBRACE, TK_EOF]
-  let body = match (is_try_operator, state.peek_significant()) {
-    (false, Some((TRY_EXCLAMATION | LOOP, _, _))) =>
-      parse_invalid_simple_expr(state, panic_body_stops)
-    (true, Some((tok, _, _))) if token_disallowed_in_try_body(tok) =>
+  let body = match state.peek_significant() {
+    Some((TRY_EXCLAMATION | LOOP, _, _)) =>
       parse_invalid_simple_expr(state, panic_body_stops)
     _ =>
       parse_expr_with_context_restriction(
@@ -156,34 +128,59 @@ fn parse_try_expr(state : ParserState) -> CstNode {
       parse_required_case_block(state, children),
     )
   }
-  if !is_try_operator &&
-    !saw_catch &&
-    state.reports.length() == reports_before_body {
+  if !saw_catch && state.reports.length() == reports_before_body {
     state.report_expected_tokens([TK_CATCH])
   }
   state.construct_from_children(
     fn(loc, source_span, children) {
-      if is_try_operator {
-        push_child(
-          children,
-          Some("try_operator_kind"),
-          @node.CstNode::try_operator_kind_exclamation(
-            loc=empty_loc(loc.end),
-            source_span=empty_span(source_span.1),
-          ),
-        )
-      } else {
-        push_child(
-          children,
-          Some("has_try"),
-          @node.CstNode::flag_has_try(
-            value=true,
-            loc=empty_loc(loc.end),
-            source_span=empty_span(source_span.1),
-          ),
-        )
-      }
-      builder(loc, source_span, children)
+      push_child(
+        children,
+        Some("has_try"),
+        @node.CstNode::flag_has_try(
+          value=true,
+          loc=empty_loc(loc.end),
+          source_span=empty_span(source_span.1),
+        ),
+      )
+      let entries = recovery_children(children)
+      @node.CstNode::expr_try(loc~, source_span~, entries~)
+    },
+    children,
+  )
+}
+
+///|
+fn parse_try_operator_expr(state : ParserState) -> CstNode {
+  let children : Array[(String?, CstNode)] = []
+  if state.consume_any() is Some(kw) {
+    push_child(children, Some("kw"), kw)
+  }
+  let reports_before_body = state.reports.length()
+  let stops = [TokenKind::TK_CATCH, TK_NORAISE, TK_SEMI, TK_RBRACE, TK_EOF]
+  let body = match state.peek_significant() {
+    Some((tok, _, _)) if token_disallowed_in_try_body(tok) =>
+      parse_invalid_simple_expr(state, stops)
+    _ =>
+      parse_expr_pipe(
+        state,
+        { stop_kinds: stops, before_body: false, },
+        allow_arrow=false,
+      )
+  }
+  push_child(
+    children,
+    Some("body"),
+    state.required_expr_node(body, reports_before_body),
+  )
+  state.construct_from_children(
+    fn(loc, source_span, children) {
+      let kw = @construction.first_child_with_label_from(children, "kw").unwrap_or(
+        missing_at_end(loc~, source_span~),
+      )
+      let body = @construction.first_child_with_label_from(children, "body").unwrap_or(
+        missing_at_end(loc~, source_span~),
+      )
+      @node.CstNode::expr_try_operator(loc~, source_span~, kw~, body~)
     },
     children,
   )
@@ -261,7 +258,7 @@ fn parse_for_expr(state : ParserState) -> CstNode {
   match state.peek_nth_significant(1) {
     Some((SEMI(_) | LBRACE, _, _)) => parse_c_style_for_expr(state)
     Some((UNDERSCORE | IN, _, _)) => parse_foreach_expr(state)
-    Some((LIDENT(_) | EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       match state.peek_nth_significant(2) {
         Some((EQUAL, _, _)) => parse_c_style_for_expr(state)
         Some((COMMA | IN, _, _)) => parse_foreach_expr(state)
@@ -325,7 +322,7 @@ fn parse_invalid_for_header(state : ParserState, skip_binder : Bool) -> CstNode 
       let expected = if skip_binder {
         [TokenKind::TK_EQUAL, TK_COMMA, TK_IN]
       } else {
-        [TK_LIDENT, TK_EXTEND, TK_SEMI, TK_LBRACE]
+        [TK_LIDENT, TK_SEMI, TK_LBRACE]
       }
       state.report_expected_tokens_at(found, mk_loc(start, end), expected)
     }
@@ -394,7 +391,6 @@ fn parse_foreach_pattern(state : ParserState) -> CstNode {
           Some((found, start, end)) =>
             state.report_expected_tokens_at(found, mk_loc(start, end), [
               TK_LIDENT,
-              TK_EXTEND,
               TK_SEMI,
               TK_LBRACE,
             ])
@@ -446,7 +442,6 @@ fn parse_foreach_pattern(state : ParserState) -> CstNode {
       TK_STRING,
       TK_UNDERSCORE,
       TK_LIDENT,
-      TK_EXTEND,
       TK_PACKAGE_NAME,
       TK_UIDENT,
       TK_AMPER,
@@ -481,8 +476,71 @@ fn parse_foreach_pattern(state : ParserState) -> CstNode {
 ///|
 fn parse_foreach_iter_expr(state : ParserState) -> CstNode {
   let reports_before_expr = state.reports.length()
-  let expr = parse_expr_before_body(state, foreach_iter_expr_stops())
+  let expr = parse_for_infix_expr(
+    state,
+    foreach_iter_expr_stops(),
+    recover_at_body=false,
+  )
   state.required_expr_node(expr, reports_before_expr)
+}
+
+///|
+fn for_infix_expr_stops(stops : Array[TokenKind]) -> Array[TokenKind] {
+  // Expression-only starts must not be consumed as infix operands. Nested
+  // parentheses and function bodies establish their own expression boundaries.
+  [
+    TK_FAT_ARROW,
+    TK_IF,
+    TK_MATCH,
+    TK_WHILE,
+    TK_FOR,
+    TK_TRY,
+    TK_TRY_EXCLAMATION,
+    TK_LEXMATCH,
+    TK_LEXSCAN,
+    TK_FORALL,
+    TK_EXISTS,
+    TK_POST_LABEL,
+    TK_POST_LABEL_TRANSPARENT,
+    TK_LET,
+    TK_LETREC,
+    TK_GUARD,
+    TK_GUARD_EXCLAMATION,
+    TK_DEFER,
+    TK_ERRDEFER,
+    TK_RAISE,
+    TK_BREAK,
+    TK_CONTINUE,
+    TK_RETURN,
+    TK_PROOF_ASSERT,
+    TK_PROOF_LET,
+    TK_ELLIPSIS,
+    ..stops,
+  ]
+}
+
+///|
+fn parse_for_infix_expr(
+  state : ParserState,
+  stop_kinds : Array[TokenKind],
+  recover_at_body~ : Bool = true,
+) -> CstNode {
+  discard_expr_trivia(state)
+  let infix_stops = for_infix_expr_stops(stop_kinds)
+  match state.peek() {
+    Some((tok, _, _)) if kind_in(tok.kind(), infix_stops) &&
+      !kind_in(tok.kind(), stop_kinds) =>
+      parse_invalid_simple_expr(
+        state,
+        if recover_at_body {
+          [TK_LBRACE, ..stop_kinds]
+        } else {
+          stop_kinds
+        },
+      )
+    _ =>
+      parse_expr_infix(state, { stop_kinds: infix_stops, before_body: true, })
+  }
 }
 
 ///|
@@ -494,6 +552,7 @@ fn foreach_iter_expr_stops() -> Array[TokenKind] {
 fn parse_foreach_expr(state : ParserState) -> CstNode {
   let reports_before_header = state.reports.length()
   let children : Array[(String?, CstNode)] = []
+  let mut iterator_failed = false
   if state.consume_any() is Some(kw) {
     push_child(children, Some("kw"), kw)
   } else {
@@ -510,29 +569,42 @@ fn parse_foreach_expr(state : ParserState) -> CstNode {
       ()
     }
     let expr = parse_foreach_iter_expr(state)
+    iterator_failed = expr.kind is Expr_MissingExpr
     if !expr.children.is_empty() {
       push_child(children, Some("expr"), expr)
     }
   }
   if state.current_is(TK_SEMI) {
     consume_for_header_separator(state, children)
-    push_child(children, Some("init"), parse_for_binding_list(state))
+    if !iterator_failed {
+      push_child(children, Some("init"), parse_for_binding_list(state))
+    }
     if state.current_is(TK_SEMI) {
       consume_for_header_separator(state, children)
-      push_child(children, Some("continue"), parse_for_binding_list(state))
-      if state.current_is(TK_SEMI) || state.current_is(TK_NEWLINE) {
-        state.report_expected_tokens([TK_COMMA, TK_LBRACE])
+      if !iterator_failed {
+        push_child(children, Some("continue"), parse_for_binding_list(state))
+        if state.current_is(TK_SEMI) || state.current_is(TK_NEWLINE) {
+          state.report_expected_tokens([TK_COMMA, TK_LBRACE])
+        }
       }
     }
   }
-  if state.current_is(TK_LBRACE) {
+  // A failed iterator is already synchronizing with the enclosing statement
+  // list; leave a following brace to that owner rather than parsing a body.
+  if !iterator_failed && state.current_is(TK_LBRACE) {
     push_child(children, Some("body"), parse_block_expr(state))
   }
   if !children.iter().any(entry => entry.0 is Some("body")) {
     if state.reports.length() == reports_before_header {
       state.report_expected_tokens([TK_LBRACE])
     }
-    let _ = preserve_decl_after_missing_body(state)
+    let preserve_decl = preserve_decl_after_missing_body(state)
+    if !iterator_failed && !preserve_decl {
+      // Match the enclosing statement boundary when the required body is
+      // absent. In particular, a catch clause cannot become a foreach suffix.
+      let scan = state.recover_until([TK_SEMI, TK_RBRACE])
+      push_recovered_errors(children, scan.skipped)
+    }
     push_child(children, Some("body"), state.missing_expr_node())
   }
   if state.consume_trivia_before(children, [TK_NOBREAK]) {
@@ -595,12 +667,15 @@ fn invalid_for_binding_series_has_underscore(state : ParserState) -> Bool {
 }
 
 ///|
-fn parse_for_binding(state : ParserState) -> CstNode {
+fn parse_for_binding(
+  state : ParserState,
+  infix_only~ : Bool = false,
+) -> CstNode {
   let children : Array[(String?, CstNode)] = []
   let mut invalid_name = false
   let mut recover_invalid_statement_series = false
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -621,10 +696,7 @@ fn parse_for_binding(state : ParserState) -> CstNode {
       invalid_name = true
       recover_invalid_statement_series = found is LET &&
         invalid_for_binding_series_has_underscore(state)
-      state.report_expected_tokens_at(found, mk_loc(start, end), [
-        TK_LIDENT,
-        TK_EXTEND,
-      ])
+      state.report_expected_tokens_at(found, mk_loc(start, end), [TK_LIDENT])
       push_child(
         children,
         Some("name"),
@@ -644,7 +716,6 @@ fn parse_for_binding(state : ParserState) -> CstNode {
           Some((UNDERSCORE, start, end)) => {
             state.report_expected_tokens_at(UNDERSCORE, mk_loc(start, end), [
               TK_LIDENT,
-              TK_EXTEND,
             ])
             if state.consume_any() is Some(bad) {
               push_child(children, Some("error"), bad)
@@ -811,7 +882,11 @@ fn parse_for_binding(state : ParserState) -> CstNode {
     )
   }
   let reports_before_expr = state.reports.length()
-  let expr = parse_expr_before_body(state, for_clause_stops())
+  let expr = if infix_only {
+    parse_for_infix_expr(state, for_clause_stops())
+  } else {
+    parse_expr_before_body(state, for_clause_stops())
+  }
   let expr = state.required_expr_node(expr, reports_before_expr)
   if !expr.children.is_empty() {
     push_child(children, Some("expr"), expr)
@@ -838,7 +913,10 @@ fn parse_for_binding(state : ParserState) -> CstNode {
 }
 
 ///|
-fn parse_for_binding_list(state : ParserState) -> CstNode {
+fn parse_for_binding_list(
+  state : ParserState,
+  infix_only~ : Bool = false,
+) -> CstNode {
   let children : Array[(String?, CstNode)] = []
   push_children(children, state.consume_trivia())
   let mut done = false
@@ -854,7 +932,12 @@ fn parse_for_binding_list(state : ParserState) -> CstNode {
           done = true
         }
       Some(_) => {
-        push_child(children, Some("item"), parse_for_binding(state))
+        let reports_before_item = state.reports.length()
+        push_child(
+          children,
+          Some("item"),
+          parse_for_binding(state, infix_only~),
+        )
         push_children(children, state.consume_trivia())
         if state.current_is(TK_COMMA) {
           if state.consume_any() is Some(sep) {
@@ -864,7 +947,15 @@ fn parse_for_binding_list(state : ParserState) -> CstNode {
           }
         } else if !state.current_in(for_header_stops()) &&
           !(state.peek() is None) {
-          state.report_expected_tokens([TK_COMMA, TK_SEMI, TK_LBRACE])
+          if !infix_only || state.reports.length() == reports_before_item {
+            state.report_expected_tokens(
+              if infix_only {
+                [TK_COMMA, TK_LBRACE]
+              } else {
+                [TK_COMMA, TK_SEMI, TK_LBRACE]
+              },
+            )
+          }
           let scan = state.recover_until([TK_COMMA, ..for_header_stops()])
           push_recovered_errors(children, scan.skipped)
           if state.current_is(TK_COMMA) {
@@ -929,7 +1020,6 @@ fn token_can_start_for_condition(tok : Token) -> Bool {
     | ASYNC
     | FN
     | LIDENT(_)
-    | EXTEND
     | UIDENT(_)
     | LPAREN
     | LBRACKET
@@ -1036,8 +1126,14 @@ fn parse_c_style_for_expr(state : ParserState) -> CstNode {
       push_child(children, Some("body"), parse_block_expr(state))
     } else if state.current_is(TK_SEMI) || state.current_is(TK_NEWLINE) {
       consume_for_header_separator(state, children)
-      push_child(children, Some("continue"), parse_for_binding_list(state))
-      if state.current_is(TK_SEMI) {
+      let reports_before_continue = state.reports.length()
+      push_child(
+        children,
+        Some("continue"),
+        parse_for_binding_list(state, infix_only=true),
+      )
+      if state.current_is(TK_SEMI) &&
+        state.reports.length() == reports_before_continue {
         state.report_expected_tokens([TK_COMMA, TK_LBRACE])
       }
       if state.current_is(TK_LBRACE) {
@@ -1086,6 +1182,7 @@ fn parse_c_style_for_expr(state : ParserState) -> CstNode {
 
 ///|
 fn parse_where_clause(state : ParserState) -> CstNode {
+  let reports_before_clause = state.reports.length()
   let children : Array[(String?, CstNode)] = []
   if state.consume_any() is Some(kw) {
     push_child(children, Some("kw"), kw)
@@ -1109,6 +1206,31 @@ fn parse_where_clause(state : ParserState) -> CstNode {
         sep_kind=TK_COMMA,
       ),
     )
+  } else {
+    let open = state.missing_token_node(TK_LBRACE)
+    let close = state.missing_token_node_silent(TK_RBRACE)
+    let body = state.construct_from_children(
+      fn(loc, source_span, children) {
+        let entries = list_children(children)
+        @node.CstNode::list_where_field_list(loc~, source_span~, entries~)
+      },
+      [(Some("open"), open), (Some("close"), close)],
+    )
+    push_child(children, Some("body"), body)
+  }
+  // Report removed field spellings only after the clause's syntax is complete.
+  if state.reports.length() == reports_before_clause {
+    if @construction.first_child_with_label_from(children, "body") is Some(body) {
+      for field in body.children_with_label("item") {
+        if field.first_child_with_label("name") is Some(name) &&
+          name.string_payload() is Some("reasoning") {
+          state.report(
+            name.loc,
+            "The `reasoning` where field is no longer supported; use `proof_reasoning`.",
+          )
+        }
+      }
+    }
   }
   state.construct_from_children(
     fn(loc, source_span, children) {
@@ -1122,14 +1244,24 @@ fn parse_where_clause(state : ParserState) -> CstNode {
 ///|
 fn parse_where_field_item(state : ParserState) -> CstNode {
   let children : Array[(String?, CstNode)] = []
+  let reports_before_field = state.reports.length()
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) =>
+    Some((LIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
         ()
       }
-    _ => ()
+    Some((UIDENT(name), start, end)) => {
+      state.report(
+        mk_loc(start, end),
+        "Unexpected uppercase identifier \{name}, expected lowercase identifier in where field.",
+      )
+      if state.consume_any() is Some(name) {
+        push_child(children, Some("name"), name)
+      }
+    }
+    _ => push_child(children, Some("name"), state.missing_token_node(TK_LIDENT))
   }
   push_children(children, state.consume_trivia())
   if state.current_is(TK_COLON) {
@@ -1138,11 +1270,20 @@ fn parse_where_field_item(state : ParserState) -> CstNode {
     } else {
       ()
     }
+  } else {
+    let colon = if state.reports.length() == reports_before_field {
+      state.missing_token_node(TK_COLON)
+    } else {
+      state.missing_token_node_silent(TK_COLON)
+    }
+    push_child(children, Some("op"), colon)
   }
   let expr = parse_expr_until(state, [TK_COMMA, TK_RBRACE, TK_EOF])
-  if !expr.children.is_empty() {
-    push_child(children, Some("expr"), expr)
-  }
+  push_child(
+    children,
+    Some("expr"),
+    state.required_expr_node(expr, reports_before_field),
+  )
   state.construct_from_children(
     fn(loc, source_span, children) {
       push_structured_name(

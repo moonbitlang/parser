@@ -5,28 +5,58 @@ let dummy_loc : @basic.Location = {
 }
 
 ///|
-test "attribute payload accepts extend soft keyword" {
+test "attribute payload rejects extend identifiers and retains raw text" {
+  for
+    payload in [
+      "(extend)", "(extend=true)", "(extend(value))", "(extend.field)",
+    ] {
+    let lex = @lexer.tokens_from_string(payload, comment=false)
+    assert_eq(lex.errors.length(), 0)
+    let tokens = lex.tokens.filter(t => !(t.0 is NEWLINE))
+    let accepted = try {
+      ignore(@attribute.payloads(tokens, initial_pos=dummy_loc.start))
+      true
+    } catch {
+      _ => false
+    }
+    assert_false(accepted, msg=payload)
+    let attr = @attribute.Attribute::new(
+      loc=dummy_loc,
+      ("check", None, payload),
+    )
+    assert_eq(attr.raw, "#check" + payload)
+    assert_true(attr.parsed is None, msg=payload)
+    let ordinary = @attribute.Attribute::new(
+      loc=dummy_loc,
+      ("check", None, payload.replace(old="extend", new="value")),
+    )
+    assert_true(ordinary.parsed is Some(_), msg=payload)
+  }
+}
+
+///|
+test "attribute payload accepts ordinary identifiers" {
   let pos = dummy_loc.start
   let tokens : Array[(@tokens.Token, @basic.Position, @basic.Position)] = [
     (LPAREN, pos, pos),
-    (EXTEND, pos, pos),
+    (LIDENT("value"), pos, pos),
     (COMMA, pos, pos),
-    (EXTEND, pos, pos),
+    (LIDENT("value"), pos, pos),
     (EQUAL, pos, pos),
     (TRUE, pos, pos),
     (COMMA, pos, pos),
-    (EXTEND, pos, pos),
+    (LIDENT("value"), pos, pos),
     (LPAREN, pos, pos),
-    (EXTEND, pos, pos),
+    (LIDENT("value"), pos, pos),
     (RPAREN, pos, pos),
     (COMMA, pos, pos),
-    (EXTEND, pos, pos),
+    (LIDENT("value"), pos, pos),
     (DOT_LIDENT("field"), pos, pos),
     (RPAREN, pos, pos),
     (EOF, pos, pos),
   ]
   try @attribute.payloads(tokens, initial_pos=pos) catch {
-    _ => fail("expected extend soft keyword in attribute payload to parse")
+    _ => fail("expected ordinary identifiers in attribute payload to parse")
   } noraise {
     props =>
       debug_inspect(
@@ -34,10 +64,10 @@ test "attribute payload accepts extend soft keyword" {
         content=(
           #|<List:
           #|  [
-          #|    Expr(Ident(extend)),
-          #|    Labeled("extend", Bool(true)),
-          #|    Expr(Apply(extend, <List: [Expr(Ident(extend))]>)),
-          #|    Expr(Ident(extend.field)),
+          #|    Expr(Ident(value)),
+          #|    Labeled("value", Bool(true)),
+          #|    Expr(Apply(value, <List: [Expr(Ident(value))]>)),
+          #|    Expr(Ident(value.field)),
           #|  ]>
         ),
       )

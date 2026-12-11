@@ -2,7 +2,9 @@ import {
   "moonbitlang/lexer/basic",
 }
 
-warnings = "-unused_constructor"
+// MoonYacc 0.7.27 emits deprecated Compare aliases; remove after upgrading.
+
+warnings = "-unused_constructor-deprecated"
 
 formatter(ignore: [ "tokens.mbt" ])
 

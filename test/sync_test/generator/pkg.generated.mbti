@@ -4,7 +4,7 @@ package "moonbitlang/parser/test/sync_test/generator"
 // Values
 pub fn gen_test_for_lexer(String) -> String
 
-pub fn gen_test_for_parser(String) -> String
+pub fn gen_test_for_parser(String, rejected~ : Bool, syntax_only~ : Bool) -> String
 
 // Errors
 

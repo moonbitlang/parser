@@ -184,7 +184,7 @@ fn parse_lexscan_case_block(state : ParserState) -> CstNode {
 fn parse_lexscan_case_pattern(state : ParserState) -> CstNode {
   let stops = [TokenKind::TK_FAT_ARROW, TK_SEMI, TK_RBRACE, TK_EOF]
   match state.peek() {
-    Some((UNDERSCORE, _, _)) | Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((UNDERSCORE, _, _)) | Some((LIDENT(_), _, _)) =>
       parse_pattern_until(state, stops)
     _ => parse_regex_as_pattern(state, stops)
   }

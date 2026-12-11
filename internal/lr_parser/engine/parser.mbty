@@ -5,8 +5,8 @@
 %position<Position>
 %derive<Debug> ParseError
 
-%start structure
-%start expression
+%start raw_structure
+%start raw_expression
 
 %token<CharLiteral> CHAR
 %token<String> INT
@@ -58,7 +58,7 @@
 %token ASYNC "async"
 %token EQUAL "="
 %token EQ_TILDE "=~"
-%token LPAREN "("
+%token<ReductionContext> LPAREN "("
 %token RPAREN ")"
 %token COMMA ","
 %token MINUS "-"
@@ -68,7 +68,7 @@
 %token<String> DOT_UIDENT
 %token<Int> DOT_INT
 %token DOT_LPAREN ".("
-%token COLONCOLON "::"
+%token<ReductionContext> COLONCOLON "::"
 %token COLON ":"
 %token<Bool> SEMI
 %token LBRACKET "["
@@ -87,7 +87,7 @@
 %token BARBAR "||"
 %token<String> PACKAGE_NAME
 %token AS "as"
-%token PIPE "|>"
+%token<ReductionContext> PIPE "|>"
 %token PIPE_LEFT "<|"
 %token LT_PLUS "<+"
 %token LT_QUESTION "<?"
@@ -130,12 +130,12 @@
 %token IMPLIES "→"
 %token LETREC "letrec"
 %token ENUMVIEW "enumview"
-%token EXTENUM "extenum"
+%token<ReductionContext> EXTENUM "extenum"
 %token DECLARE         "declare"
 %token NORAISE "noraise"
 %token NOCANCEL "nocancel"
 %token NOBREAK         "nobreak"
-%token WHERE           "where"
+%token<ReductionContext> WHERE           "where"
 %token TRY_QUESTION    "try?"
 %token TRY_EXCLAMATION "try!"
 %token LEXMATCH        "lexmatch"
@@ -332,7 +332,6 @@ optional_type_parameters_no_constraints -> List[TypeDeclBinder]
 
 %inline lident_string -> String
   : LIDENT { $1 }
-  | "extend" { "extend" }
   ;
 
 luident -> String
@@ -342,6 +341,7 @@ luident -> String
 
 fun_binder -> (TypeName?, Binder)
   : type_name "::" luident {
+    $2.reject_removed_operator_method(@tokens.LIDENT($3), $3, $loc($3))
     let binder = Binder::{ name: $3, loc: mk_loc($loc($3)) }
     (Some($1), binder)
   }
@@ -429,7 +429,7 @@ impl_body -> DeclBody
   | "=" STRING { DeclStubs(Embedded(language = None, code = CodeString($2))) }
   ;
 
-expression -> Expr
+raw_expression -> Expr
   : expr EOF { $1 }
   ;
 
@@ -438,7 +438,7 @@ val_header -> (List[Attribute], Bool, Bool, Visibility, Binder, Type?, Position)
   | attributes is_declare visibility "const" UIDENT opt_annot { ($1, true, $2, $3, { name : $5, loc : mk_loc($loc($5)) }, $6, $symbolstartpos) }
   ;
 
-structure -> List[Impl]
+raw_structure -> List[Impl]
   : list_semis(structure_item) EOF { $1 }
   ;
 
@@ -451,7 +451,7 @@ structure_item -> Impl
       doc=DocString::empty(),
     )
   }
-  | type_header deriving_directive_list {
+  | type_header {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     TopTypeDef(
       {
@@ -461,14 +461,13 @@ structure_item -> Impl
         components: Abstract,
         type_vis,
         doc : DocString::empty(),
-        deriving: $2,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | suberror_header deriving_directive_list {
+  | suberror_header {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, start) = $1
     let exception_decl : ExceptionDecl = NoPayload
     TopTypeDef(
@@ -479,7 +478,6 @@ structure_item -> Impl
         components: Error(exception_decl),
         type_vis,
         doc : DocString::empty(),
-        deriving: $2,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
@@ -487,7 +485,7 @@ structure_item -> Impl
     )
 
   }
-  | suberror_header "{" list_semis(enum_constructor) "}" deriving_directive_list {
+  | suberror_header "{" list_semis(enum_constructor) "}" {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, start) = $1
     let exception_decl : ExceptionDecl = EnumPayload($3)
     TopTypeDef(
@@ -498,14 +496,13 @@ structure_item -> Impl
         components: Error(exception_decl),
         type_vis,
         doc : DocString::empty(),
-        deriving: $5,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | struct_header "{" record_decl_body "}" deriving_directive_list {
+  | struct_header "{" record_decl_body "}" {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     let (fields, constr_decl) = $3
     TopTypeDef(
@@ -516,14 +513,13 @@ structure_item -> Impl
         components: Record(fields~, constr_decl~),
         type_vis,
         doc : DocString::empty(),
-        deriving: $5,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | struct_header "(" non_empty_list_commas(type_) ")" deriving_directive_list {
+  | struct_header "(" non_empty_list_commas(type_) ")" {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     TopTypeDef(
       {
@@ -533,14 +529,13 @@ structure_item -> Impl
         components: TupleStruct($3),
         type_vis,
         doc : DocString::empty(),
-        deriving: $5,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | enum_header "{" list_semis(enum_constructor) "}" deriving_directive_list {
+  | enum_header "{" list_semis(enum_constructor) "}" {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     TopTypeDef(
       {
@@ -550,47 +545,34 @@ structure_item -> Impl
         components: Variant($3),
         type_vis,
         doc : DocString::empty(),
-        deriving: $5,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
       }
     )
   }
-  | attributes is_declare visibility "extenum" UIDENT optional_type_parameters_no_constraints "{" list_semis(enum_constructor) "}" deriving_directive_list {
-    let tycon_loc = mk_loc($loc($5))
-    TopTypeDef(
-      {
-        tycon : $5,
-        tycon_loc,
-        params : $6,
-        components : ExtensibleEnum(Some($8)),
-        type_vis : $3,
-        doc : DocString::empty(),
-        deriving : $10,
-        loc : mk_loc($sloc),
-        attrs : $1,
-        is_declare : $2
-      }
-    )
-  }
-  | attributes is_declare visibility "extenum" UIDENT optional_type_parameters_no_constraints deriving_directive_list {
+  | attributes is_declare visibility "extenum" UIDENT optional_type_parameters_no_constraints {
+    match $3 {
+      Default => $4.reject(@tokens.UIDENT($5), $loc($5), [])
+      Priv(loc~) => $4.reject(@tokens.PRIV, (loc.start, loc.end), [])
+      Pub(attr=Some("all"), loc~) => $4.reject(@tokens.PUB, (loc.start, loc.end), [])
+      _ => ()
+    }
     TopTypeDef(
       {
         tycon: $5,
         tycon_loc: mk_loc($loc($5)),
         params: $6,
-        components: ExtensibleEnum(None),
+        components: ExtensibleEnum,
         type_vis: $3,
         doc: DocString::empty(),
-        deriving: $7,
         loc: mk_loc($sloc),
         attrs: $1,
         is_declare: $2,
       }
     )
   }
-  | attributes is_declare visibility "extenum" extenum_extension_target "+=" "{" list_semis(enum_constructor) "}" deriving_directive_list {
+  | attributes is_declare visibility "extenum" extenum_extension_target "+=" "{" list_semis(enum_constructor) "}" {
     let (tycon, tycon_loc, params, target) = $5
     TopTypeDef(
       {
@@ -600,7 +582,6 @@ structure_item -> Impl
         components : ExtendEnum(target~, constructors = $8),
         type_vis : $3,
         doc : DocString::empty(),
-        deriving : $10,
         loc : mk_loc($sloc),
         attrs : $1,
         is_declare : $2
@@ -721,7 +702,7 @@ structure_item -> Impl
       }
     )
   }
-  | type_header "=" type_ deriving_directive_list {
+  | type_header "=" type_ {
     let (attrs, type_vis, is_declare, tycon, tycon_loc, params, start) = $1
     TopTypeDef(
       {
@@ -731,7 +712,6 @@ structure_item -> Impl
         components: Alias($3),
         type_vis,
         doc : DocString::empty(),
-        deriving: $4,
         loc : mk_loc((start, $endpos)),
         attrs,
         is_declare
@@ -1023,45 +1003,12 @@ using_binder -> (AliasTarget, UsingKind):
     }
     ({ binder, target : None }, Value)
   }
-  | lident_string "as" lident_string {
-    let binder = Binder::{
-      name : $3,
-      loc : mk_loc($loc($3))
-    }
-    let target = Label::{
-      name : $1,
-      loc : mk_loc($loc($1))
-    }
-    ({ binder, target : Some(target) }, Value)
-  }
-  | UIDENT "as" UIDENT {
-    let binder = Binder::{
-      name : $3,
-      loc : mk_loc($loc($3))
-    }
-    let target = Label::{
-      name : $1,
-      loc : mk_loc($loc($1))
-    }
-    ({ binder, target : Some(target) }, Value)
-  }
   | "type" UIDENT {
     let binder = Binder::{
       name : $2,
       loc : mk_loc($loc($2))
     }
     ({ binder, target : None }, Type)
-  }
-  | "type" UIDENT "as" UIDENT {
-    let binder = Binder::{
-      name : $4,
-      loc : mk_loc($loc($4))
-    }
-    let target = Label::{
-      name : $2,
-      loc : mk_loc($loc($2))
-    }
-    ({ binder, target : Some(target) }, Type)
   }
   | "trait" UIDENT {
     let binder = Binder::{
@@ -1070,27 +1017,6 @@ using_binder -> (AliasTarget, UsingKind):
     }
     ({ binder, target : None }, Trait)
   }
-  | "trait" UIDENT "as" UIDENT {
-    let binder = Binder::{
-      name : $4,
-      loc : mk_loc($loc($4))
-    }
-    let target = Label::{
-      name : $2,
-      loc : mk_loc($loc($2))
-    }
-    ({ binder, target : Some(target) }, Trait)
-  }
-
-deriving_directive -> DerivingDirective
-  : type_name { { type_name: $1, args: List([]), loc: mk_loc($sloc) } }
-  | type_name "(" list_commas(argument) ")" { { type_name: $1, args: $3, loc: mk_loc($sloc) } }
-  ;
-
-deriving_directive_list -> List[DerivingDirective]
-  :  { List([]) }
-  | "derive" "(" list_commas(deriving_directive) ")" { $3 }
-  ;
 
 trait_method_fn_header -> List[TypeVarBinder]
   : { List([]) }
@@ -1171,19 +1097,23 @@ and_func -> (Binder, Type?, Func)
   ;
 
 statement -> Statement
+  : attributes unattributed_statement { $2.with_attrs($1) }
+  ;
+
+unattributed_statement -> Statement
   : "let" pattern opt_annot "=" expr {
     let pat = match $3 {
       None => $2
       Some(ty) => Constraint(pat = $2, ty~, loc = $2.loc().merge(ty.loc()))
     }
-    StmtLet(pat~, expr = $5, loc = mk_loc($sloc))
+    StmtLet(pat~, expr = $5, loc = mk_loc($sloc), attrs=List([]))
   }
   | "letrec" binder opt_annot "=" letand_func list(and_func) {
     let bindings = $6.prepend(($2, $3, $5))
-    StmtLetand(bindings~, loc = mk_loc($sloc))
+    StmtLetand(bindings~, loc = mk_loc($sloc), attrs=List([]))
   }
   | "let" "mut" binder opt_annot "=" expr {
-    StmtLetmut(binder = $3, ty_opt = $4, expr = $6, loc = mk_loc($sloc))
+    StmtLetmut(binder = $3, ty_opt = $4, expr = $6, loc = mk_loc($sloc), attrs=List([]))
   }
   | is_async "fn" binder parameters func_return_type block_expr {
     let (return_type, error_type, nocancel_) = $5
@@ -1198,11 +1128,11 @@ statement -> Statement
       is_async : $1,
       loc : mk_loc($sloc)
     }
-    StmtFunc(binder = $3, func~, loc = mk_loc($sloc))
+    StmtFunc(binder = $3, func~, loc = mk_loc($sloc), attrs=List([]))
   }
   | guard_statement { $1 }
-  | "defer" pipe_expr { StmtDefer(expr = $2, loc = mk_loc($sloc)) }
-  | "errdefer" pipe_expr { StmtErrdefer(expr = $2, loc = mk_loc($sloc)) }
+  | "defer" pipe_expr { StmtDefer(expr = $2, loc = mk_loc($sloc), attrs=List([])) }
+  | "errdefer" pipe_expr { StmtErrdefer(expr = $2, loc = mk_loc($sloc), attrs=List([])) }
   | "proof_assert" quantifier_expr {
     StmtExpr(ProofAssert(expr = $2, loc = mk_loc($sloc)))
   }
@@ -1228,6 +1158,7 @@ guard_statement -> Statement
       exclamation = $1,
       guard_loc = mk_loc($loc($1)),
       loc = mk_loc($sloc),
+      attrs=List([]),
     )
   }
   | guard_keyword infix_expr "else" block_expr {
@@ -1237,6 +1168,7 @@ guard_statement -> Statement
       exclamation = $1,
       guard_loc = mk_loc($loc($1)),
       loc = mk_loc($sloc),
+      attrs=List([]),
     )
   }
   ;
@@ -1278,20 +1210,6 @@ template_rhs -> Expr
   }
   | non_empty_list(multiline_string) {
     MultilineString(elems = $1, loc = mk_loc($sloc))
-  }
-  | "{" list_commas(template_object_elem) "}" {
-    Map(elems = $2, loc = mk_loc($sloc))
-  }
-  ;
-
-template_object_elem -> MapExprElem
-  : STRING ":" expr {
-    {
-      key: String($1),
-      expr: $3,
-      key_loc: mk_loc($loc($1)),
-      loc: mk_loc($sloc)
-    }
   }
   ;
 
@@ -1397,7 +1315,7 @@ try_expr -> Expr
     )
   }
   | "try!" pipe_expr {
-    TryOperator(body = $2, kind = Exclamation, try_loc = mk_loc($loc($1)), loc = mk_loc($sloc))
+    TryOperator(body = $2, try_loc = mk_loc($loc($1)), loc = mk_loc($sloc))
   }
   ;
 
@@ -1513,12 +1431,18 @@ optional_nobreak -> Expr?
 
 optional_where_clause -> WhereClause?
   : "where" "{" list_commas(labeled_expr) "}" {
+    for field in $3 {
+      if field.label.name == "reasoning" {
+        let loc = field.label.loc
+        $1.reject(@tokens.LIDENT("reasoning"), (loc.start, loc.end), [])
+      }
+    }
     Some({ fields : $3, loc : mk_loc($sloc) })
   }
   | { None }
 
 for_expr -> Expr
-  : loop_label_colon "for" for_binders SEMI option(infix_expr) SEMI list_commas_no_trailing(separated_pair(binder, "=", expr)) block_expr optional_nobreak optional_where_clause {
+  : loop_label_colon "for" for_binders SEMI option(infix_expr) SEMI list_commas_no_trailing(separated_pair(binder, "=", infix_expr)) block_expr optional_nobreak optional_where_clause {
     For(
       binders = $3,
       condition = $5,
@@ -1557,7 +1481,7 @@ for_expr -> Expr
   ;
 
 foreach_expr -> Expr
-  : loop_label_colon "for" non_empty_list_commas(pattern) "in" expr foreach_optional_loop_vars block_expr optional_nobreak optional_where_clause {
+  : loop_label_colon "for" non_empty_list_commas(pattern) "in" infix_expr foreach_optional_loop_vars block_expr optional_nobreak optional_where_clause {
     let (init, continue_block) = $6
     ForEach(
       patterns = $3,
@@ -1709,11 +1633,20 @@ backward_pipeline_rhs -> Expr
   }
   ;
 
+forward_pipeline_link -> Expr
+  : "|>" forward_pipeline_atom {
+    if removed_pipe_function($2) {
+      $1.reject(@tokens.PIPE, $loc($1), [])
+    }
+    $2
+  }
+  ;
+
 pipe_expr -> Expr
   : infix_expr "<|" backward_pipeline_rhs {
     RevPipe(lhs = $1, rhs = $3, loc = mk_loc($sloc))
   }
-  | infix_expr non_empty_list(preceded("|>", forward_pipeline_atom)) {
+  | infix_expr non_empty_list(forward_pipeline_link) {
     let mut result = $1
     for rhs in $2 {
       let loc = result.loc().merge(rhs.loc())
@@ -1760,11 +1693,9 @@ postfix_expr -> Expr
     RegexMatch(expr = $1, pat~, bindings~, loc = mk_loc($sloc))
   }
   | range_expr "<+" template_rhs {
-    TemplateWriting(expr = $1, template = $3, is_conditional = false, loc = mk_loc($sloc))
+    TemplateWriting(expr = $1, template = $3, loc = mk_loc($sloc))
   }
-  | range_expr "<?" template_rhs {
-    TemplateWriting(expr = $1, template = $3, is_conditional = true, loc = mk_loc($sloc))
-  }
+
   | range_expr { $1 }
   ;
 
@@ -1984,6 +1915,17 @@ anony_fn -> Func
   }
   ;
 
+dot_apply_header -> (Expr, Label, Bool)
+  : simple_expr DOT_LIDENT "(" {
+    $3.reject_removed_operator_method(@tokens.DOT_LIDENT($2), $2, $loc($2))
+    ($1, { name: $2, loc: mk_loc($loc($2)) }, false)
+  }
+  | simple_expr ".." lident_string "(" {
+    $4.reject_removed_operator_method(@tokens.LIDENT($3), $3, $loc($3))
+    ($1, { name: $3, loc: mk_loc($loc($3)) }, true)
+  }
+  ;
+
 simple_expr -> Expr
   : "{" record_defn "}" {
     let (fs, trailing) = $2
@@ -2041,23 +1983,13 @@ simple_expr -> Expr
       loc = mk_loc($sloc)
     )
   }
-  | simple_expr DOT_LIDENT "(" list_commas(argument) ")" {
-    let method_name = Label::{ name: $2, loc: mk_loc($loc($2)) }
+  | dot_apply_header list_commas(argument) ")" {
+    let (self_, method_name, return_self) = $1
     DotApply(
-      self = $1,
+      self = self_,
       method_name~,
-      args = $4,
-      return_self = false,
-      loc = mk_loc($sloc)
-    )
-  }
-  | simple_expr ".." lident_string "(" list_commas(argument) ")" {
-    let method_name = Label::{ name: $3, loc: mk_loc($loc($3)) }
-    DotApply(
-      self = $1,
-      method_name~,
-      args = $5,
-      return_self = true,
+      args = $2,
+      return_self~,
       loc = mk_loc($sloc)
     )
   }
@@ -2065,6 +1997,7 @@ simple_expr -> Expr
     Field(record = $1, accessor = $2, loc = mk_loc($sloc))
   }
   | type_name "::" lident_string {
+    $2.reject_removed_operator_method(@tokens.LIDENT($3), $3, $loc($3))
     let method_name = Label::{ name: $3, loc: mk_loc($loc($3)) }
     Method(type_name = $1, method_name~, loc = mk_loc($sloc))
   }
@@ -2356,7 +2289,6 @@ array_sub_pattern -> ArrayPattern
 dotdot_binder -> DotDotBinder
   : ".." binder { Binder($2) }
   | ".." "_" { Underscore }
-  | ".." "as" binder { BinderAs($3) }
   | ".." { NoBinder }
   ;
 

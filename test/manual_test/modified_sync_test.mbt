@@ -1,5 +1,8 @@
 ///|
-fn run_modified_sync_lexer_test(t : @test.Test) -> Unit raise Error {
+fn run_modified_sync_lexer_test(
+  t : @test.Test,
+  removed_escapes~ : Bool = false,
+) -> Unit raise Error {
   let name = match t.name() {
     ['l', 'e', 'x', 'i', 'n', 'g', ' ', .. rest] => rest
     otherwise => fail("wrong test label: \{otherwise}")
@@ -16,7 +19,18 @@ fn run_modified_sync_lexer_test(t : @test.Test) -> Unit raise Error {
       _ => true
     }
   })
-  if !errors.is_empty() {
+  if removed_escapes {
+    assert_eq(errors.length(), 4)
+    for i, escape in ["\\x41", "\\x42", "\\x43", "\\x22"] {
+      let (start, end, error) = errors[i]
+      guard error is RemovedLiteralEscape(literal="String", escape=actual) else {
+        fail("expected a removed String escape in \{name}")
+      }
+      assert_eq(actual, escape)
+      assert_eq(start.lnum, if i < 3 { 346 } else { 649 })
+      assert_eq(end.cnum - start.cnum, escape.length())
+    }
+  } else if !errors.is_empty() {
     let errors = errors.map(triple => {
       (triple.0, triple.1, Show::to_string(triple.2))
     })
@@ -89,5 +103,5 @@ test "lexing pipeline_test_lexmatch_first_modified" (t : @test.Test) {
 
 ///|
 test "lexing pipeline_test_match_using_regex_modified" (t : @test.Test) {
-  run_modified_sync_lexer_test(t)
+  run_modified_sync_lexer_test(t, removed_escapes=true)
 }

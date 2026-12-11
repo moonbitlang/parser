@@ -99,7 +99,7 @@ pub extend Key with @moonbit-community/prettyprinter.Pretty::{pretty}
 ///|
 #deprecated
 #doc(hidden)
-pub extend Key with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Key with Compare::{lt, le, ge, compare, gt}
 
 ///|
 #deprecated

@@ -1,7 +1,7 @@
 ///|
 test "single semicolon for condition is accepted" {
   let source =
-    #|fn main(n : Int) {
+    #|fn count(n : Int) {
     #|  for i = 0; i < n {
     #|    ignore(i)
     #|  }

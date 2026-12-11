@@ -1,19 +1,35 @@
 ///|
-pub fn gen_test_for_parser(name : String) -> String {
+pub fn gen_test_for_parser(
+  name : String,
+  rejected~ : Bool,
+  syntax_only~ : Bool,
+) -> String {
+  let call = if rejected {
+    "deprecated_test(t)"
+  } else if syntax_only {
+    "syntax_only_test(t)"
+  } else {
+    "t.run()"
+  }
   (
     $|///|
     $|test "\{name}" (t : @test.Test) {
-    $|  t.run()
+    $|  \{call}
     $|}
   )
 }
 
 ///|
 pub fn gen_test_for_lexer(name : String) -> String {
+  gen_lexer_case(name, "lexer_test(t)")
+}
+
+///|
+fn gen_lexer_case(name : String, call : String) -> String {
   (
     $|///|
     $|test "lexing \{name}" (t : @test.Test) {
-    $|  lexer_test(t)
+    $|  \{call}
     $|}
   )
 }
@@ -39,11 +55,34 @@ enum Mode {
 ///|
 fn generate(mode~ : Mode) -> Unit {
   try {
+    let rejected = @fs.read_file_to_string(root + "/rejected-fixtures.txt")
+      .split("\n")
+      .to_array()
+    let syntax_only = @fs.read_file_to_string(
+        root + "/syntax-only-fixtures.txt",
+      )
+      .split("\n")
+      .to_array()
+    let lexer_rejected = @fs.read_file_to_string(
+        root + "/lexer-rejected-fixtures.txt",
+      )
+      .split("\n")
+      .to_array()
     let tests = match mode {
-      Parser =>
-        @fs.read_dir(snapshot_path).filter(name => {
+      Parser => {
+        let tests = @fs.read_dir(snapshot_path).filter(name => {
           !name.has_suffix(".tokens.json") && name.has_suffix(".json")
         })
+        // Both fixture lists may contain token-only sources without a successful
+        // upstream AST export. Include them in parser coverage too.
+        for stem in [..rejected, ..syntax_only] {
+          let name = stem.to_owned() + ".json"
+          if stem != "" && !tests.contains(name) {
+            tests.push(name)
+          }
+        }
+        tests
+      }
       Lexer =>
         @fs.read_dir(snapshot_path).filter(name => {
           name.has_suffix(".mbt.tokens.json") ||
@@ -67,9 +106,26 @@ fn generate(mode~ : Mode) -> Unit {
       ..write_string(
         match mode {
           Parser =>
-            gen_test_for_parser(name.split(".").head().unwrap().to_owned())
+            gen_test_for_parser(
+              name.split(".").head().unwrap().to_owned(),
+              rejected=rejected.contains(
+                name.split(".").head().unwrap().to_owned(),
+              ),
+              syntax_only=syntax_only.contains(
+                name.split(".").head().unwrap().to_owned(),
+              ),
+            )
           Lexer =>
-            gen_test_for_lexer(name.split(".").head().unwrap().to_owned())
+            if lexer_rejected.contains(
+                name.split(".").head().unwrap().to_owned(),
+              ) {
+              gen_lexer_case(
+                name.split(".").head().unwrap().to_owned(),
+                "lexer_rejected_test(t)",
+              )
+            } else {
+              gen_test_for_lexer(name.split(".").head().unwrap().to_owned())
+            }
         },
       )
       .write_string("\n\n")

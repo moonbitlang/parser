@@ -132,8 +132,7 @@ fn assert_corpus_locations(
 test "corpus locations include trait prefixes but not trailing comments" {
   for
     declaration in [
-      "trait T {}", "pub(open) trait T {}", "#deprecated\npub trait T {}", "declare trait T {}",
-      "#deprecated\ndeclare pub(open) trait T {}",
+      "trait T {}", "pub(open) trait T {}", "#deprecated\npub trait T {}", "#deprecated\npub(open) trait T {}",
     ] {
     assert_corpus_locations(declaration + " // trailing 🐇\n", [
       ("trait", 0, declaration.length()),
@@ -291,20 +290,20 @@ test "corpus locations cover complete trait constraints and retain binder names"
 ///|
 test "corpus locations exclude comments after continue" {
   for newline in ["\n", "\r\n"] {
-    let prefix = "fn f() {" + newline + "  "
+    let prefix = "fn f() { while true {" + newline + "  "
     for
       statement in [
         "continue", "continue label~", "continue label~~", "continue 1", "continue (1)",
         "continue label~ 1, (2)", "continue label~~ (1), (2)",
       ] {
       assert_corpus_locations(
-        prefix + statement + " // trailing 🐇" + newline + "}",
+        prefix + statement + " // trailing 🐇" + newline + "} }",
         [("continue", prefix.length(), prefix.length() + statement.length())],
       )
     }
   }
   assert_corpus_locations(
-    "fn f() {\n  continue // first\n  continue // second\n}",
-    [("continue", 11, 19), ("continue", 31, 39)],
+    "fn f() { while true {\n  continue // first\n  continue // second\n} }",
+    [("continue", 24, 32), ("continue", 44, 52)],
   )
 }

@@ -58,7 +58,6 @@ test "impl variants to_json" {
     attrs: List([]),
     doc: dummy_docstring,
     type_vis: Default,
-    deriving: List([]),
     loc: dummy_loc,
     is_declare: false,
   }
@@ -136,21 +135,16 @@ test "impl variants to_json" {
           "components": {
             "kind": "TypeDesc::Abstract",
             "loc": null,
-            "children": Json::empty_object(),
+            "children": {},
           },
           "attrs": { "kind": "TypeDecl::AttrList", "loc": null, "children": [] },
           "doc": "Test documentation",
           "type_vis": {
             "kind": "Visibility::Default",
             "loc": null,
-            "children": Json::empty_object(),
+            "children": {},
           },
           "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": [],
-          },
         },
       },
     },
@@ -187,7 +181,6 @@ test "impl variants to_json" {
               "loc": null,
               "children": { "name": "test" },
             },
-            "has_error": null,
             "is_async": null,
             "decl_params": null,
             "quantifiers": {
@@ -199,12 +192,12 @@ test "impl variants to_json" {
             "error_type": {
               "kind": "ErrorType::NoErrorType",
               "loc": null,
-              "children": Json::empty_object(),
+              "children": {},
             },
             "vis": {
               "kind": "Visibility::Default",
               "loc": null,
-              "children": Json::empty_object(),
+              "children": {},
             },
             "attrs": {
               "kind": "FunDecl::AttrList",
@@ -746,6 +739,7 @@ test "expr complex types to_json" {
       exclamation=false,
       guard_loc=dummy_loc,
       loc=dummy_loc,
+      attrs=List([]),
     ).json_repr(),
     content={
       "kind": "Expr::Guard",
@@ -771,7 +765,7 @@ test "expr complex types to_json" {
     },
   )
   json_inspect(
-    @syntax.Defer(expr=unit_expr, body=unit_expr, loc=dummy_loc).json_repr(),
+    @syntax.Defer(expr=unit_expr, body=unit_expr, loc=dummy_loc, attrs=List([])).json_repr(),
     content={
       "kind": "Expr::Defer",
       "loc": null,
@@ -814,6 +808,7 @@ test "expr complex types to_json" {
       expr=unit_expr,
       body=unit_expr,
       loc=dummy_loc,
+      attrs=List([]),
     ).json_repr(),
     content={
       "kind": "Expr::Let",
@@ -844,6 +839,7 @@ test "expr complex types to_json" {
       expr=unit_expr,
       body=unit_expr,
       loc=dummy_loc,
+      attrs=List([]),
     ).json_repr(),
     content={
       "kind": "Expr::LetMut",

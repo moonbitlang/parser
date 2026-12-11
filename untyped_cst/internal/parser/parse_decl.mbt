@@ -37,7 +37,6 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
       Some((tok, _, _)) if is_top_level_boundary(tok, depth) => done = true
       Some((tok, start, end)) if saw_core_keyword &&
         top_level_decl_can_start(tok) &&
-        !(phase is AwaitingLetPattern && tok is EXTEND) &&
         !(phase is AwaitingName && is_name_token(tok)) => {
         if state.suppress_next_top_level_recovery_report {
           state.suppress_next_top_level_recovery_report = false
@@ -90,7 +89,11 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         } else {
           ()
         }
-        phase = decl_phase_after_name(kind, is_suberror)
+        phase = if kind is Function && is_declare {
+          Complete
+        } else {
+          decl_phase_after_name(kind, is_suberror)
+        }
         accepts_params = true
       }
       Some((LBRACKET, _, _)) if phase is AwaitingName && kind is Function =>
@@ -182,14 +185,14 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         }
         push_children(children, state.consume_trivia())
         match state.peek() {
-          Some((LIDENT(_), _, _))
-          | Some((UIDENT(_), _, _))
-          | Some((EXTEND, _, _)) =>
+          Some((LIDENT(name) | UIDENT(name), start, end)) => {
+            reject_removed_operator_method(state, name, mk_loc(start, end))
             if state.consume_any() is Some(method_name) {
               push_child(children, Some("method"), method_name)
             } else {
               ()
             }
+          }
           _ =>
             push_child(
               children,
@@ -209,8 +212,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         )
         accepts_params = false
       }
-      Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) if phase
-        is AwaitingLetPattern => {
+      Some((LIDENT(_), _, _)) if phase is AwaitingLetPattern => {
         let pat = parse_pattern_until(state, [
           TK_COLON,
           TK_EQUAL,
@@ -223,10 +225,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
           push_child(
             children,
             Some("pattern"),
-            state.missing_token_node_with_expected(TK_LIDENT, [
-              TK_LIDENT,
-              TK_EXTEND,
-            ]),
+            state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT]),
           )
         }
         phase = AwaitingEqual
@@ -274,10 +273,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         }
       }
       Some((found, start, end)) if phase is AwaitingLetPattern => {
-        state.report_expected_tokens_at(found, mk_loc(start, end), [
-          TK_LIDENT,
-          TK_EXTEND,
-        ])
+        state.report_expected_tokens_at(found, mk_loc(start, end), [TK_LIDENT])
         push_child(
           children,
           Some("pattern"),
@@ -655,7 +651,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         }
         push_children(children, state.consume_trivia())
         match state.peek() {
-          Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+          Some((LIDENT(_), _, _)) =>
             if state.consume_any() is Some(name) {
               push_child(children, Some("method"), name)
               phase = AwaitingParameters
@@ -663,7 +659,7 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
               ()
             }
           _ => {
-            state.report_expected_tokens([TK_LIDENT, TK_EXTEND])
+            state.report_expected_tokens([TK_LIDENT])
             push_child(
               children,
               Some("method"),
@@ -676,28 +672,39 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
           phase = AwaitingBody
         }
       }
+      Some((DERIVE, start, end)) if depth == 0 => {
+        state.report(
+          mk_loc(start, end),
+          "Postfixed `derive` is no longer supported; use `#derive(...)`.",
+        )
+        if state.consume_any() is Some(token) {
+          push_child(children, Some("error"), token)
+        }
+        let mut nesting = 0
+        let mut reading = state.current_is(TK_LPAREN)
+        while reading {
+          match state.peek() {
+            Some((LPAREN, _, _)) => nesting += 1
+            Some((RPAREN, _, _)) => {
+              nesting -= 1
+              if nesting == 0 {
+                reading = false
+              }
+            }
+            Some((EOF, _, _)) | None => break
+            _ => ()
+          }
+          if state.consume_any() is Some(token) {
+            push_child(children, Some("error"), token)
+          }
+        }
+      }
       Some((PLUS_EQUAL, _, _)) if is_extenum => {
         extenum_extension = true
         if state.consume_any() is Some(op) {
           push_child(children, Some("op"), op)
         } else {
           ()
-        }
-      }
-      Some((DERIVE, _, _)) if depth == 0 => {
-        if state.consume_any() is Some(kw) {
-          push_child(children, Some("kw"), kw)
-        } else {
-          ()
-        }
-        if state.current_is(TK_LPAREN) {
-          push_child(children, Some("deriving"), parse_deriving_list(state))
-        } else {
-          push_child(
-            children,
-            Some("deriving"),
-            state.missing_token_node(TK_LPAREN),
-          )
         }
       }
       Some((found, start, end)) if kind is Function &&
@@ -707,8 +714,16 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         let scan = state.recover_until([TK_LBRACE, TK_SEMI])
         push_recovered_errors(children, scan.skipped)
       }
-      Some((WHERE, _, _)) if kind is Function =>
-        push_child(children, Some("where"), parse_where_clause(state))
+      Some((WHERE, _, _)) if kind is Function => {
+        let clause = parse_where_clause(state)
+        if clause.first_child_with_label("body") is Some(body) &&
+          child_label_is_missing(body, "open") {
+          // The missing where opener already reports the required brace at
+          // this boundary, so a missing function body must not repeat it.
+          reported_missing_body = true
+        }
+        push_child(children, Some("where"), clause)
+      }
       Some((EXCLAMATION, _, _)) if kind is Function && !(phase is AwaitingName) =>
         if state.consume_error_for_progress() is Some(error) {
           push_child(children, Some("error"), error)
@@ -742,7 +757,11 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
           done = true
         }
       Some((RBRACE, start, end)) if kind is Function && !saw_body => {
-        state.report_expected_tokens_at(RBRACE, mk_loc(start, end), [TK_LBRACE])
+        if !reported_missing_body {
+          state.report_expected_tokens_at(RBRACE, mk_loc(start, end), [
+            TK_LBRACE,
+          ])
+        }
         if state.consume_any() is Some(bad) {
           push_child(children, Some("error"), bad)
         } else {
@@ -840,6 +859,14 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
           push_child(children, Some("body"), body)
           phase = Complete
         } else if kind is Enum {
+          if is_extenum && !extenum_extension {
+            if state.peek() is Some((_, start, end)) {
+              state.report(
+                mk_loc(start, end),
+                "Extensible enum constructors require a separate `+=` extension.",
+              )
+            }
+          }
           saw_body = true
           push_child(children, Some("body"), parse_enum_constructor_list(state))
           phase = Complete
@@ -1024,6 +1051,35 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
       empty_loc(state.current_position()),
       "package-qualified extenum targets are only allowed for `+=` extensions",
     )
+  }
+  if is_extenum &&
+    !extenum_extension &&
+    !saw_body &&
+    state.reports.length() == diagnostics_before {
+    let legacy_loc = match
+      @construction.first_child_with_label_from(children, "vis") {
+      None =>
+        @construction.first_child_with_label_from(children, "name").map(name => {
+          name.loc
+        })
+      Some(vis) =>
+        match vis.kind {
+          Visibility_Priv => Some(vis.loc)
+          Visibility_Pub =>
+            if vis.first_child_with_label("attr") is Some(attr) &&
+              attr.string_payload() is Some("all") {
+              Some(vis.loc)
+            } else {
+              None
+            }
+          _ => None
+        }
+    }
+    if legacy_loc is Some(loc) {
+      state.report(
+        loc, "This extensible enum owner visibility is no longer supported; use `pub extenum` or a normal enum.",
+      )
+    }
   }
   let (final_kind, final_builder) = classify_top_item_construction(
     children, kind, is_suberror, is_extenum, saw_body,

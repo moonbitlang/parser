@@ -10,9 +10,6 @@ using @tokens {
 }
 
 ///|
-using @tokens {type Token, type TokenKind}
-
-///|
 /// Import AST types 
 using @syntax {
   type Constant,
@@ -45,7 +42,6 @@ using @syntax {
   type Impl,
   type TypeVarBinder,
   type TypeDeclBinder,
-  type DerivingDirective,
   type LongIdent,
   type Argument,
   type Expr,

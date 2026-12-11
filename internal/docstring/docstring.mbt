@@ -96,16 +96,7 @@ pub fn attach_docstrings_to_impls(
               constr.doc = previous
               last_pos = constr.loc.end
             })
-          ExtensibleEnum(constrs) =>
-            if constrs is Some(items) {
-              items.each(constr => {
-                let previous = search_docstrings(last_pos, constr.loc)
-                  .map(make_doc)
-                  .unwrap_or(@syntax.DocString::empty())
-                constr.doc = previous
-                last_pos = constr.loc.end
-              })
-            }
+          ExtensibleEnum => ()
           ExtendEnum(constructors=constrs, ..) =>
             constrs.each(constr => {
               let previous = search_docstrings(last_pos, constr.loc)

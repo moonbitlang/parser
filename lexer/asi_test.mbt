@@ -19,7 +19,7 @@ fn assert_extend_separator(source : String, expected : Bool) -> Unit raise {
 }
 
 ///|
-test "extend declaration ASI recognizes top level prefixes" {
+test "extend keyword does not end statements after declaration prefixes" {
   for newline in ["\n", "\r\n"] {
     for gap in [newline, " // one" + newline + " // two 🐇" + newline] {
       for
@@ -38,14 +38,14 @@ test "extend declaration ASI recognizes top level prefixes" {
 }
 
 ///|
-test "extend identifier ASI remains unchanged at every delimiter depth" {
+test "extend keyword does not end statements at any delimiter depth" {
   for
     prefix in [
       "let x = ", "fn ", "fn T::", "fn f() { ", "fn f(", "fn f(x : ", "fn f() { g(",
       "let xs = [", "let xs = [|", "let x = { field: ", "let x = a.(",
     ] {
-    assert_extend_separator(prefix + "extend\nvalue", true)
-    assert_extend_separator(prefix + "extend // one\n // two\nvalue", true)
+    assert_extend_separator(prefix + "extend\nvalue", false)
+    assert_extend_separator(prefix + "extend // one\n // two\nvalue", false)
   }
   assert_extend_separator("extend;\nT with Trait::{f}", true)
 }

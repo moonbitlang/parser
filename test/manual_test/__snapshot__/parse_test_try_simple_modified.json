@@ -15,7 +15,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -160,7 +159,6 @@
                       }
                     ]
                   },
-                  "catch_all": false,
                   "try_else": null,
                   "has_try": true
                 }
@@ -278,7 +276,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": null,
                       "has_try": false
                     }
@@ -384,7 +381,6 @@
                               }
                             ]
                           },
-                          "catch_all": false,
                           "try_else": null,
                           "has_try": true
                         }
@@ -490,7 +486,6 @@
                                   }
                                 ]
                               },
-                              "catch_all": false,
                               "try_else": null,
                               "has_try": false
                             }
@@ -572,7 +567,6 @@
                                       }
                                     ]
                                   },
-                                  "catch_all": false,
                                   "try_else": null,
                                   "has_try": true
                                 }
@@ -654,7 +648,6 @@
                                           }
                                         ]
                                       },
-                                      "catch_all": false,
                                       "try_else": null,
                                       "has_try": false
                                     }
@@ -735,7 +728,6 @@
                                               }
                                             ]
                                           },
-                                          "catch_all": false,
                                           "try_else": null,
                                           "has_try": true
                                         }
@@ -816,7 +808,6 @@
                                                   }
                                                 ]
                                               },
-                                              "catch_all": false,
                                               "try_else": null,
                                               "has_try": false
                                             }
@@ -910,7 +901,6 @@
                                                       }
                                                     ]
                                                   },
-                                                  "catch_all": false,
                                                   "try_else": null,
                                                   "has_try": true
                                                 }
@@ -1004,7 +994,6 @@
                                                           }
                                                         ]
                                                       },
-                                                      "catch_all": false,
                                                       "try_else": null,
                                                       "has_try": false
                                                     }
@@ -1092,7 +1081,6 @@
                                                               }
                                                             ]
                                                           },
-                                                          "catch_all": false,
                                                           "try_else": null,
                                                           "has_try": true
                                                         }
@@ -1180,7 +1168,6 @@
                                                                   }
                                                                 ]
                                                               },
-                                                              "catch_all": false,
                                                               "try_else": null,
                                                               "has_try": false
                                                             }
@@ -1295,7 +1282,6 @@
                                                                       }
                                                                     ]
                                                                   },
-                                                                  "catch_all": false,
                                                                   "try_else": null,
                                                                   "has_try": true
                                                                 }
@@ -1410,7 +1396,6 @@
                                                                           }
                                                                         ]
                                                                       },
-                                                                      "catch_all": false,
                                                                       "try_else": null,
                                                                       "has_try": false
                                                                     }
@@ -1478,7 +1463,6 @@
                                                                                         "loc": null,
                                                                                         "children": {}
                                                                                       },
-                                                                                      "has_error": null,
                                                                                       "is_async": null
                                                                                     }
                                                                                   }
@@ -1522,7 +1506,6 @@
                                                                               }
                                                                             ]
                                                                           },
-                                                                          "catch_all": false,
                                                                           "try_else": null,
                                                                           "has_try": true
                                                                         }
@@ -1590,7 +1573,6 @@
                                                                                             "loc": null,
                                                                                             "children": {}
                                                                                           },
-                                                                                          "has_error": null,
                                                                                           "is_async": null
                                                                                         }
                                                                                       }
@@ -1634,7 +1616,6 @@
                                                                                   }
                                                                                 ]
                                                                               },
-                                                                              "catch_all": false,
                                                                               "try_else": null,
                                                                               "has_try": false
                                                                             }
@@ -1698,7 +1679,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -1808,7 +1788,6 @@
                               }
                             ]
                           },
-                          "catch_all": false,
                           "try_else": null,
                           "has_try": false
                         }
@@ -1872,7 +1851,6 @@
                               }
                             ]
                           },
-                          "catch_all": false,
                           "try_else": null,
                           "has_try": false
                         }
@@ -1951,7 +1929,6 @@
                                   }
                                 ]
                               },
-                              "catch_all": false,
                               "try_else": null,
                               "has_try": false
                             }
@@ -2048,7 +2025,6 @@
                                           }
                                         ]
                                       },
-                                      "catch_all": false,
                                       "try_else": null,
                                       "has_try": false
                                     }
@@ -2112,7 +2088,6 @@
                               }
                             ]
                           },
-                          "catch_all": false,
                           "try_else": null,
                           "has_try": false
                         }
@@ -2182,7 +2157,6 @@
                                           }
                                         ]
                                       },
-                                      "catch_all": false,
                                       "try_else": null,
                                       "has_try": false
                                     }
@@ -2252,7 +2226,6 @@
                                           }
                                         ]
                                       },
-                                      "catch_all": false,
                                       "try_else": null,
                                       "has_try": false
                                     }

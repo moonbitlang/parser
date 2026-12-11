@@ -64,6 +64,15 @@ pub fn lower_expr(node : CstNode) -> @syntax.Expr {
     Expr_Function => lower_function_expr_node(node)
     Expr_LetFn =>
       lower_letfn_expr_with_body(node, lower_faked_unit_expr(node.loc))
+    Expr_Attributes =>
+      Attributes(
+        attrs=lower_attrs(node),
+        body=node
+          .first_child_with_label("body")
+          .map(lower_expr)
+          .unwrap_or(lower_hole_expr(node.loc)),
+        loc=node.loc,
+      )
     Expr_LetAnd =>
       lower_letrec_expr_with_body(node, lower_faked_unit_expr(node.loc))
     Expr_Let | Expr_LetMut => lower_let_expr_without_body(node)
@@ -143,9 +152,6 @@ fn lower_template_writing_expr(node : CstNode) -> @syntax.Expr {
       .first_child_with_label("template")
       .map(lower_expr)
       .unwrap_or(lower_hole_expr(node.loc)),
-    is_conditional=node
-      .bool_marker_value(fn(kind) { kind is Flag_Conditional })
-      .unwrap_or(false),
     loc=node.loc,
   )
 }

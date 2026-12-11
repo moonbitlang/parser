@@ -15,7 +15,6 @@
               "name": "run_async"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -168,7 +167,6 @@
               "name": "ff"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -448,7 +446,6 @@
                                                                 "loc": null,
                                                                 "children": {}
                                                               },
-                                                              "has_error": null,
                                                               "is_async": {
                                                                 "kind": "Async",
                                                                 "loc": null,
@@ -492,7 +489,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           }
@@ -529,7 +525,6 @@
               "name": "main"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -638,7 +633,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": {
                                 "kind": "Async",
                                 "loc": null,
@@ -679,7 +673,6 @@
               "name": "to_result"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1048,7 +1041,6 @@
                   }
                 ]
               },
-              "catch_all": false,
               "try_else": {
                 "kind": "Expr::Try::CaseList",
                 "loc": null,
@@ -1179,7 +1171,6 @@
               "name": "to_result_async"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -1556,7 +1547,6 @@
                   }
                 ]
               },
-              "catch_all": false,
               "try_else": {
                 "kind": "Expr::Try::CaseList",
                 "loc": null,

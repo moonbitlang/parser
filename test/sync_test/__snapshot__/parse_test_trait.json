@@ -34,7 +34,6 @@
                       "name": "f1"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -126,7 +125,6 @@
                       "name": "f2"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -278,7 +276,6 @@
                       "name": "f3"
                     }
                   },
-                  "has_error": null,
                   "is_async": {
                     "kind": "Async",
                     "loc": null,
@@ -385,7 +382,6 @@
                       "name": "fmap"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",
@@ -519,7 +515,6 @@
                       "name": "meth"
                     }
                   },
-                  "has_error": null,
                   "is_async": null,
                   "quantifiers": {
                     "kind": "TraitMethodDecl::QuantifierList",

@@ -94,13 +94,12 @@ fn local_function_statement_can_start(state : ParserState) -> Bool {
   match state.peek_significant() {
     Some((FN, _, _)) =>
       match state.peek_nth_significant(1) {
-        Some((LIDENT(_), _, _)) | Some((EXTEND, _, _)) => true
+        Some((LIDENT(_), _, _)) => true
         _ => false
       }
     Some((ASYNC, _, _)) =>
       match (state.peek_nth_significant(1), state.peek_nth_significant(2)) {
-        (Some((FN, _, _)), Some((LIDENT(_), _, _)))
-        | (Some((FN, _, _)), Some((EXTEND, _, _))) => true
+        (Some((FN, _, _)), Some((LIDENT(_), _, _))) => true
         _ => false
       }
     _ => false
@@ -109,6 +108,43 @@ fn local_function_statement_can_start(state : ParserState) -> Bool {
 
 ///|
 fn parse_statement(state : ParserState) -> CstNode {
+  let children : Array[(String?, CstNode)] = []
+  while state.current_is(TK_ATTRIBUTE) {
+    if state.consume_any() is Some(attr) {
+      push_child(children, Some("attrs"), attr)
+    }
+    push_children(children, state.consume_trivia())
+  }
+  let reports_before = state.reports.length()
+  let statement = parse_statement_without_attrs(state)
+  if children.is_empty() {
+    return statement
+  }
+  let statement = state.required_expr_node(statement, reports_before)
+  let first = children[0].1
+  let loc = first.loc.merge(statement.loc)
+  let source_span = (first.source_span.0, statement.source_span.1)
+  match statement.kind {
+    Expr_Let
+    | Expr_LetMut
+    | Expr_LetFn
+    | Expr_LetAnd
+    | Expr_Guard
+    | Expr_Defer
+    | Expr_ErrDefer => statement.with_statement_prefix(children)
+    _ => {
+      push_child(children, Some("body"), statement)
+      @node.CstNode::expr_attributes(
+        loc~,
+        source_span~,
+        entries=recovery_children(children),
+      )
+    }
+  }
+}
+
+///|
+fn parse_statement_without_attrs(state : ParserState) -> CstNode {
   match state.peek() {
     Some((LET, _, _)) => parse_let_statement(state)
     Some((LETREC, _, _)) => parse_letrec_statement(state)
@@ -456,7 +492,7 @@ fn parse_letrec_statement(state : ParserState) -> CstNode {
 fn parse_letrec_binding(state : ParserState) -> CstNode {
   let children = state.consume_trivia()
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -466,7 +502,7 @@ fn parse_letrec_binding(state : ParserState) -> CstNode {
       push_child(
         children,
         Some("name"),
-        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT, TK_EXTEND]),
+        state.missing_token_node_with_expected(TK_LIDENT, [TK_LIDENT]),
       )
   }
   if state.consume_trivia_before(children, [TK_COLON]) {
@@ -630,7 +666,7 @@ fn parse_local_function_statement(
     push_children(children, state.consume_trivia())
   }
   match state.peek() {
-    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) | Some((EXTEND, _, _)) =>
+    Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) =>
       if state.consume_any() is Some(name) {
         push_child(children, Some("name"), name)
       } else {
@@ -780,7 +816,7 @@ fn parse_block_expr(
   let items = list.children_with_label("item")
   if classify_record_pun && items.length() == 1 && items[0].kind is Expr_Ident {
     if items[0].children_with_label("name")
-      is [{ kind: Syntax_Token(TK_LIDENT | TK_EXTEND), .. } as name] {
+      is [{ kind: Syntax_Token(TK_LIDENT), .. } as name] {
       let field = state.construct_from_children(
         fn(loc, source_span, children) {
           push_structured_name(

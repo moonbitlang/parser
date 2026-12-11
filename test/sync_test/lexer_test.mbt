@@ -1991,7 +1991,7 @@ test "lexing parse_test_tuple_multiline_str" (t : @test.Test) {
 
 ///|
 test "lexing parse_test_escape" (t : @test.Test) {
-  lexer_test(t)
+  lexer_rejected_test(t)
 }
 
 ///|
@@ -4463,7 +4463,7 @@ test "lexing pipeline_test_global" (t : @test.Test) {
 
 ///|
 test "lexing parse_test_extend_soft_keyword" (t : @test.Test) {
-  lexer_test(t)
+  lexer_rejected_test(t)
 }
 
 ///|
@@ -6058,6 +6058,11 @@ test "lexing pipeline_test_guard_is" (t : @test.Test) {
 
 ///|
 test "lexing pipeline_test_007" (t : @test.Test) {
+  lexer_test(t)
+}
+
+///|
+test "lexing parse_test_statement_attributes" (t : @test.Test) {
   lexer_test(t)
 }
 

@@ -15,7 +15,6 @@
               "name": "suspend"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -249,7 +248,6 @@
               "name": "run_async"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -421,7 +419,6 @@
                       "name": "next"
                     }
                   },
-                  "has_error": null,
                   "is_async": {
                     "kind": "Async",
                     "loc": null,
@@ -671,12 +668,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -710,7 +702,6 @@
               "name": "new"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -878,7 +869,6 @@
           "name": "next"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -1095,7 +1085,6 @@
                                 "loc": null,
                                 "children": {}
                               },
-                              "has_error": null,
                               "is_async": null
                             }
                           }
@@ -1163,12 +1152,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -1202,7 +1186,6 @@
               "name": "feed_char"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1738,7 +1721,6 @@
               "name": "terminate"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2172,7 +2154,6 @@
               "name": "feed_data"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -2579,12 +2560,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -2605,7 +2581,6 @@
               "name": "is_balanced_poly"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -3738,7 +3713,6 @@
               "name": "run_poly"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -4134,7 +4108,6 @@
                                                       }
                                                     ]
                                                   },
-                                                  "catch_all": false,
                                                   "try_else": {
                                                     "kind": "Expr::Try::CaseList",
                                                     "loc": null,
@@ -4230,7 +4203,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -4601,7 +4573,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": {
                         "kind": "Expr::Try::CaseList",
                         "loc": null,
@@ -4702,7 +4673,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -5213,7 +5183,6 @@
               "name": "is_balanced_obj"
             }
           },
-          "has_error": null,
           "is_async": {
             "kind": "Async",
             "loc": null,
@@ -6314,7 +6283,6 @@
               "name": "run_obj"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -6710,7 +6678,6 @@
                                                       }
                                                     ]
                                                   },
-                                                  "catch_all": false,
                                                   "try_else": {
                                                     "kind": "Expr::Try::CaseList",
                                                     "loc": null,
@@ -6806,7 +6773,6 @@
                                             "loc": null,
                                             "children": {}
                                           },
-                                          "has_error": null,
                                           "is_async": null
                                         }
                                       }
@@ -7177,7 +7143,6 @@
                           }
                         ]
                       },
-                      "catch_all": false,
                       "try_else": {
                         "kind": "Expr::Try::CaseList",
                         "loc": null,
@@ -7278,7 +7243,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -7822,7 +7786,6 @@
           "name": "output"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,
@@ -8004,7 +7967,6 @@
           "name": "output"
         }
       },
-      "has_error": null,
       "quantifiers": {
         "kind": "Impl::TopImpl::QuantifierList",
         "loc": null,

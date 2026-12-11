@@ -7,6 +7,6 @@ import {
   "moonbitlang/lexer",
   "moonbitlang/lexer/tokens",
   "moonbitlang/lexer/basic",
-  "moonbitlang/parser/yacc_parser",
+  "moonbitlang/parser/internal/lr_parser" @yacc_parser,
   "moonbitlang/core/debug",
 }

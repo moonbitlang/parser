@@ -766,7 +766,7 @@ test "CST preservation: public visibility retains every error node" {
           "start": { "line": 1, "column": 5 },
           "end": { "line": 1, "column": 6 },
         },
-        "msg": "Unexpected token int, you may expect `readonly`, id (lowercase start), `extend`.",
+        "msg": "Unexpected token int, you may expect `readonly`, id (lowercase start).",
       },
     ],
   )

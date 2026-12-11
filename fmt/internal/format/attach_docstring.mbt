@@ -75,15 +75,7 @@ fn attach_docstrings(
                 .unwrap_or(@syntax.DocString::empty())
               constr.doc = previous
             })
-          ExtensibleEnum(constrs) =>
-            if constrs is Some(items) {
-              items.each(constr => {
-                let previous = skip_docstrings_before(constr.loc.start)
-                  .map(make_doc)
-                  .unwrap_or(@syntax.DocString::empty())
-                constr.doc = previous
-              })
-            }
+          ExtensibleEnum => ()
           Record(fields~, constr_decl~) => {
             fields.each(field => {
               let previous = skip_docstrings_before(field.loc.start)

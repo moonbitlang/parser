@@ -79,6 +79,7 @@ fn constructor_kind_index(kind : @node.NodeKind) -> Int32 {
     Expr_TemplateWriting => 70
     Expr_Let => 71
     Expr_LetMut => 72
+    Expr_Attributes => 331
     Expr_LetAnd => 73
     Expr_LetFn => 74
     Expr_Return => 75
@@ -255,92 +256,88 @@ fn constructor_kind_index(kind : @node.NodeKind) -> Int32 {
     TrailingMark_Comma => 246
     TrailingMark_Semi => 247
     TrailingMark_None => 248
-    TryOperatorKind_Exclamation => 249
-    QuantifierKind_Forall => 250
-    QuantifierKind_Exists => 251
-    UsingKind_Value => 252
-    UsingKind_Type => 253
-    UsingKind_Trait => 254
-    Openness_Open => 255
-    Openness_Closed => 256
-    ArrayKind_Array => 257
-    ArrayKind_Iter => 258
-    Flag_Async => 259
-    Flag_Declare => 260
-    Flag_Mutable => 261
-    Flag_Pun => 262
-    Flag_ReturnSelf => 263
-    Flag_Conditional => 264
-    Flag_HasTry => 265
-    Flag_MatchAbsent => 266
-    Flag_Faked => 267
-    Flag_Augmented => 268
-    Flag_Object => 269
-    Flag_Exclamation => 270
-    Attribute_Simple => 271
-    Attribute_Qualified => 272
-    Attribute_Name => 273
-    Attribute_Qualifier => 274
-    Attribute_RawPayload => 275
-    Comment_InlineTrailing => 276
-    Comment_Ownline => 277
-    Comment_Content => 278
-    Comment_LeadingBlankLine => 279
-    Comment_TrailingBlankLine => 280
-    Comment_ConsumedByDocstring => 281
-    InterpSegment_Literal => 282
-    InterpSegment_Source => 283
-    Clause_ReturnType => 284
-    Clause_Where => 285
-    Clause_ConstructorDecl => 286
-    Clause_UsingItem => 287
-    Clause_ImportPackage => 288
-    Clause_ExtendItem => 289
-    Clause_WithBinding => 290
-    Clause_DerivingDirective => 291
-    List_ArgumentList => 292
-    List_ParameterList => 293
-    List_TraitMethodParameterList => 294
-    List_TypeDeclParameterList => 295
-    List_TypeVarBinderList => 296
-    List_ConstructorParameterList => 297
-    List_TupleStructTypeList => 298
-    List_StructFieldList => 299
-    List_TraitMethodList => 300
-    List_RecordFieldList => 301
-    List_MapFieldList => 302
-    List_BlockStatementList => 303
-    List_ContinueArgumentList => 304
-    List_TupleElementList => 305
-    List_TupleTypeList => 306
-    List_ArrayElementList => 307
-    List_TypeArgumentList => 308
-    List_TuplePatternList => 309
-    List_ConstructorPatternArgumentList => 310
-    List_ArrayPatternList => 311
-    List_RecordPatternFieldList => 312
-    List_MapPatternFieldList => 313
-    List_WhereFieldList => 314
-    List_ObjectFieldList => 315
-    List_ConstructorList => 316
-    List_UsingItemList => 317
-    List_ImportPackageList => 318
-    List_ExtendItemList => 319
-    List_DerivingList => 320
-    List_MatchCaseList => 321
-    List_LexScanCaseList => 322
-    List_RegexBindingList => 323
-    List_ForBindingList => 324
-    List_ForEachBindingList => 325
-    List_WithBindingList => 326
-    Leaf(_) => 327
-    Pattern_ConstrUnknown => 328
-    StructConstructor_Declaration => 329
-    Expr_PipeRecovery => 330
-    Constant_BytesRegex => 331
-    LexLiteral_BytesRegex => 332
-    RangeKind_InclusiveReverse => 333
-    RangeKind_ExclusiveReverse => 334
+    QuantifierKind_Forall => 249
+    QuantifierKind_Exists => 250
+    UsingKind_Value => 251
+    UsingKind_Type => 252
+    UsingKind_Trait => 253
+    Openness_Open => 254
+    Openness_Closed => 255
+    ArrayKind_Array => 256
+    ArrayKind_Iter => 257
+    Flag_Async => 258
+    Flag_Declare => 259
+    Flag_Mutable => 260
+    Flag_Pun => 261
+    Flag_ReturnSelf => 262
+    Flag_HasTry => 263
+    Flag_MatchAbsent => 264
+    Flag_Faked => 265
+    Flag_Augmented => 266
+    Flag_Object => 267
+    Flag_Exclamation => 268
+    Attribute_Simple => 269
+    Attribute_Qualified => 270
+    Attribute_Name => 271
+    Attribute_Qualifier => 272
+    Attribute_RawPayload => 273
+    Comment_InlineTrailing => 274
+    Comment_Ownline => 275
+    Comment_Content => 276
+    Comment_LeadingBlankLine => 277
+    Comment_TrailingBlankLine => 278
+    Comment_ConsumedByDocstring => 279
+    InterpSegment_Literal => 280
+    InterpSegment_Source => 281
+    Clause_ReturnType => 282
+    Clause_Where => 283
+    Clause_ConstructorDecl => 284
+    Clause_UsingItem => 285
+    Clause_ImportPackage => 286
+    Clause_ExtendItem => 287
+    Clause_WithBinding => 288
+    List_ArgumentList => 289
+    List_ParameterList => 290
+    List_TraitMethodParameterList => 291
+    List_TypeDeclParameterList => 292
+    List_TypeVarBinderList => 293
+    List_ConstructorParameterList => 294
+    List_TupleStructTypeList => 295
+    List_StructFieldList => 296
+    List_TraitMethodList => 297
+    List_RecordFieldList => 298
+    List_MapFieldList => 299
+    List_BlockStatementList => 300
+    List_ContinueArgumentList => 301
+    List_TupleElementList => 302
+    List_TupleTypeList => 303
+    List_ArrayElementList => 304
+    List_TypeArgumentList => 305
+    List_TuplePatternList => 306
+    List_ConstructorPatternArgumentList => 307
+    List_ArrayPatternList => 308
+    List_RecordPatternFieldList => 309
+    List_MapPatternFieldList => 310
+    List_WhereFieldList => 311
+    List_ObjectFieldList => 312
+    List_ConstructorList => 313
+    List_UsingItemList => 314
+    List_ImportPackageList => 315
+    List_ExtendItemList => 316
+    List_MatchCaseList => 317
+    List_LexScanCaseList => 318
+    List_RegexBindingList => 319
+    List_ForBindingList => 320
+    List_ForEachBindingList => 321
+    List_WithBindingList => 322
+    Leaf(_) => 323
+    Pattern_ConstrUnknown => 324
+    StructConstructor_Declaration => 325
+    Expr_PipeRecovery => 326
+    Constant_BytesRegex => 327
+    LexLiteral_BytesRegex => 328
+    RangeKind_InclusiveReverse => 329
+    RangeKind_ExclusiveReverse => 330
   }
 }
 
@@ -930,7 +927,6 @@ test "every NodeKind has one typed CstNode constructor" {
     @node.CstNode::trailing_mark_comma(loc~, source_span=span),
     @node.CstNode::trailing_mark_semi(loc~, source_span=span),
     @node.CstNode::trailing_mark_none(loc~, source_span=span),
-    @node.CstNode::try_operator_kind_exclamation(loc~, source_span=span),
     @node.CstNode::quantifier_kind_forall(loc~, source_span=span),
     @node.CstNode::quantifier_kind_exists(loc~, source_span=span),
     @node.CstNode::using_kind_value(loc~, source_span=span),
@@ -945,7 +941,6 @@ test "every NodeKind has one typed CstNode constructor" {
     @node.CstNode::flag_mutable(value=true, loc~, source_span=span),
     @node.CstNode::flag_pun(value=true, loc~, source_span=span),
     @node.CstNode::flag_return_self(value=true, loc~, source_span=span),
-    @node.CstNode::flag_conditional(value=true, loc~, source_span=span),
     @node.CstNode::flag_has_try(value=true, loc~, source_span=span),
     @node.CstNode::flag_match_absent(value=true, loc~, source_span=span),
     @node.CstNode::flag_faked(value=true, loc~, source_span=span),
@@ -1021,7 +1016,6 @@ test "every NodeKind has one typed CstNode constructor" {
       Target(missing),
     ]),
     @node.CstNode::clause_with_binding(loc~, source_span=span, error=[]),
-    @node.CstNode::clause_deriving_directive(loc~, source_span=span, name=[]),
     @node.CstNode::list_argument_list(loc~, source_span=span, entries=[]),
     @node.CstNode::list_parameter_list(loc~, source_span=span, entries=[]),
     @node.CstNode::list_trait_method_parameter_list(loc~, source_span=span, entries=[]),
@@ -1054,7 +1048,6 @@ test "every NodeKind has one typed CstNode constructor" {
     @node.CstNode::list_using_item_list(loc~, source_span=span, entries=[]),
     @node.CstNode::list_import_package_list(loc~, source_span=span, entries=[]),
     @node.CstNode::list_extend_item_list(loc~, source_span=span, entries=[]),
-    @node.CstNode::list_deriving_list(loc~, source_span=span, entries=[]),
     @node.CstNode::list_match_case_list(loc~, source_span=span, entries=[]),
     @node.CstNode::list_lex_scan_case_list(loc~, source_span=span, entries=[]),
     @node.CstNode::list_regex_binding_list(loc~, source_span=span, entries=[]),
@@ -1084,7 +1077,8 @@ test "every NodeKind has one typed CstNode constructor" {
   nodes.push(
     @node.CstNode::range_kind_exclusive_reverse(loc~, source_span=span),
   )
-  @test.assert_eq(nodes.length(), 335)
+  nodes.push(@node.CstNode::expr_attributes(loc~, source_span=span, entries=[]))
+  @test.assert_eq(nodes.length(), 332)
   for i, node in nodes {
     @test.assert_eq(constructor_kind_index(node.kind), i)
   }

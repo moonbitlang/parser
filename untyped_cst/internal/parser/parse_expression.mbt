@@ -331,7 +331,7 @@ fn invalid_arrow_parameter_expr(node : CstNode) -> CstNode? {
   match node.kind {
     Expr_Ident =>
       match node.children_with_label("name") {
-        [{ kind: Syntax_Token(TK_LIDENT | TK_EXTEND), .. }] => None
+        [{ kind: Syntax_Token(TK_LIDENT), .. }] => None
         _ => Some(node)
       }
     Expr_Hole =>
@@ -608,7 +608,7 @@ fn parse_expr_catch_suffix(
   lhs : CstNode,
 ) -> CstNode {
   if kind_in(TK_CATCH, stop_kinds) ||
-    lhs.kind is Expr_Try ||
+    lhs.kind is (Expr_Try | Expr_TryOperator) ||
     !(state.peek_significant() is Some((CATCH, _, _))) {
     return lhs
   }
@@ -723,7 +723,43 @@ fn parse_expr_statement_until(
 }
 
 ///|
-fn parse_expr_pipe(state : ParserState, boundary : ExprBoundary) -> CstNode {
+/// The grouping nodes are syntax shells, not arbitrary descendant expressions.
+fn removed_pipe_function(node : CstNode) -> Bool {
+  for node = node {
+    match node.kind {
+      Expr_Group | Expr_Block => {
+        guard node.first_child_with_label("body") is Some(body) else {
+          break false
+        }
+        let items = body.children_with_label("item")
+        guard items.length() == 1 else { break false }
+        continue items[0]
+      }
+      Expr_Function => {
+        guard node.first_child_with_label("params") is Some(params) else {
+          break false
+        }
+        let items = params.children_with_label("item")
+        guard items.length() == 1 && items[0].kind is Parameter_Positional else {
+          break false
+        }
+        let arrow = node
+          .first_child_with_label("fn_kind")
+          .map(kind => kind.kind is FnKind_Arrow)
+          .unwrap_or(false)
+        break !arrow || items[0].first_child_with_label("type") is Some(_)
+      }
+      _ => break false
+    }
+  }
+}
+
+///|
+fn parse_expr_pipe(
+  state : ParserState,
+  boundary : ExprBoundary,
+  allow_arrow~ : Bool = true,
+) -> CstNode {
   let mut lhs = parse_expr_infix(state, boundary)
   let mut pipe_mode = 0 // 0: none, 1: forward, 2: reverse
   let invalid_children : Array[(String?, CstNode)] = []
@@ -764,13 +800,22 @@ fn parse_expr_pipe(state : ParserState, boundary : ExprBoundary) -> CstNode {
         } else {
           []
         }
+        let pipe_loc = state.peek().map(item => mk_loc(item.1, item.2))
         if state.consume_any() is Some(op) {
           push_child(children, Some("op"), op)
         } else {
           ()
         }
         let reports_before_rhs = state.reports.length()
-        let rhs = parse_pipe_rhs(state, boundary)
+        let rhs = parse_pipe_rhs(state, boundary, forward=pipe_kind is TK_PIPE)
+        if pipe_kind is TK_PIPE &&
+          state.reports.length() == reports_before_rhs &&
+          removed_pipe_function(rhs) {
+          state.report(
+            pipe_loc.unwrap_or(rhs.loc),
+            "A single named pipeline parameter must use an untyped arrow function, such as `name => { ... }`.",
+          )
+        }
         push_child(
           children,
           Some("rhs"),
@@ -818,7 +863,8 @@ fn parse_expr_pipe(state : ParserState, boundary : ExprBoundary) -> CstNode {
           )
         }
       }
-      Some((FAT_ARROW, _, _)) if arrow_lhs_can_start_function(lhs) => {
+      Some((FAT_ARROW, _, _)) if allow_arrow &&
+        arrow_lhs_can_start_function(lhs) => {
         if lhs.kind is Expr_Constraint &&
           lhs.first_child_with_label("open") is None {
           if lhs.first_child_with_label("op") is Some(op) {
@@ -868,11 +914,16 @@ fn parse_expr_pipe(state : ParserState, boundary : ExprBoundary) -> CstNode {
 }
 
 ///|
-fn parse_pipe_rhs(state : ParserState, boundary : ExprBoundary) -> CstNode {
+fn parse_pipe_rhs(
+  state : ParserState,
+  boundary : ExprBoundary,
+  forward~ : Bool,
+) -> CstNode {
   let head = parse_expr_infix(state, boundary)
   discard_expr_suffix_trivia(state)
   match state.peek() {
     Some((FAT_ARROW, _, _)) if arrow_lhs_can_start_function(head) => {
+      let invalid_direct_arrow = forward && !(head.kind is Expr_Ident)
       let children : Array[(String?, CstNode)] = [
         (Some("params"), parse_arrow_params_from_expr(head)),
       ]
@@ -905,7 +956,7 @@ fn parse_pipe_rhs(state : ParserState, boundary : ExprBoundary) -> CstNode {
         Some("body"),
         state.required_expr_node(body, reports_before_body),
       )
-      function_node_from_children(state, children, fn(
+      let function = function_node_from_children(state, children, fn(
         loc,
         source_span,
         children,
@@ -913,6 +964,13 @@ fn parse_pipe_rhs(state : ParserState, boundary : ExprBoundary) -> CstNode {
         let _ = children
         @node.CstNode::fn_kind_arrow(loc~, source_span~)
       })
+      if invalid_direct_arrow {
+        state.report(
+          function.loc,
+          "A forward pipeline arrow must have the form `name => { ... }`.",
+        )
+      }
+      function
     }
     _ => head
   }
