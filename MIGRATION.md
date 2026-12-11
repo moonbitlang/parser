@@ -30,6 +30,11 @@ The following forms remain rejected by the parser implementations themselves:
 | `using @pkg { value as renamed }` | Import the original name or refer to `@pkg.value` |
 | Bare `try! f() catch { ... }` or `try! f() noraise { ... }` | Group the try operator or its operand explicitly |
 | `try ... catch { ... } else { ... }`, including the form omitting `try` | Use `noraise` for the success cases |
+| `where { reasoning: expr }` | Use `proof_reasoning` for that field |
+
+The `reasoning` restriction applies only to direct `where` field labels.
+Ordinary identifiers, record fields, other `where` fields and empty clauses
+remain accepted; no proof-field schema or type validation is performed.
 
 The lexer also rejects Char/String hex and octal escapes, String surrogate-pair
 escape spellings, and Bytes Unicode escapes. Use scalar Unicode escapes in

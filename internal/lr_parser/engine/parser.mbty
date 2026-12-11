@@ -1430,6 +1430,12 @@ optional_nobreak -> Expr?
 
 optional_where_clause -> WhereClause?
   : "where" "{" list_commas(labeled_expr) "}" {
+    for field in $3 {
+      if field.label.name == "reasoning" {
+        let loc = field.label.loc
+        $1.reject(@tokens.LIDENT("reasoning"), (loc.start, loc.end), [])
+      }
+    }
     Some({ fields : $3, loc : mk_loc($sloc) })
   }
   | { None }

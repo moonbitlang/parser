@@ -2611,6 +2611,7 @@ fn State::next_for_header_has_in(self : State) -> Bool {
 ///|
 fn State::parse_where_clause(self : State) -> @syntax.WhereClause? {
   if self.peek_token() is WHERE {
+    let reports_before_clause = self.diagnostics.length()
     let spos = self.peek_spos()
     self.skip()
     self.expect_token(TK_LBRACE)
@@ -2621,6 +2622,17 @@ fn State::parse_where_clause(self : State) -> @syntax.WhereClause? {
     )
     let fields = @list.List(fields)
     self.expect_token(TK_RBRACE)
+    // Keep existing syntax diagnostics primary for incomplete where clauses.
+    if self.diagnostics.length() == reports_before_clause {
+      for field in fields {
+        if field.label.name == "reasoning" {
+          self.report_error({
+            loc: field.label.loc,
+            msg: "The `reasoning` where field is no longer supported; use `proof_reasoning`.",
+          })
+        }
+      }
+    }
     let loc = self.loc_start_with(spos)
     Some({ fields, loc, })
   } else {

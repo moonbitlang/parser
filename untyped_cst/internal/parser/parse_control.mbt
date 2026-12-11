@@ -1182,6 +1182,7 @@ fn parse_c_style_for_expr(state : ParserState) -> CstNode {
 
 ///|
 fn parse_where_clause(state : ParserState) -> CstNode {
+  let reports_before_clause = state.reports.length()
   let children : Array[(String?, CstNode)] = []
   if state.consume_any() is Some(kw) {
     push_child(children, Some("kw"), kw)
@@ -1216,6 +1217,20 @@ fn parse_where_clause(state : ParserState) -> CstNode {
       [(Some("open"), open), (Some("close"), close)],
     )
     push_child(children, Some("body"), body)
+  }
+  // Report removed field spellings only after the clause's syntax is complete.
+  if state.reports.length() == reports_before_clause {
+    if @construction.first_child_with_label_from(children, "body") is Some(body) {
+      for field in body.children_with_label("item") {
+        if field.first_child_with_label("name") is Some(name) &&
+          name.string_payload() is Some("reasoning") {
+          state.report(
+            name.loc,
+            "The `reasoning` where field is no longer supported; use `proof_reasoning`.",
+          )
+        }
+      }
+    }
   }
   state.construct_from_children(
     fn(loc, source_span, children) {
