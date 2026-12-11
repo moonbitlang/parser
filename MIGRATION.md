@@ -31,6 +31,7 @@ The following forms remain rejected by the parser implementations themselves:
 | Bare `try! f() catch { ... }` or `try! f() noraise { ... }` | Group the try operator or its operand explicitly |
 | `try ... catch { ... } else { ... }`, including the form omitting `try` | Use `noraise` for the success cases |
 | `where { reasoning: expr }` | Use `proof_reasoning` for that field |
+| `fn T::op_get`, `fn T::op_set`, `fn T::op_as_view`, their dot/dotdot calls and `T::` references | Use an operator or an ordinary method name with `#alias` |
 
 The `reasoning` restriction applies only to direct `where` field labels.
 Ordinary identifiers, record fields, other `where` fields and empty clauses
@@ -42,8 +43,7 @@ Char/String and byte escapes in Bytes instead.
 
 Removing post-parse validation does not restore productions that have already
 been removed from the grammars. It does allow grammar-valid trees previously
-rejected by that validation, including partial-application placeholders,
-old operator method names, and
+rejected by that validation, including partial-application placeholders and
 declarations with compiler-invalid signatures or modifiers.
 Patterns and control transfers are preserved without checking their semantic
 constraints. Interpolation source is retained without the removed validation
@@ -54,6 +54,12 @@ peeling only the right operand's grouping shells. Ordinary function expressions,
 zero/multiple parameters, discarded parameters, untyped grouped arrows and
 reverse pipes remain accepted. The checks do not inspect call arguments or
 function bodies and do not require CST lowering or an AST validation pass.
+
+The removed operator names are rejected only while parsing method declaration,
+dot/dotdot invocation or type-qualified method-reference syntax. Free function,
+variable, parameter, package-function and field names remain ordinary identifiers;
+an explicitly grouped field value such as `(value.op_get)(index)` remains an
+ordinary function application. Interface `.mbti` names are unchanged.
 
 Literal escape removals are checked while scanning the original spelling, with
 separate rules for Char, Byte, String, Bytes and regex text. Byte/Bytes hex and

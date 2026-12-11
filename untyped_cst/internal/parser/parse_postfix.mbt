@@ -237,13 +237,17 @@ fn parse_expr_postfix_suffix(state : ParserState, lhs : CstNode) -> CstNode? {
     Some((LBRACKET, _, _)) => Some(parse_array_get_suffix(state, lhs))
     Some((DOT_LIDENT(_), _, _)) | Some((DOT_INT(_), _, _)) => {
       let children : Array[(String?, CstNode)] = [(Some("self"), lhs)]
+      let method_head = state.peek()
       if state.consume_any() is Some(field) {
         push_child(children, Some("token"), field)
         push_child(children, Some("field"), accessor_node_from_token(field))
       } else {
         ()
       }
-      if state.current_is(TK_LPAREN) {
+      if state.consume_trivia_before(children, [TK_LPAREN]) {
+        if method_head is Some((DOT_LIDENT(name), start, end)) {
+          reject_removed_operator_method(state, name, mk_loc(start, end))
+        }
         push_child(children, Some("arg"), parse_argument_list(state))
         Some(
           state.construct_from_children(
@@ -333,6 +337,8 @@ fn parse_expr_postfix_suffix(state : ParserState, lhs : CstNode) -> CstNode? {
       } else {
         ()
       }
+      push_children(children, state.consume_trivia())
+      let method_head = state.peek()
       match state.peek() {
         Some((LIDENT(_), _, _)) =>
           if state.consume_any() is Some(field) {
@@ -349,7 +355,10 @@ fn parse_expr_postfix_suffix(state : ParserState, lhs : CstNode) -> CstNode? {
         }
         None => valid_field = false
       }
-      if valid_field && state.current_is(TK_LPAREN) {
+      if valid_field && state.consume_trivia_before(children, [TK_LPAREN]) {
+        if method_head is Some((LIDENT(name), start, end)) {
+          reject_removed_operator_method(state, name, mk_loc(start, end))
+        }
         push_child(children, Some("arg"), parse_argument_list(state))
       } else if valid_field {
         push_child(children, Some("arg"), state.missing_token_node(TK_LPAREN))
@@ -464,12 +473,14 @@ fn parse_coloncolon_suffix(state : ParserState, lhs : CstNode) -> CstNode {
   } else {
     let mut field_is_constructor = false
     match state.peek() {
-      Some((LIDENT(_), _, _)) =>
+      Some((LIDENT(name), start, end)) => {
+        reject_removed_operator_method(state, name, mk_loc(start, end))
         if state.consume_any() is Some(name) {
           push_child(children, Some("field"), name)
         } else {
           ()
         }
+      }
       Some((UIDENT(_), _, _)) =>
         if state.consume_any() is Some(name) {
           field_is_constructor = true

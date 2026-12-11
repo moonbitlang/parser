@@ -185,12 +185,14 @@ fn parse_balanced_decl_body(state : ParserState, kind : TopItemKind) -> CstNode 
         }
         push_children(children, state.consume_trivia())
         match state.peek() {
-          Some((LIDENT(_), _, _)) | Some((UIDENT(_), _, _)) =>
+          Some((LIDENT(name) | UIDENT(name), start, end)) => {
+            reject_removed_operator_method(state, name, mk_loc(start, end))
             if state.consume_any() is Some(method_name) {
               push_child(children, Some("method"), method_name)
             } else {
               ()
             }
+          }
           _ =>
             push_child(
               children,

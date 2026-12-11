@@ -341,6 +341,7 @@ luident -> String
 
 fun_binder -> (TypeName?, Binder)
   : type_name "::" luident {
+    $2.reject_removed_operator_method(@tokens.LIDENT($3), $3, $loc($3))
     let binder = Binder::{ name: $3, loc: mk_loc($loc($3)) }
     (Some($1), binder)
   }
@@ -1914,6 +1915,17 @@ anony_fn -> Func
   }
   ;
 
+dot_apply_header -> (Expr, Label, Bool)
+  : simple_expr DOT_LIDENT "(" {
+    $3.reject_removed_operator_method(@tokens.DOT_LIDENT($2), $2, $loc($2))
+    ($1, { name: $2, loc: mk_loc($loc($2)) }, false)
+  }
+  | simple_expr ".." lident_string "(" {
+    $4.reject_removed_operator_method(@tokens.LIDENT($3), $3, $loc($3))
+    ($1, { name: $3, loc: mk_loc($loc($3)) }, true)
+  }
+  ;
+
 simple_expr -> Expr
   : "{" record_defn "}" {
     let (fs, trailing) = $2
@@ -1971,23 +1983,13 @@ simple_expr -> Expr
       loc = mk_loc($sloc)
     )
   }
-  | simple_expr DOT_LIDENT "(" list_commas(argument) ")" {
-    let method_name = Label::{ name: $2, loc: mk_loc($loc($2)) }
+  | dot_apply_header list_commas(argument) ")" {
+    let (self_, method_name, return_self) = $1
     DotApply(
-      self = $1,
+      self = self_,
       method_name~,
-      args = $4,
-      return_self = false,
-      loc = mk_loc($sloc)
-    )
-  }
-  | simple_expr ".." lident_string "(" list_commas(argument) ")" {
-    let method_name = Label::{ name: $3, loc: mk_loc($loc($3)) }
-    DotApply(
-      self = $1,
-      method_name~,
-      args = $5,
-      return_self = true,
+      args = $2,
+      return_self~,
       loc = mk_loc($sloc)
     )
   }
@@ -1995,6 +1997,7 @@ simple_expr -> Expr
     Field(record = $1, accessor = $2, loc = mk_loc($sloc))
   }
   | type_name "::" lident_string {
+    $2.reject_removed_operator_method(@tokens.LIDENT($3), $3, $loc($3))
     let method_name = Label::{ name: $3, loc: mk_loc($loc($3)) }
     Method(type_name = $1, method_name~, loc = mk_loc($sloc))
   }

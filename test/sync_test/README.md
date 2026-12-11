@@ -46,6 +46,10 @@ fixture in the successful AST corpus.
 single-parameter `|> fn (...)` operand. It is also covered by the parser rejection
 runner; its source and token reference remain intact.
 
+`parse_test_get_set` is a token-only fixture containing removed operator method
+declarations, calls and references. Its parser rejection test preserves the
+original source and token export.
+
 `lexer-rejected-fixtures.txt` separately classifies historical imports that now
 produce lexical errors. Their generated lexer tests require at least one lexical
 error and still compare every token and span with a fresh upstream export.

@@ -3,6 +3,7 @@ parse_test_augmented
 parse_test_bytes_interp_template_writing
 parse_test_conditional_template_writing_ambiguous
 parse_test_extend_soft_keyword
+parse_test_get_set
 parse_test_escape
 parse_test_using
 pipeline_test_001

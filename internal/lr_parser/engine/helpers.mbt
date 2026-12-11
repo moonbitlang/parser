@@ -11,6 +11,20 @@ fn mk_loc(loc : (Position, Position)) -> Location {
 }
 
 ///|
+/// Reject only the name at a method-specific production during reduction.
+fn ReductionContext::reject_removed_operator_method(
+  self : ReductionContext,
+  token : @tokens.Token,
+  name : String,
+  loc : (Position, Position),
+) -> Unit {
+  match name {
+    "op_get" | "op_set" | "op_as_view" => self.reject(token, loc, [])
+    _ => ()
+  }
+}
+
+///|
 /// Inspect only the right operand's grouping shells during pipe reduction.
 fn removed_pipe_function(expr : Expr) -> Bool {
   for expr = expr {

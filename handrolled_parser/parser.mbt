@@ -255,6 +255,7 @@ fn State::parse_fun_binder(self : Self) -> (@syntax.TypeName?, @syntax.Binder) {
     self.expect_token(TK_COLONCOLON)
     let loc_func_name = self.peek_location()
     let func_name = self.expect_luident(context="name of `fn`")
+    self.reject_removed_operator_method(func_name, loc_func_name)
     (Some(type_name), @syntax.Binder::{ name: func_name, loc: loc_func_name, })
   }
 
@@ -4205,6 +4206,7 @@ fn State::parse_prefix_expr(
             self.skip()
             match self.peek_token() {
               LPAREN => {
+                self.reject_removed_operator_method(name, label_loc)
                 let args = self.surround_series(
                     left=TK_LPAREN,
                     right=TK_RPAREN,
@@ -4236,6 +4238,9 @@ fn State::parse_prefix_expr(
           DOTDOT => {
             self.skip()
             let label = self.parse_label(context="method name")
+            if self.peek_token() is LPAREN {
+              self.reject_removed_operator_method(label.name, label.loc)
+            }
             let args = self.surround_series(
                 left=TK_LPAREN,
                 right=TK_RPAREN,
@@ -4777,6 +4782,7 @@ fn State::parse_coloncolon_expr(self : Self) -> @syntax.Expr {
     LIDENT(_) => {
       // TypeName::method
       let method_name = self.parse_label(context="")
+      self.reject_removed_operator_method(method_name.name, method_name.loc)
       let loc = self.loc_start_with(spos)
       Method(type_name~, method_name~, loc~)
     }
