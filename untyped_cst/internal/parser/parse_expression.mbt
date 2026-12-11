@@ -723,6 +723,38 @@ fn parse_expr_statement_until(
 }
 
 ///|
+/// The grouping nodes are syntax shells, not arbitrary descendant expressions.
+fn removed_pipe_function(node : CstNode) -> Bool {
+  for node = node {
+    match node.kind {
+      Expr_Group | Expr_Block => {
+        guard node.first_child_with_label("body") is Some(body) else {
+          break false
+        }
+        let items = body.children_with_label("item")
+        guard items.length() == 1 else { break false }
+        continue items[0]
+      }
+      Expr_Function => {
+        guard node.first_child_with_label("params") is Some(params) else {
+          break false
+        }
+        let items = params.children_with_label("item")
+        guard items.length() == 1 && items[0].kind is Parameter_Positional else {
+          break false
+        }
+        let arrow = node
+          .first_child_with_label("fn_kind")
+          .map(kind => kind.kind is FnKind_Arrow)
+          .unwrap_or(false)
+        break !arrow || items[0].first_child_with_label("type") is Some(_)
+      }
+      _ => break false
+    }
+  }
+}
+
+///|
 fn parse_expr_pipe(
   state : ParserState,
   boundary : ExprBoundary,
@@ -768,6 +800,7 @@ fn parse_expr_pipe(
         } else {
           []
         }
+        let pipe_loc = state.peek().map(item => mk_loc(item.1, item.2))
         if state.consume_any() is Some(op) {
           push_child(children, Some("op"), op)
         } else {
@@ -775,6 +808,14 @@ fn parse_expr_pipe(
         }
         let reports_before_rhs = state.reports.length()
         let rhs = parse_pipe_rhs(state, boundary, forward=pipe_kind is TK_PIPE)
+        if pipe_kind is TK_PIPE &&
+          state.reports.length() == reports_before_rhs &&
+          removed_pipe_function(rhs) {
+          state.report(
+            pipe_loc.unwrap_or(rhs.loc),
+            "A single named pipeline parameter must use an untyped arrow function, such as `name => { ... }`.",
+          )
+        }
         push_child(
           children,
           Some("rhs"),

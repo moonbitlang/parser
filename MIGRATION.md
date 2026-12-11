@@ -22,6 +22,7 @@ The following forms remain rejected by the parser implementations themselves:
 | `writer <? "text"` | Use explicit control flow and ordinary `<+` writing |
 | `writer <+ { "key": value }` | Construct the value explicitly and use the appropriate writing API |
 | A direct parenthesized arrow after `\|>`, such as `value \|> (x) => { ... }` | Use `value \|> x => { ... }`, or group the entire function expression |
+| A single named parameter using `fn` or a type annotation on the right of `\|>`, including grouped forms | Use an untyped arrow such as `value \|> x => { ... }` |
 | `try? expr`, `f!()` or `fn f!()` | Use the current error-handling syntax |
 | Functional `loop` expressions or `for { ... }` | Use a `for` loop with explicit binders or `for ;; { ... }` |
 | `typealias`, `traitalias`, `fnalias`, `type!`, or `extern type T` | Use current type declarations, imports and attributes |
@@ -41,6 +42,12 @@ declarations with compiler-invalid signatures or modifiers.
 Patterns and control transfers are preserved without checking their semantic
 constraints. Interpolation source is retained without the removed validation
 pass reparsing it.
+
+Forward-pipe restrictions are checked as each pipe is parsed or reduced, after
+peeling only the right operand's grouping shells. Ordinary function expressions,
+zero/multiple parameters, discarded parameters, untyped grouped arrows and
+reverse pipes remain accepted. The checks do not inspect call arguments or
+function bodies and do not require CST lowering or an AST validation pass.
 
 Literal escape removals are checked while scanning the original spelling, with
 separate rules for Char, Byte, String, Bytes and regex text. Byte/Bytes hex and

@@ -42,6 +42,10 @@ their token tests continue to compare upstream exports. Add modern syntax
 success tests separately. Do not hide or discard diagnostics to keep an old
 fixture in the successful AST corpus.
 
+`pipeline_test_error_poly_iter` is a token-only fixture with a removed
+single-parameter `|> fn (...)` operand. It is also covered by the parser rejection
+runner; its source and token reference remain intact.
+
 `lexer-rejected-fixtures.txt` separately classifies historical imports that now
 produce lexical errors. Their generated lexer tests require at least one lexical
 error and still compare every token and span with a fresh upstream export.

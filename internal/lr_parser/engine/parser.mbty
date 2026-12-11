@@ -1620,11 +1620,20 @@ backward_pipeline_rhs -> Expr
   }
   ;
 
+forward_pipeline_link -> Expr
+  : "|>" forward_pipeline_atom {
+    if removed_pipe_function($2) {
+      $1.reject(@tokens.PIPE, $loc($1), [])
+    }
+    $2
+  }
+  ;
+
 pipe_expr -> Expr
   : infix_expr "<|" backward_pipeline_rhs {
     RevPipe(lhs = $1, rhs = $3, loc = mk_loc($sloc))
   }
-  | infix_expr non_empty_list(preceded("|>", forward_pipeline_atom)) {
+  | infix_expr non_empty_list(forward_pipeline_link) {
     let mut result = $1
     for rhs in $2 {
       let loc = result.loc().merge(rhs.loc())

@@ -3639,6 +3639,20 @@ fn State::try_parse_arrow_fn_expr(
 }
 
 ///|
+fn removed_pipe_function(expr : @syntax.Expr) -> Bool {
+  for expr = expr {
+    match expr {
+      Group(expr~, ..) => continue expr
+      Function(
+        func={ parameters: More(Positional(ty~, ..), tail=Empty), kind, .. },
+        ..
+      ) => break !(kind is Arrow) || ty is Some(_)
+      _ => break false
+    }
+  }
+}
+
+///|
 fn State::parse_pipe_expr(self : Self, parsed~ : @syntax.Expr?) -> @syntax.Expr {
   if self.mode is Panic(loc~, ..) {
     return Hole(loc~, kind=Synthesized)
@@ -3669,7 +3683,9 @@ fn State::parse_pipe_expr(self : Self, parsed~ : @syntax.Expr?) -> @syntax.Expr 
     }
     match self.peek_token() {
       PIPE => {
+        let pipe_loc = self.peek_location()
         self.skip()
+        let reports_before_rhs = self.diagnostics.length()
         let rhs = if self.peek_token() is LIDENT(_) &&
           self.peek_token(nth=1) is FAT_ARROW {
           let binder_loc = self.peek_location()
@@ -3707,6 +3723,13 @@ fn State::parse_pipe_expr(self : Self, parsed~ : @syntax.Expr?) -> @syntax.Expr 
               // allow `lhs |> infix_expr`, the typer will check infix_expr in a later stage.
               self.parse_infix_expr(parsed~)
           }
+        }
+        if self.diagnostics.length() == reports_before_rhs &&
+          removed_pipe_function(rhs) {
+          self.report_error({
+            loc: pipe_loc,
+            msg: "A single named pipeline parameter must use an untyped arrow function, such as `name => { ... }`.",
+          })
         }
         let loc = self.loc_start_with(spos)
         if !dropping {

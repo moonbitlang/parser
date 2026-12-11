@@ -19,10 +19,9 @@ test "file entry points parse declarations without contextual validation" {
 test "expression entry points preserve ASTs without contextual validation" {
   for
     source in [
-      "g(((_)))", "(_).method()", "x.op_get()", "T::op_as_view", "x |> (fn(a) { a })",
-      "x |> (((a : Int) => a))", "x is [u7le(v)]", "x is value..<=_", "x is (0 with value = 1)",
-      "{ break }", "{ continue }", "label~: while true { break }", "{ guard! true else { () }; value }",
-      "\"😀\\{g(_)}\"",
+      "g(((_)))", "(_).method()", "x.op_get()", "T::op_as_view", "x is [u7le(v)]",
+      "x is value..<=_", "x is (0 with value = 1)", "{ break }", "{ continue }",
+      "label~: while true { break }", "{ guard! true else { () }; value }", "\"😀\\{g(_)}\"",
     ] {
     let lex = @lexer.tokens_from_string(source, comment=false)
     assert_true(lex.errors.is_empty(), msg=source)

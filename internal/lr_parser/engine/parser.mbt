@@ -6069,6 +6069,7 @@ priv enum YYSymbol {
   NT_arrow_fn_prefix
   NT_arrow_fn_prefix_no_constraint
   NT_backward_pipeline_rhs
+  NT_forward_pipeline_link
   NT_pipe_expr
   NT_quantifier_expr
   NT_quantifier_body_expr
@@ -6177,7 +6178,7 @@ priv enum YYSymbol {
   NT_list_commas_labeled_expr_
   NT_non_empty_list_commas_no_trailing_separated_pair_binder_EQUAL_expr__
   NT_non_empty_list_commas_pattern_
-  NT_non_empty_list_preceded_PIPE_forward_pipeline_atom__
+  NT_non_empty_list_forward_pipeline_link_
   NT_list_commas_with_trailing_info_record_defn_single_
   NT_list_commas_record_defn_single_
   NT_list_commas_map_expr_elem_
@@ -19753,7 +19754,7 @@ fn yy_action_229(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2429|    record_constr_decl option(SEMI) { (List([]), Some($1)) }
+// 2438|    record_constr_decl option(SEMI) { (List([]), Some($1)) }
 fn yy_action_230(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_FunDecl(_dollar1)
   YYObj__List_FieldDecl___FunDecl__(
@@ -19764,9 +19765,9 @@ fn yy_action_230(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2430|    non_empty_list_semi_rev_aux(record_decl_field) option(SEMI) {
-// 2431|    ($1.rev(), None)
-// 2432|  }
+// 2439|    non_empty_list_semi_rev_aux(record_decl_field) option(SEMI) {
+// 2440|    ($1.rev(), None)
+// 2441|  }
 fn yy_action_231(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_List_FieldDecl_(_dollar1)
   YYObj__List_FieldDecl___FunDecl__(
@@ -19779,17 +19780,17 @@ fn yy_action_231(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2393|    attributes visibility option("mut") lident_string ":" type_ {
-// 2394|    {
-// 2395|      name: { label: $4, loc: mk_loc($loc($4)) },
-// 2396|      ty: $6,
-// 2397|      mut_: $3 is Some(_),
-// 2398|      vis: $2,
-// 2399|      loc: mk_loc($sloc),
-// 2400|      attrs: $1,
-// 2401|      doc: DocString::empty()
-// 2402|    }
-// 2403|  }
+// 2402|    attributes visibility option("mut") lident_string ":" type_ {
+// 2403|    {
+// 2404|      name: { label: $4, loc: mk_loc($loc($4)) },
+// 2405|      ty: $6,
+// 2406|      mut_: $3 is Some(_),
+// 2407|      vis: $2,
+// 2408|      loc: mk_loc($sloc),
+// 2409|      attrs: $1,
+// 2410|      doc: DocString::empty()
+// 2411|    }
+// 2412|  }
 fn yy_action_232(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_877(_args[0:0])
   let _sub_action_1_result = yy_action_878(_args[0:0])
@@ -19837,17 +19838,17 @@ fn yy_action_232(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2393|    attributes visibility option("mut") lident_string ":" type_ {
-// 2394|    {
-// 2395|      name: { label: $4, loc: mk_loc($loc($4)) },
-// 2396|      ty: $6,
-// 2397|      mut_: $3 is Some(_),
-// 2398|      vis: $2,
-// 2399|      loc: mk_loc($sloc),
-// 2400|      attrs: $1,
-// 2401|      doc: DocString::empty()
-// 2402|    }
-// 2403|  }
+// 2402|    attributes visibility option("mut") lident_string ":" type_ {
+// 2403|    {
+// 2404|      name: { label: $4, loc: mk_loc($loc($4)) },
+// 2405|      ty: $6,
+// 2406|      mut_: $3 is Some(_),
+// 2407|      vis: $2,
+// 2408|      loc: mk_loc($sloc),
+// 2409|      attrs: $1,
+// 2410|      doc: DocString::empty()
+// 2411|    }
+// 2412|  }
 fn yy_action_233(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_877(_args[0:0])
   let _sub_action_1_result = yy_action_881(_args[0:1])
@@ -19899,17 +19900,17 @@ fn yy_action_233(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2393|    attributes visibility option("mut") lident_string ":" type_ {
-// 2394|    {
-// 2395|      name: { label: $4, loc: mk_loc($loc($4)) },
-// 2396|      ty: $6,
-// 2397|      mut_: $3 is Some(_),
-// 2398|      vis: $2,
-// 2399|      loc: mk_loc($sloc),
-// 2400|      attrs: $1,
-// 2401|      doc: DocString::empty()
-// 2402|    }
-// 2403|  }
+// 2402|    attributes visibility option("mut") lident_string ":" type_ {
+// 2403|    {
+// 2404|      name: { label: $4, loc: mk_loc($loc($4)) },
+// 2405|      ty: $6,
+// 2406|      mut_: $3 is Some(_),
+// 2407|      vis: $2,
+// 2408|      loc: mk_loc($sloc),
+// 2409|      attrs: $1,
+// 2410|      doc: DocString::empty()
+// 2411|    }
+// 2412|  }
 fn yy_action_234(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_877(_args[0:0])
   let _sub_action_1_result = yy_action_886(_args[0:2])
@@ -19961,17 +19962,17 @@ fn yy_action_234(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2393|    attributes visibility option("mut") lident_string ":" type_ {
-// 2394|    {
-// 2395|      name: { label: $4, loc: mk_loc($loc($4)) },
-// 2396|      ty: $6,
-// 2397|      mut_: $3 is Some(_),
-// 2398|      vis: $2,
-// 2399|      loc: mk_loc($sloc),
-// 2400|      attrs: $1,
-// 2401|      doc: DocString::empty()
-// 2402|    }
-// 2403|  }
+// 2402|    attributes visibility option("mut") lident_string ":" type_ {
+// 2403|    {
+// 2404|      name: { label: $4, loc: mk_loc($loc($4)) },
+// 2405|      ty: $6,
+// 2406|      mut_: $3 is Some(_),
+// 2407|      vis: $2,
+// 2408|      loc: mk_loc($sloc),
+// 2409|      attrs: $1,
+// 2410|      doc: DocString::empty()
+// 2411|    }
+// 2412|  }
 fn yy_action_235(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_887(_args[0:1])
   let _sub_action_1_result = yy_action_878(_args[1:1])
@@ -20023,17 +20024,17 @@ fn yy_action_235(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2393|    attributes visibility option("mut") lident_string ":" type_ {
-// 2394|    {
-// 2395|      name: { label: $4, loc: mk_loc($loc($4)) },
-// 2396|      ty: $6,
-// 2397|      mut_: $3 is Some(_),
-// 2398|      vis: $2,
-// 2399|      loc: mk_loc($sloc),
-// 2400|      attrs: $1,
-// 2401|      doc: DocString::empty()
-// 2402|    }
-// 2403|  }
+// 2402|    attributes visibility option("mut") lident_string ":" type_ {
+// 2403|    {
+// 2404|      name: { label: $4, loc: mk_loc($loc($4)) },
+// 2405|      ty: $6,
+// 2406|      mut_: $3 is Some(_),
+// 2407|      vis: $2,
+// 2408|      loc: mk_loc($sloc),
+// 2409|      attrs: $1,
+// 2410|      doc: DocString::empty()
+// 2411|    }
+// 2412|  }
 fn yy_action_236(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_887(_args[0:1])
   let _sub_action_1_result = yy_action_881(_args[1:2])
@@ -20127,17 +20128,17 @@ fn yy_action_238(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2393|    attributes visibility option("mut") lident_string ":" type_ {
-// 2394|    {
-// 2395|      name: { label: $4, loc: mk_loc($loc($4)) },
-// 2396|      ty: $6,
-// 2397|      mut_: $3 is Some(_),
-// 2398|      vis: $2,
-// 2399|      loc: mk_loc($sloc),
-// 2400|      attrs: $1,
-// 2401|      doc: DocString::empty()
-// 2402|    }
-// 2403|  }
+// 2402|    attributes visibility option("mut") lident_string ":" type_ {
+// 2403|    {
+// 2404|      name: { label: $4, loc: mk_loc($loc($4)) },
+// 2405|      ty: $6,
+// 2406|      mut_: $3 is Some(_),
+// 2407|      vis: $2,
+// 2408|      loc: mk_loc($sloc),
+// 2409|      attrs: $1,
+// 2410|      doc: DocString::empty()
+// 2411|    }
+// 2412|  }
 fn yy_action_239(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_887(_args[0:1])
   let _sub_action_1_result = yy_action_886(_args[1:3])
@@ -20224,24 +20225,24 @@ fn yy_action_240(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2407|    attributes is_async "fn" optional_type_parameters binder "(" list_commas(trait_method_param) ")" func_return_type {
-// 2408|    let (return_type, error_type, nocancel_) = $9
-// 2409|    {
-// 2410|      type_name: None,
-// 2411|      name: $5,
-// 2412|      is_async: $2,
-// 2413|      decl_params: Some($7),
-// 2414|      params_loc: mk_loc($loc($7)),
-// 2415|      quantifiers: $4,
-// 2416|      return_type,
-// 2417|      error_type,
-// 2418|      nocancel_,
-// 2419|      vis: Default,
-// 2420|      doc: DocString::empty(),
-// 2421|      attrs: $1,
-// 2422|      loc: mk_loc($sloc)
-// 2423|    }
-// 2424|  }
+// 2416|    attributes is_async "fn" optional_type_parameters binder "(" list_commas(trait_method_param) ")" func_return_type {
+// 2417|    let (return_type, error_type, nocancel_) = $9
+// 2418|    {
+// 2419|      type_name: None,
+// 2420|      name: $5,
+// 2421|      is_async: $2,
+// 2422|      decl_params: Some($7),
+// 2423|      params_loc: mk_loc($loc($7)),
+// 2424|      quantifiers: $4,
+// 2425|      return_type,
+// 2426|      error_type,
+// 2427|      nocancel_,
+// 2428|      vis: Default,
+// 2429|      doc: DocString::empty(),
+// 2430|      attrs: $1,
+// 2431|      loc: mk_loc($sloc)
+// 2432|    }
+// 2433|  }
 fn yy_action_241(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_887(_args[0:1])
   let _sub_action_1_result = yy_action_879(_args[1:2])
@@ -20317,24 +20318,24 @@ fn yy_action_241(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2407|    attributes is_async "fn" optional_type_parameters binder "(" list_commas(trait_method_param) ")" func_return_type {
-// 2408|    let (return_type, error_type, nocancel_) = $9
-// 2409|    {
-// 2410|      type_name: None,
-// 2411|      name: $5,
-// 2412|      is_async: $2,
-// 2413|      decl_params: Some($7),
-// 2414|      params_loc: mk_loc($loc($7)),
-// 2415|      quantifiers: $4,
-// 2416|      return_type,
-// 2417|      error_type,
-// 2418|      nocancel_,
-// 2419|      vis: Default,
-// 2420|      doc: DocString::empty(),
-// 2421|      attrs: $1,
-// 2422|      loc: mk_loc($sloc)
-// 2423|    }
-// 2424|  }
+// 2416|    attributes is_async "fn" optional_type_parameters binder "(" list_commas(trait_method_param) ")" func_return_type {
+// 2417|    let (return_type, error_type, nocancel_) = $9
+// 2418|    {
+// 2419|      type_name: None,
+// 2420|      name: $5,
+// 2421|      is_async: $2,
+// 2422|      decl_params: Some($7),
+// 2423|      params_loc: mk_loc($loc($7)),
+// 2424|      quantifiers: $4,
+// 2425|      return_type,
+// 2426|      error_type,
+// 2427|      nocancel_,
+// 2428|      vis: Default,
+// 2429|      doc: DocString::empty(),
+// 2430|      attrs: $1,
+// 2431|      loc: mk_loc($sloc)
+// 2432|    }
+// 2433|  }
 fn yy_action_242(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_887(_args[0:1])
   let _sub_action_1_result = yy_action_880(_args[1:1])
@@ -20406,24 +20407,24 @@ fn yy_action_242(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2407|    attributes is_async "fn" optional_type_parameters binder "(" list_commas(trait_method_param) ")" func_return_type {
-// 2408|    let (return_type, error_type, nocancel_) = $9
-// 2409|    {
-// 2410|      type_name: None,
-// 2411|      name: $5,
-// 2412|      is_async: $2,
-// 2413|      decl_params: Some($7),
-// 2414|      params_loc: mk_loc($loc($7)),
-// 2415|      quantifiers: $4,
-// 2416|      return_type,
-// 2417|      error_type,
-// 2418|      nocancel_,
-// 2419|      vis: Default,
-// 2420|      doc: DocString::empty(),
-// 2421|      attrs: $1,
-// 2422|      loc: mk_loc($sloc)
-// 2423|    }
-// 2424|  }
+// 2416|    attributes is_async "fn" optional_type_parameters binder "(" list_commas(trait_method_param) ")" func_return_type {
+// 2417|    let (return_type, error_type, nocancel_) = $9
+// 2418|    {
+// 2419|      type_name: None,
+// 2420|      name: $5,
+// 2421|      is_async: $2,
+// 2422|      decl_params: Some($7),
+// 2423|      params_loc: mk_loc($loc($7)),
+// 2424|      quantifiers: $4,
+// 2425|      return_type,
+// 2426|      error_type,
+// 2427|      nocancel_,
+// 2428|      vis: Default,
+// 2429|      doc: DocString::empty(),
+// 2430|      attrs: $1,
+// 2431|      loc: mk_loc($sloc)
+// 2432|    }
+// 2433|  }
 fn yy_action_243(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_877(_args[0:0])
   let _sub_action_1_result = yy_action_879(_args[0:1])
@@ -20495,24 +20496,24 @@ fn yy_action_243(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2407|    attributes is_async "fn" optional_type_parameters binder "(" list_commas(trait_method_param) ")" func_return_type {
-// 2408|    let (return_type, error_type, nocancel_) = $9
-// 2409|    {
-// 2410|      type_name: None,
-// 2411|      name: $5,
-// 2412|      is_async: $2,
-// 2413|      decl_params: Some($7),
-// 2414|      params_loc: mk_loc($loc($7)),
-// 2415|      quantifiers: $4,
-// 2416|      return_type,
-// 2417|      error_type,
-// 2418|      nocancel_,
-// 2419|      vis: Default,
-// 2420|      doc: DocString::empty(),
-// 2421|      attrs: $1,
-// 2422|      loc: mk_loc($sloc)
-// 2423|    }
-// 2424|  }
+// 2416|    attributes is_async "fn" optional_type_parameters binder "(" list_commas(trait_method_param) ")" func_return_type {
+// 2417|    let (return_type, error_type, nocancel_) = $9
+// 2418|    {
+// 2419|      type_name: None,
+// 2420|      name: $5,
+// 2421|      is_async: $2,
+// 2422|      decl_params: Some($7),
+// 2423|      params_loc: mk_loc($loc($7)),
+// 2424|      quantifiers: $4,
+// 2425|      return_type,
+// 2426|      error_type,
+// 2427|      nocancel_,
+// 2428|      vis: Default,
+// 2429|      doc: DocString::empty(),
+// 2430|      attrs: $1,
+// 2431|      loc: mk_loc($sloc)
+// 2432|    }
+// 2433|  }
 fn yy_action_244(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_877(_args[0:0])
   let _sub_action_1_result = yy_action_880(_args[0:0])
@@ -20580,9 +20581,9 @@ fn yy_action_244(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2433|    non_empty_list_semi_rev_aux(record_decl_field) SEMI record_constr_decl option(SEMI) {
-// 2434|    ($1.rev(), Some($3))
-// 2435|  }
+// 2442|    non_empty_list_semi_rev_aux(record_decl_field) SEMI record_constr_decl option(SEMI) {
+// 2443|    ($1.rev(), Some($3))
+// 2444|  }
 fn yy_action_245(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_List_FieldDecl_(_dollar1)
   guard! _args[2].0 is YYObj_FunDecl(_dollar3)
@@ -20619,7 +20620,7 @@ fn yy_action_247(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2428|    { (List([]), None) }
+// 2437|    { (List([]), None) }
 fn yy_action_248(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj__List_FieldDecl___FunDecl__(
     ({();  (List([]), None) 
@@ -21956,7 +21957,7 @@ fn yy_action_294(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2109|    STRING { ($1, mk_loc($sloc)) }
+// 2118|    STRING { ($1, mk_loc($sloc)) }
 fn yy_action_892(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_StringLiteral(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -22324,9 +22325,9 @@ fn yy_action_304(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2048|    UIDENT COLON separated_nonempty_list(PLUS, tvar_constraint) {
-// 2049|    { name: $1, constraints: $3, name_loc: mk_loc($loc($1)) }
-// 2050|  }
+// 2057|    UIDENT COLON separated_nonempty_list(PLUS, tvar_constraint) {
+// 2058|    { name: $1, constraints: $3, name_loc: mk_loc($loc($1)) }
+// 2059|  }
 fn yy_action_305(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   guard! _args[2].0 is YYObj__list_List_TypeVarConstraint_(_dollar3)
@@ -22342,7 +22343,7 @@ fn yy_action_305(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2059|    qual_ident_ty { { trait_: $1, loc: mk_loc($sloc) } }
+// 2068|    qual_ident_ty { { trait_: $1, loc: mk_loc($sloc) } }
 fn yy_action_306(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_LongIdent(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -22382,9 +22383,9 @@ fn yy_action_308(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2045|    UIDENT {
-// 2046|    { name: $1, constraints: List([]), name_loc: mk_loc($loc($1)) }
-// 2047|  }
+// 2054|    UIDENT {
+// 2055|    { name: $1, constraints: List([]), name_loc: mk_loc($loc($1)) }
+// 2056|  }
 fn yy_action_309(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   let _start_pos_of_item0 = _args[0].1
@@ -22575,16 +22576,16 @@ fn yy_action_314(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2457|    attributes UIDENT option(delimited("(", non_empty_list_commas(constructor_param), ")")) option(eq_int_tag) {
-// 2458|    {
-// 2459|      name: { name: $2, loc: mk_loc($loc($2)) },
-// 2460|      args: $3,
-// 2461|      tag: $4,
-// 2462|      loc: mk_loc($sloc),
-// 2463|      attrs: $1,
-// 2464|      doc: DocString::empty()
-// 2465|    }
-// 2466|  }
+// 2466|    attributes UIDENT option(delimited("(", non_empty_list_commas(constructor_param), ")")) option(eq_int_tag) {
+// 2467|    {
+// 2468|      name: { name: $2, loc: mk_loc($loc($2)) },
+// 2469|      args: $3,
+// 2470|      tag: $4,
+// 2471|      loc: mk_loc($sloc),
+// 2472|      attrs: $1,
+// 2473|      doc: DocString::empty()
+// 2474|    }
+// 2475|  }
 fn yy_action_315(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_877(_args[0:0])
   guard! _args[0].0 is YYObj_String(_dollar2)
@@ -22624,16 +22625,16 @@ fn yy_action_315(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2457|    attributes UIDENT option(delimited("(", non_empty_list_commas(constructor_param), ")")) option(eq_int_tag) {
-// 2458|    {
-// 2459|      name: { name: $2, loc: mk_loc($loc($2)) },
-// 2460|      args: $3,
-// 2461|      tag: $4,
-// 2462|      loc: mk_loc($sloc),
-// 2463|      attrs: $1,
-// 2464|      doc: DocString::empty()
-// 2465|    }
-// 2466|  }
+// 2466|    attributes UIDENT option(delimited("(", non_empty_list_commas(constructor_param), ")")) option(eq_int_tag) {
+// 2467|    {
+// 2468|      name: { name: $2, loc: mk_loc($loc($2)) },
+// 2469|      args: $3,
+// 2470|      tag: $4,
+// 2471|      loc: mk_loc($sloc),
+// 2472|      attrs: $1,
+// 2473|      doc: DocString::empty()
+// 2474|    }
+// 2475|  }
 fn yy_action_316(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_887(_args[0:1])
   guard! _args[1].0 is YYObj_String(_dollar2)
@@ -22689,7 +22690,7 @@ fn yy_action_317(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2470|    "=" INT { ($2, mk_loc($loc($2))) }
+// 2479|    "=" INT { ($2, mk_loc($loc($2))) }
 fn yy_action_895(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_String(_dollar2)
   let _start_pos_of_item1 = _args[1].1
@@ -22712,13 +22713,13 @@ fn yy_action_318(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2439|    option("mut") type_ {
-// 2440|    {
-// 2441|      ty: $2,
-// 2442|      mut_: $1 is Some(_),
-// 2443|      label: None
-// 2444|    }
-// 2445|  }
+// 2448|    option("mut") type_ {
+// 2449|    {
+// 2450|      ty: $2,
+// 2451|      mut_: $1 is Some(_),
+// 2452|      label: None
+// 2453|    }
+// 2454|  }
 fn yy_action_319(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_Type(_dollar2)
   guard! _args[0].0 is YYObj_Option_Unit_(_dollar1)
@@ -22736,14 +22737,14 @@ fn yy_action_319(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2446|    option("mut") POST_LABEL ":" type_ {
-// 2447|    let label = Label::{ name: $2, loc: mk_loc($loc($2)).trim_last_char() }
-// 2448|    {
-// 2449|      ty: $4,
-// 2450|      mut_: $1 is Some(_),
-// 2451|      label: Some(label)
-// 2452|    }
-// 2453|  }
+// 2455|    option("mut") POST_LABEL ":" type_ {
+// 2456|    let label = Label::{ name: $2, loc: mk_loc($loc($2)).trim_last_char() }
+// 2457|    {
+// 2458|      ty: $4,
+// 2459|      mut_: $1 is Some(_),
+// 2460|      label: Some(label)
+// 2461|    }
+// 2462|  }
 fn yy_action_320(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_String(_dollar2)
   let _start_pos_of_item1 = _args[1].1
@@ -23490,7 +23491,7 @@ fn yy_action_356(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2054|    UIDENT { { name: Some($1), loc: mk_loc($sloc) } }
+// 2063|    UIDENT { { name: Some($1), loc: mk_loc($sloc) } }
 fn yy_action_357(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -23507,7 +23508,7 @@ fn yy_action_357(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2055|    "_" { { name: None, loc: mk_loc($sloc) } }
+// 2064|    "_" { { name: None, loc: mk_loc($sloc) } }
 fn yy_action_358(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -23636,16 +23637,16 @@ fn yy_action_366(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1990|    "[|" "for" non_empty_list_commas(pattern) "in" infix_expr foreach_optional_loop_vars_infix option(preceded("if", infix_expr)) "=>" expr "|]" {
-// 1991|    let (init, continue_block) = $6
-// 1992|    ListComprehension(
-// 1993|      kind = Foreach(patterns = $3, expr = $5, init~, continue_block~),
-// 1994|      guard_ = $7,
-// 1995|      body = $9,
-// 1996|      is_iter = true,
-// 1997|      loc = mk_loc($sloc)
-// 1998|    )
-// 1999|  }
+// 1999|    "[|" "for" non_empty_list_commas(pattern) "in" infix_expr foreach_optional_loop_vars_infix option(preceded("if", infix_expr)) "=>" expr "|]" {
+// 2000|    let (init, continue_block) = $6
+// 2001|    ListComprehension(
+// 2002|      kind = Foreach(patterns = $3, expr = $5, init~, continue_block~),
+// 2003|      guard_ = $7,
+// 2004|      body = $9,
+// 2005|      is_iter = true,
+// 2006|      loc = mk_loc($sloc)
+// 2007|    )
+// 2008|  }
 fn yy_action_367(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[5].0 is YYObj__List__Binder__Expr____List__Binder__Expr___(
     _dollar6
@@ -23713,16 +23714,16 @@ fn yy_action_367(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2010|    "[|" "for" list_comp_for_header option(preceded("if", infix_expr)) "=>" expr "|]" {
-// 2011|    let (binders, condition, continue_block, for_loc) = $3
-// 2012|    ListComprehension(
-// 2013|      kind = For(binders~, condition~, continue_block~, for_loc~),
-// 2014|      guard_ = $4,
-// 2015|      body = $6,
-// 2016|      is_iter = true,
-// 2017|      loc = mk_loc($sloc)
-// 2018|    )
-// 2019|  }
+// 2019|    "[|" "for" list_comp_for_header option(preceded("if", infix_expr)) "=>" expr "|]" {
+// 2020|    let (binders, condition, continue_block, for_loc) = $3
+// 2021|    ListComprehension(
+// 2022|      kind = For(binders~, condition~, continue_block~, for_loc~),
+// 2023|      guard_ = $4,
+// 2024|      body = $6,
+// 2025|      is_iter = true,
+// 2026|      loc = mk_loc($sloc)
+// 2027|    )
+// 2028|  }
 fn yy_action_368(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj__List__Binder__Expr____Expr___List__Binder__Expr____Location_(
     _dollar3
@@ -23776,7 +23777,7 @@ fn yy_action_368(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2021|    "[|" list_commas(spreadable_elem) "|]" { @syntax.make_array_expr(loc = mk_loc($sloc), is_iter = true, $2) }
+// 2030|    "[|" list_commas(spreadable_elem) "|]" { @syntax.make_array_expr(loc = mk_loc($sloc), is_iter = true, $2) }
 fn yy_action_369(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -23925,16 +23926,16 @@ fn yy_action_375(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1980|    "[" "for" non_empty_list_commas(pattern) "in" infix_expr foreach_optional_loop_vars_infix option(preceded("if", infix_expr)) "=>" expr "]" {
-// 1981|    let (init, continue_block) = $6
-// 1982|    ListComprehension(
-// 1983|      kind = Foreach(patterns = $3, expr = $5, init~, continue_block~),
-// 1984|      guard_ = $7,
-// 1985|      body = $9,
-// 1986|      is_iter = false,
-// 1987|      loc = mk_loc($sloc)
-// 1988|    )
-// 1989|  }
+// 1989|    "[" "for" non_empty_list_commas(pattern) "in" infix_expr foreach_optional_loop_vars_infix option(preceded("if", infix_expr)) "=>" expr "]" {
+// 1990|    let (init, continue_block) = $6
+// 1991|    ListComprehension(
+// 1992|      kind = Foreach(patterns = $3, expr = $5, init~, continue_block~),
+// 1993|      guard_ = $7,
+// 1994|      body = $9,
+// 1995|      is_iter = false,
+// 1996|      loc = mk_loc($sloc)
+// 1997|    )
+// 1998|  }
 fn yy_action_376(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[5].0 is YYObj__List__Binder__Expr____List__Binder__Expr___(
     _dollar6
@@ -24012,16 +24013,16 @@ fn yy_action_377(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2000|    "[" "for" list_comp_for_header option(preceded("if", infix_expr)) "=>" expr "]" {
-// 2001|    let (binders, condition, continue_block, for_loc) = $3
-// 2002|    ListComprehension(
-// 2003|      kind = For(binders~, condition~, continue_block~, for_loc~),
-// 2004|      guard_ = $4,
-// 2005|      body = $6,
-// 2006|      is_iter = false,
-// 2007|      loc = mk_loc($sloc)
-// 2008|    )
-// 2009|  }
+// 2009|    "[" "for" list_comp_for_header option(preceded("if", infix_expr)) "=>" expr "]" {
+// 2010|    let (binders, condition, continue_block, for_loc) = $3
+// 2011|    ListComprehension(
+// 2012|      kind = For(binders~, condition~, continue_block~, for_loc~),
+// 2013|      guard_ = $4,
+// 2014|      body = $6,
+// 2015|      is_iter = false,
+// 2016|      loc = mk_loc($sloc)
+// 2017|    )
+// 2018|  }
 fn yy_action_378(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj__List__Binder__Expr____Expr___List__Binder__Expr____Location_(
     _dollar3
@@ -24098,7 +24099,7 @@ fn yy_action_380(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2239|    "{" "}" { Record(fields = List([]), is_closed = true, loc = mk_loc($sloc)) }
+// 2248|    "{" "}" { Record(fields = List([]), is_closed = true, loc = mk_loc($sloc)) }
 fn yy_action_381(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -24118,7 +24119,7 @@ fn yy_action_381(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2240|    "{" ".." option(",") "}" { Record(fields = List([]), is_closed = false, loc = mk_loc($sloc)) }
+// 2249|    "{" ".." option(",") "}" { Record(fields = List([]), is_closed = false, loc = mk_loc($sloc)) }
 fn yy_action_382(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -24146,10 +24147,10 @@ fn yy_action_382(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2241|    "{" non_empty_fields_pat "}" {
-// 2242|    let (fields, is_closed) = $2
-// 2243|    Record(fields~, is_closed~, loc = mk_loc($sloc))
-// 2244|  }
+// 2250|    "{" non_empty_fields_pat "}" {
+// 2251|    let (fields, is_closed) = $2
+// 2252|    Record(fields~, is_closed~, loc = mk_loc($sloc))
+// 2253|  }
 fn yy_action_383(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj__List_FieldPat___Bool_(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -24177,10 +24178,10 @@ fn yy_action_383(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2245|    "{" non_empty_map_elems_pat "}" {
-// 2246|    let (elems, is_closed) = $2
-// 2247|    Map(elems~, is_closed~, loc = mk_loc($sloc))
-// 2248|  }
+// 2254|    "{" non_empty_map_elems_pat "}" {
+// 2255|    let (elems, is_closed) = $2
+// 2256|    Map(elems~, is_closed~, loc = mk_loc($sloc))
+// 2257|  }
 fn yy_action_384(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj__List_MapPatElem___Bool_(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -24208,7 +24209,7 @@ fn yy_action_384(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2504|    non_empty_list_commas(fields_pat_single) { ($1, true) }
+// 2513|    non_empty_list_commas(fields_pat_single) { ($1, true) }
 fn yy_action_385(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_List_FieldPat_(_dollar1)
   YYObj__List_FieldPat___Bool_(
@@ -24219,7 +24220,7 @@ fn yy_action_385(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2505|    non_empty_list_commas_with_tail(fields_pat_single) ".." option(",") { ($1, false) }
+// 2514|    non_empty_list_commas_with_tail(fields_pat_single) ".." option(",") { ($1, false) }
 fn yy_action_386(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_List_FieldPat_(_dollar1)
   YYObj__List_FieldPat___Bool_(
@@ -24230,7 +24231,7 @@ fn yy_action_386(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2522|    non_empty_list_commas(map_elem_pat) { ($1, true) }
+// 2531|    non_empty_list_commas(map_elem_pat) { ($1, true) }
 fn yy_action_387(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_List_MapPatElem_(_dollar1)
   YYObj__List_MapPatElem___Bool_(
@@ -24241,7 +24242,7 @@ fn yy_action_387(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2523|    non_empty_list_commas_with_tail(map_elem_pat) ".." option(",") { ($1, false) }
+// 2532|    non_empty_list_commas_with_tail(map_elem_pat) ".." option(",") { ($1, false) }
 fn yy_action_388(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_List_MapPatElem_(_dollar1)
   YYObj__List_MapPatElem___Bool_(
@@ -24252,7 +24253,7 @@ fn yy_action_388(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2509|    fpat_labeled_pattern { $1 }
+// 2518|    fpat_labeled_pattern { $1 }
 fn yy_action_389(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_899(_args[0:3])
   guard! _sub_action_0_result is YYObj_FieldPat(_dollar1)
@@ -24264,7 +24265,7 @@ fn yy_action_389(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2514|    label ":" pattern { @syntax.make_field_pat(loc = mk_loc($sloc), $1, $3, false) }
+// 2523|    label ":" pattern { @syntax.make_field_pat(loc = mk_loc($sloc), $1, $3, false) }
 fn yy_action_899(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_900(_args[0:1])
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -24291,7 +24292,7 @@ fn yy_action_899(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2510|   fpat_label_pun { $1 }
+// 2519|   fpat_label_pun { $1 }
 fn yy_action_390(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_901(_args[0:1])
   guard! _sub_action_0_result is YYObj_FieldPat(_dollar1)
@@ -24303,7 +24304,7 @@ fn yy_action_390(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2518|    label { @syntax.make_field_pat(loc = mk_loc($sloc), $1, @syntax.label_to_pat(loc = mk_loc($sloc), $1), true) }
+// 2527|    label { @syntax.make_field_pat(loc = mk_loc($sloc), $1, @syntax.label_to_pat(loc = mk_loc($sloc), $1), true) }
 fn yy_action_901(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_900(_args[0:1])
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -24424,15 +24425,15 @@ fn yy_action_399(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2527|    map_syntax_key option("?") ":" pattern {
-// 2528|    {
-// 2529|      key: $1,
-// 2530|      pat: $4,
-// 2531|      match_absent: $2 is Some(_),
-// 2532|      key_loc: mk_loc($loc($1)),
-// 2533|      loc: mk_loc($sloc)
-// 2534|    }
-// 2535|  }
+// 2536|    map_syntax_key option("?") ":" pattern {
+// 2537|    {
+// 2538|      key: $1,
+// 2539|      pat: $4,
+// 2540|      match_absent: $2 is Some(_),
+// 2541|      key_loc: mk_loc($loc($1)),
+// 2542|      loc: mk_loc($sloc)
+// 2543|    }
+// 2544|  }
 fn yy_action_902(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Constant(_dollar1)
   guard! _args[3].0 is YYObj_Pattern(_dollar4)
@@ -24473,7 +24474,7 @@ fn yy_action_902(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2238|    "[" array_sub_patterns "]" { Array(pats = $2, loc = mk_loc($sloc)) }
+// 2247|    "[" array_sub_patterns "]" { Array(pats = $2, loc = mk_loc($sloc)) }
 fn yy_action_400(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_ArrayPatterns(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -24498,7 +24499,7 @@ fn yy_action_400(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2266|    ".." binder { Binder($2) }
+// 2275|    ".." binder { Binder($2) }
 fn yy_action_401(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[1:2])
   guard! _sub_action_0_result is YYObj_Binder(_dollar2)
@@ -24510,7 +24511,7 @@ fn yy_action_401(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2267|    ".." "_" { Underscore }
+// 2276|    ".." "_" { Underscore }
 fn yy_action_402(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_DotDotBinder(
     ({();  Underscore 
@@ -24520,7 +24521,7 @@ fn yy_action_402(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2268|    ".." { NoBinder }
+// 2277|    ".." { NoBinder }
 fn yy_action_403(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_DotDotBinder(
     ({();  NoBinder 
@@ -24530,12 +24531,12 @@ fn yy_action_403(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2274|    array_sub_pattern "," array_sub_patterns {
-// 2275|    match $3 {
-// 2276|      Closed(ps) => Closed(ps.prepend($1))
-// 2277|      Open(ps1, ps2, b) => Open(ps1.prepend($1), ps2, b)
-// 2278|    }
-// 2279|  }
+// 2283|    array_sub_pattern "," array_sub_patterns {
+// 2284|    match $3 {
+// 2285|      Closed(ps) => Closed(ps.prepend($1))
+// 2286|      Open(ps1, ps2, b) => Open(ps1.prepend($1), ps2, b)
+// 2287|    }
+// 2288|  }
 fn yy_action_404(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_ArrayPatterns(_dollar3)
   guard! _args[0].0 is YYObj_ArrayPattern(_dollar1)
@@ -24552,7 +24553,7 @@ fn yy_action_404(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2273|    array_sub_pattern { Closed(@list.singleton($1)) }
+// 2282|    array_sub_pattern { Closed(@list.singleton($1)) }
 fn yy_action_405(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_ArrayPattern(_dollar1)
   YYObj_ArrayPatterns(
@@ -24563,7 +24564,7 @@ fn yy_action_405(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2280|    dotdot_binder "," non_empty_list_commas(array_sub_pattern) { Open(List([]), $3, $1) }
+// 2289|    dotdot_binder "," non_empty_list_commas(array_sub_pattern) { Open(List([]), $3, $1) }
 fn yy_action_406(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_List_ArrayPattern_(_dollar3)
   guard! _args[0].0 is YYObj_DotDotBinder(_dollar1)
@@ -24575,7 +24576,7 @@ fn yy_action_406(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2252|    pattern { Pattern($1) }
+// 2261|    pattern { Pattern($1) }
 fn yy_action_407(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   YYObj_ArrayPattern(
@@ -24586,9 +24587,9 @@ fn yy_action_407(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2232|    "(" pattern "with" non_empty_list_commas(with_pattern_binding) ")" {
-// 2233|    With(pat = $2, bindings = $4, loc = mk_loc($sloc))
-// 2234|  }
+// 2241|    "(" pattern "with" non_empty_list_commas(with_pattern_binding) ")" {
+// 2242|    With(pat = $2, bindings = $4, loc = mk_loc($sloc))
+// 2243|  }
 fn yy_action_408(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_Pattern(_dollar2)
   guard! _args[3].0 is YYObj_List__Binder__Expr__(_dollar4)
@@ -24635,11 +24636,11 @@ fn yy_action_409(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2474|    label_pun "," list_commas_with_trailing_info(record_defn_single) {
-// 2475|    let (fs, trailing) = $3
-// 2476|    let trailing_mark = if fs.is_empty() || trailing { TrailingMark::Comma } else { None }
-// 2477|    (fs.prepend($1), trailing_mark)
-// 2478|  }
+// 2483|    label_pun "," list_commas_with_trailing_info(record_defn_single) {
+// 2484|    let (fs, trailing) = $3
+// 2485|    let trailing_mark = if fs.is_empty() || trailing { TrailingMark::Comma } else { None }
+// 2486|    (fs.prepend($1), trailing_mark)
+// 2487|  }
 fn yy_action_410(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_903(_args[0:1])
   guard! _args[2].0 is YYObj__List_FieldDef___Bool_(_dollar3)
@@ -24656,10 +24657,10 @@ fn yy_action_410(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2479|    labeled_expr option(",") {
-// 2480|    let trailing_mark = if $2 is Some(_) { TrailingMark::Comma } else { None }
-// 2481|    (@list.singleton($1), trailing_mark)
-// 2482|  }
+// 2488|    labeled_expr option(",") {
+// 2489|    let trailing_mark = if $2 is Some(_) { TrailingMark::Comma } else { None }
+// 2490|    (@list.singleton($1), trailing_mark)
+// 2491|  }
 fn yy_action_411(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_904(_args[0:3])
   guard! _args[3].0 is YYObj_Option_Unit_(_dollar2)
@@ -24675,11 +24676,11 @@ fn yy_action_411(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2483|    labeled_expr "," non_empty_list_commas_with_trailing_info(record_defn_single) {
-// 2484|    let (fs, trailing) = $3
-// 2485|    let trailing_mark = if trailing { TrailingMark::Comma } else { None }
-// 2486|    (fs.prepend($1), trailing_mark)
-// 2487|  }
+// 2492|    labeled_expr "," non_empty_list_commas_with_trailing_info(record_defn_single) {
+// 2493|    let (fs, trailing) = $3
+// 2494|    let trailing_mark = if trailing { TrailingMark::Comma } else { None }
+// 2495|    (fs.prepend($1), trailing_mark)
+// 2496|  }
 fn yy_action_412(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_904(_args[0:3])
   guard! _args[4].0 is YYObj__List_FieldDef___Bool_(_dollar3)
@@ -24696,10 +24697,10 @@ fn yy_action_412(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1897|    "{" record_defn "}" {
-// 1898|    let (fs, trailing) = $2
-// 1899|    @syntax.make_record_expr(loc = mk_loc($sloc), trailing~, None, fs)
-// 1900|  }
+// 1906|    "{" record_defn "}" {
+// 1907|    let (fs, trailing) = $2
+// 1908|    @syntax.make_record_expr(loc = mk_loc($sloc), trailing~, None, fs)
+// 1909|  }
 fn yy_action_413(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj__List_FieldDef___TrailingMark_(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -24727,9 +24728,9 @@ fn yy_action_413(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1906|    "{" ".." expr "}" {
-// 1907|    RecordUpdate(type_name = None, record = $3, fields = List([]), loc = mk_loc($sloc))
-// 1908|  }
+// 1915|    "{" ".." expr "}" {
+// 1916|    RecordUpdate(type_name = None, record = $3, fields = List([]), loc = mk_loc($sloc))
+// 1917|  }
 fn yy_action_414(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_Expr(_dollar3)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -24760,9 +24761,9 @@ fn yy_action_414(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1912|    "{" ".." expr "," list_commas(record_defn_single) "}" {
-// 1913|    RecordUpdate(type_name = None, record = $3, fields = $5, loc = mk_loc($sloc))
-// 1914|  }
+// 1921|    "{" ".." expr "," list_commas(record_defn_single) "}" {
+// 1922|    RecordUpdate(type_name = None, record = $3, fields = $5, loc = mk_loc($sloc))
+// 1923|  }
 fn yy_action_415(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_Expr(_dollar3)
   guard! _args[4].0 is YYObj_List_FieldDef_(_dollar5)
@@ -24802,18 +24803,18 @@ fn yy_action_415(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1918|    "{" semi_expr_semi_opt "}" {
-// 1919|    let (expr, trailing) = $2
-// 1920|    match expr {
-// 1921|      Ident(id = { name: Ident(name~), loc }, ..) => {
-// 1922|        let label = Label::{ name, loc }
-// 1923|        let field = @syntax.make_field_def(loc = mk_loc($sloc), label, expr, true)
-// 1924|        let trailing_mark = if trailing { TrailingMark::Semi } else { None }
-// 1925|        @syntax.make_record_expr(loc = mk_loc($sloc), trailing = trailing_mark, None, @list.singleton(field))
-// 1926|      }
-// 1927|      _ => Group(expr~, group = Brace, loc = mk_loc($sloc))
-// 1928|    }
-// 1929|  }
+// 1927|    "{" semi_expr_semi_opt "}" {
+// 1928|    let (expr, trailing) = $2
+// 1929|    match expr {
+// 1930|      Ident(id = { name: Ident(name~), loc }, ..) => {
+// 1931|        let label = Label::{ name, loc }
+// 1932|        let field = @syntax.make_field_def(loc = mk_loc($sloc), label, expr, true)
+// 1933|        let trailing_mark = if trailing { TrailingMark::Semi } else { None }
+// 1934|        @syntax.make_record_expr(loc = mk_loc($sloc), trailing = trailing_mark, None, @list.singleton(field))
+// 1935|      }
+// 1936|      _ => Group(expr~, group = Brace, loc = mk_loc($sloc))
+// 1937|    }
+// 1938|  }
 fn yy_action_416(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_905(_args[1:2])
   guard! _sub_action_0_result is YYObj__Expr__Bool_(_dollar2)
@@ -24873,9 +24874,9 @@ fn yy_action_905(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1930|    "{" list_commas(map_expr_elem) "}" {
-// 1931|    Map(elems = $2, loc = mk_loc($sloc))
-// 1932|  }
+// 1939|    "{" list_commas(map_expr_elem) "}" {
+// 1940|    Map(elems = $2, loc = mk_loc($sloc))
+// 1941|  }
 fn yy_action_417(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_List_MapExprElem_(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -24925,7 +24926,7 @@ fn yy_action_419(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2102|    simple_constant { $1 }
+// 2111|    simple_constant { $1 }
 fn yy_action_420(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Constant(_dollar1)
   YYObj_Constant(
@@ -24936,7 +24937,7 @@ fn yy_action_420(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2103|    MINUS INT { make_int("-" + $2) }
+// 2112|    MINUS INT { make_int("-" + $2) }
 fn yy_action_421(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_String(_dollar2)
   YYObj_Constant(
@@ -24947,7 +24948,7 @@ fn yy_action_421(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2104|    MINUS DOUBLE { make_double("-" + $2) }
+// 2113|    MINUS DOUBLE { make_double("-" + $2) }
 fn yy_action_422(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_String(_dollar2)
   YYObj_Constant(
@@ -24958,7 +24959,7 @@ fn yy_action_422(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2105|    MINUS FLOAT { make_float("-" + $2) }
+// 2114|    MINUS FLOAT { make_float("-" + $2) }
 fn yy_action_423(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_String(_dollar2)
   YYObj_Constant(
@@ -24998,11 +24999,11 @@ fn yy_action_424(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1901|    type_name COLONCOLON "{" list_commas_with_trailing_info(record_defn_single) "}" {
-// 1902|    let (fs, trailing) = $4
-// 1903|    let trailing_mark = if trailing { TrailingMark::Comma } else { None }
-// 1904|    @syntax.make_record_expr(loc = mk_loc($sloc), trailing = trailing_mark, Some($1), fs)
-// 1905|  }
+// 1910|    type_name COLONCOLON "{" list_commas_with_trailing_info(record_defn_single) "}" {
+// 1911|    let (fs, trailing) = $4
+// 1912|    let trailing_mark = if trailing { TrailingMark::Comma } else { None }
+// 1913|    @syntax.make_record_expr(loc = mk_loc($sloc), trailing = trailing_mark, Some($1), fs)
+// 1914|  }
 fn yy_action_425(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[3].0 is YYObj__List_FieldDef___Bool_(_dollar4)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -25040,9 +25041,9 @@ fn yy_action_425(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1909|    type_name COLONCOLON "{" ".." expr "}" {
-// 1910|    RecordUpdate(type_name = Some($1), record = $5, fields = List([]), loc = mk_loc($sloc))
-// 1911|  }
+// 1918|    type_name COLONCOLON "{" ".." expr "}" {
+// 1919|    RecordUpdate(type_name = Some($1), record = $5, fields = List([]), loc = mk_loc($sloc))
+// 1920|  }
 fn yy_action_426(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_TypeName(_dollar1)
   guard! _args[4].0 is YYObj_Expr(_dollar5)
@@ -25082,9 +25083,9 @@ fn yy_action_426(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1915|    type_name COLONCOLON "{" ".." expr "," list_commas(record_defn_single) "}" {
-// 1916|    RecordUpdate(type_name = Some($1), record = $5, fields = $7, loc = mk_loc($sloc))
-// 1917|  }
+// 1924|    type_name COLONCOLON "{" ".." expr "," list_commas(record_defn_single) "}" {
+// 1925|    RecordUpdate(type_name = Some($1), record = $5, fields = $7, loc = mk_loc($sloc))
+// 1926|  }
 fn yy_action_427(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_TypeName(_dollar1)
   guard! _args[4].0 is YYObj_Expr(_dollar5)
@@ -25421,16 +25422,16 @@ fn yy_action_444(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1963|    simple_expr ".." lident_string "(" list_commas(argument) ")" {
-// 1964|    let method_name = Label::{ name: $3, loc: mk_loc($loc($3)) }
-// 1965|    DotApply(
-// 1966|      self = $1,
-// 1967|      method_name~,
-// 1968|      args = $5,
-// 1969|      return_self = true,
-// 1970|      loc = mk_loc($sloc)
-// 1971|    )
-// 1972|  }
+// 1972|    simple_expr ".." lident_string "(" list_commas(argument) ")" {
+// 1973|    let method_name = Label::{ name: $3, loc: mk_loc($loc($3)) }
+// 1974|    DotApply(
+// 1975|      self = $1,
+// 1976|      method_name~,
+// 1977|      args = $5,
+// 1978|      return_self = true,
+// 1979|      loc = mk_loc($sloc)
+// 1980|    )
+// 1981|  }
 fn yy_action_445(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_889(_args[2:3])
   guard! _sub_action_0_result is YYObj_String(_dollar3)
@@ -25481,7 +25482,7 @@ fn yy_action_445(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1780|    "!" prefix_expr { make_unot(loc = mk_loc($sloc), $2) }
+// 1789|    "!" prefix_expr { make_unot(loc = mk_loc($sloc), $2) }
 fn yy_action_446(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -26635,16 +26636,16 @@ fn yy_action_477(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1953|    simple_expr DOT_LIDENT "(" list_commas(argument) ")" {
-// 1954|    let method_name = Label::{ name: $2, loc: mk_loc($loc($2)) }
-// 1955|    DotApply(
-// 1956|      self = $1,
-// 1957|      method_name~,
-// 1958|      args = $4,
-// 1959|      return_self = false,
-// 1960|      loc = mk_loc($sloc)
-// 1961|    )
-// 1962|  }
+// 1962|    simple_expr DOT_LIDENT "(" list_commas(argument) ")" {
+// 1963|    let method_name = Label::{ name: $2, loc: mk_loc($loc($2)) }
+// 1964|    DotApply(
+// 1965|      self = $1,
+// 1966|      method_name~,
+// 1967|      args = $4,
+// 1968|      return_self = false,
+// 1969|      loc = mk_loc($sloc)
+// 1970|    )
+// 1971|  }
 fn yy_action_478(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_String(_dollar2)
   let _start_pos_of_item1 = _args[1].1
@@ -26690,7 +26691,7 @@ fn yy_action_478(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1794|    simple_expr accessor { Field($1, $2) }
+// 1803|    simple_expr accessor { Field($1, $2) }
 fn yy_action_479(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_911(_args[1:2])
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -26703,9 +26704,9 @@ fn yy_action_479(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1973|    simple_expr accessor %prec prec_field {
-// 1974|    Field(record = $1, accessor = $2, loc = mk_loc($sloc))
-// 1975|  }
+// 1982|    simple_expr accessor %prec prec_field {
+// 1983|    Field(record = $1, accessor = $2, loc = mk_loc($sloc))
+// 1984|  }
 fn yy_action_480(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_911(_args[1:2])
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -26730,13 +26731,13 @@ fn yy_action_480(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2030|    DOT_LIDENT {
-// 2031|    if $1 == "_" {
-// 2032|      Newtype(loc = mk_loc($loc($1)))
-// 2033|    } else {
-// 2034|      Label({ name: $1, loc: mk_loc($sloc) })
-// 2035|    }
-// 2036|  }
+// 2039|    DOT_LIDENT {
+// 2040|    if $1 == "_" {
+// 2041|      Newtype(loc = mk_loc($loc($1)))
+// 2042|    } else {
+// 2043|      Label({ name: $1, loc: mk_loc($sloc) })
+// 2044|    }
+// 2045|  }
 fn yy_action_911(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   let _start_pos_of_item0 = _args[0].1
@@ -26761,7 +26762,7 @@ fn yy_action_911(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1794|    simple_expr accessor { Field($1, $2) }
+// 1803|    simple_expr accessor { Field($1, $2) }
 fn yy_action_481(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_912(_args[1:2])
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -26774,7 +26775,7 @@ fn yy_action_481(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1795|    simple_expr "[" expr "]" { Array($1, $3) }
+// 1804|    simple_expr "[" expr "]" { Array($1, $3) }
 fn yy_action_482(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[2].0 is YYObj_Expr(_dollar3)
@@ -26786,9 +26787,9 @@ fn yy_action_482(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1941|    simple_expr "[" expr "]" {
-// 1942|    ArrayGet(array = $1, index = $3, loc = mk_loc($sloc))
-// 1943|  }
+// 1950|    simple_expr "[" expr "]" {
+// 1951|    ArrayGet(array = $1, index = $3, loc = mk_loc($sloc))
+// 1952|  }
 fn yy_action_483(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[2].0 is YYObj_Expr(_dollar3)
@@ -26820,15 +26821,15 @@ fn yy_action_483(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1944|    simple_expr "[" option(expr) ":" option(expr) "]" {
-// 1945|    ArrayGetSlice(
-// 1946|      array = $1,
-// 1947|      start_index = $3,
-// 1948|      end_index = $5,
-// 1949|      index_loc = mk_loc(($loc($2).0, $loc($6).1)),
-// 1950|      loc = mk_loc($sloc)
-// 1951|    )
-// 1952|  }
+// 1953|    simple_expr "[" option(expr) ":" option(expr) "]" {
+// 1954|    ArrayGetSlice(
+// 1955|      array = $1,
+// 1956|      start_index = $3,
+// 1957|      end_index = $5,
+// 1958|      index_loc = mk_loc(($loc($2).0, $loc($6).1)),
+// 1959|      loc = mk_loc($sloc)
+// 1960|    )
+// 1961|  }
 fn yy_action_484(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[2].0 is YYObj_Option_Expr_(_dollar3)
@@ -26879,12 +26880,12 @@ fn yy_action_484(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2152|    lident_string "?" {
-// 2153|    let loc = mk_loc($loc($1))
-// 2154|    let label = Label::{ name: $1, loc }
-// 2155|    let arg_value = @syntax.make_ident_expr(loc~, { name: Ident(name = $1), loc })
-// 2156|    { value: arg_value, kind: LabelledOptionPun(label~, question_loc = mk_loc($loc($2))) }
-// 2157|  }
+// 2161|    lident_string "?" {
+// 2162|    let loc = mk_loc($loc($1))
+// 2163|    let label = Label::{ name: $1, loc }
+// 2164|    let arg_value = @syntax.make_ident_expr(loc~, { name: Ident(name = $1), loc })
+// 2165|    { value: arg_value, kind: LabelledOptionPun(label~, question_loc = mk_loc($loc($2))) }
+// 2166|  }
 fn yy_action_485(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_889(_args[0:1])
   let _start_pos_of_item0 = _args[0].1
@@ -26905,7 +26906,7 @@ fn yy_action_485(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2133|    "?" { Some(mk_loc($sloc)) }
+// 2142|    "?" { Some(mk_loc($sloc)) }
 fn yy_action_486(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -26921,13 +26922,13 @@ fn yy_action_486(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2138|    label optional_question "=" expr {
-// 2139|    let arg_kind : ArgumentKind = match $2 {
-// 2140|      Some(question_loc) => LabelledOption(label = $1, question_loc~)
-// 2141|      None => Labelled($1)
-// 2142|    }
-// 2143|    { value: $4, kind: arg_kind }
-// 2144|  }
+// 2147|    label optional_question "=" expr {
+// 2148|    let arg_kind : ArgumentKind = match $2 {
+// 2149|      Some(question_loc) => LabelledOption(label = $1, question_loc~)
+// 2150|      None => Labelled($1)
+// 2151|    }
+// 2152|    { value: $4, kind: arg_kind }
+// 2153|  }
 fn yy_action_487(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_900(_args[0:1])
   guard! _args[1].0 is YYObj_Location_(_dollar2)
@@ -26947,7 +26948,7 @@ fn yy_action_487(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2134|     { None }
+// 2143|     { None }
 fn yy_action_488(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_Location_(
     ({();  None 
@@ -26957,12 +26958,12 @@ fn yy_action_488(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2146|    POST_LABEL {
-// 2147|    let label_loc = mk_loc($loc($1))
-// 2148|    let label = Label::{ name: $1, loc: label_loc }
-// 2149|    let arg_value = @syntax.label_to_expr(loc = label_loc.trim_last_char(), label)
-// 2150|    { value: arg_value, kind: LabelledPun(label) }
-// 2151|  }
+// 2155|    POST_LABEL {
+// 2156|    let label_loc = mk_loc($loc($1))
+// 2157|    let label = Label::{ name: $1, loc: label_loc }
+// 2158|    let arg_value = @syntax.label_to_expr(loc = label_loc.trim_last_char(), label)
+// 2159|    { value: arg_value, kind: LabelledPun(label) }
+// 2160|  }
 fn yy_action_489(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _start_pos_of_item0 = _args[0].1
   let _end_pos_of_item0 = _args[0].2
@@ -26980,7 +26981,7 @@ fn yy_action_489(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1859|    "(" binder ":" type_ ")" { Constraint(expr = @syntax.binder_to_expr($2), ty = $4, loc = mk_loc($sloc)) }
+// 1868|    "(" binder ":" type_ ")" { Constraint(expr = @syntax.binder_to_expr($2), ty = $4, loc = mk_loc($sloc)) }
 fn yy_action_490(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[1:2])
   guard! _sub_action_0_result is YYObj_Binder(_dollar2)
@@ -27129,7 +27130,7 @@ fn yy_action_495(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1835|    binder "," non_empty_tuple_elems_with_prefix { $3.prepend(@syntax.binder_to_expr($1)) }
+// 1844|    binder "," non_empty_tuple_elems_with_prefix { $3.prepend(@syntax.binder_to_expr($1)) }
 fn yy_action_496(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[0:1])
   guard! _args[2].0 is YYObj_List_Expr_(_dollar3)
@@ -28354,7 +28355,7 @@ fn yy_action_918(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2113|    "+=" { { name: Ident(name = "+"), loc: mk_loc($sloc) } }
+// 2122|    "+=" { { name: Ident(name = "+"), loc: mk_loc($sloc) } }
 fn yy_action_919(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -28424,7 +28425,7 @@ fn yy_action_920(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2114|    AUGMENTED_ASSIGNMENT { { name: Ident(name = $1), loc: mk_loc($sloc) } }
+// 2123|    AUGMENTED_ASSIGNMENT { { name: Ident(name = $1), loc: mk_loc($sloc) } }
 fn yy_action_921(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -29612,7 +29613,7 @@ fn yy_action_606(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1836|    "_" "," non_empty_tuple_elems_with_prefix { $3.prepend(Hole(loc = mk_loc($loc($1)), kind = Incomplete)) }
+// 1845|    "_" "," non_empty_tuple_elems_with_prefix { $3.prepend(Hole(loc = mk_loc($loc($1)), kind = Incomplete)) }
 fn yy_action_607(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_List_Expr_(_dollar3)
   let _start_pos_of_item0 = _args[0].1
@@ -29625,7 +29626,7 @@ fn yy_action_607(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1860|    "(" "_" ":" type_ ")" { Constraint(expr = Hole(loc = mk_loc($loc($2)), kind = Incomplete), ty = $4, loc = mk_loc($sloc)) }
+// 1869|    "(" "_" ":" type_ ")" { Constraint(expr = Hole(loc = mk_loc($loc($2)), kind = Incomplete), ty = $4, loc = mk_loc($sloc)) }
 fn yy_action_608(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _start_pos_of_item1 = _args[1].1
   let _end_pos_of_item1 = _args[1].2
@@ -29853,9 +29854,9 @@ fn yy_action_621(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1938|    simple_expr "(" list_commas(argument) ")" {
-// 1939|    Apply(func = $1, args = $3, loc = mk_loc($sloc))
-// 1940|  }
+// 1947|    simple_expr "(" list_commas(argument) ")" {
+// 1948|    Apply(func = $1, args = $3, loc = mk_loc($sloc))
+// 1949|  }
 fn yy_action_622(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[2].0 is YYObj_List_Argument_(_dollar3)
@@ -29898,7 +29899,7 @@ fn yy_action_623(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1793|    var { Var($1) }
+// 1802|    var { Var($1) }
 fn yy_action_624(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_924(_args[0:1])
   guard! _sub_action_0_result is YYObj_Var(_dollar1)
@@ -29910,7 +29911,7 @@ fn yy_action_624(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2063|    qual_ident { { name: $1, loc: mk_loc($sloc) } }
+// 2072|    qual_ident { { name: $1, loc: mk_loc($sloc) } }
 fn yy_action_924(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_LongIdent(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -29966,9 +29967,9 @@ fn yy_action_627(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1624|    infix_expr "<|" backward_pipeline_rhs {
-// 1625|    RevPipe(lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1626|  }
+// 1633|    infix_expr "<|" backward_pipeline_rhs {
+// 1634|    RevPipe(lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1635|  }
 fn yy_action_628(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[2].0 is YYObj_Expr(_dollar3)
@@ -29996,14 +29997,14 @@ fn yy_action_628(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1627|    infix_expr non_empty_list(preceded("|>", forward_pipeline_atom)) {
-// 1628|    let mut result = $1
-// 1629|    for rhs in $2 {
-// 1630|      let loc = result.loc().merge(rhs.loc())
-// 1631|      result = Pipe(lhs = result, rhs~, loc~)
-// 1632|    }
-// 1633|    result
-// 1634|  }
+// 1636|    infix_expr non_empty_list(forward_pipeline_link) {
+// 1637|    let mut result = $1
+// 1638|    for rhs in $2 {
+// 1639|      let loc = result.loc().merge(rhs.loc())
+// 1640|      result = Pipe(lhs = result, rhs~, loc~)
+// 1641|    }
+// 1642|    result
+// 1643|  }
 fn yy_action_629(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[1].0 is YYObj_List_Expr_(_dollar2)
@@ -30022,37 +30023,25 @@ fn yy_action_629(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 191|    X non_empty_list(X) { $2.prepend($1) }
+// 1624|    "|>" forward_pipeline_atom {
+// 1625|    if removed_pipe_function($2) {
+// 1626|      $1.reject(@tokens.PIPE, $loc($1), [])
+// 1627|    }
+// 1628|    $2
+// 1629|  }
 fn yy_action_630(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_925(_args[0:4])
-  guard! _args[4].0 is YYObj_List_Expr_(_dollar2)
-  guard! _sub_action_0_result is YYObj_Expr(_dollar1)
-  YYObj_List_Expr_(
-    ({();  _dollar2.prepend(_dollar1) 
-    })
-  )
-}
-
-///|
-// file:///./parser.mbty
-// 190|    X { @list.singleton($1) }
-fn yy_action_631(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_925(_args[0:4])
-  guard! _sub_action_0_result is YYObj_Expr(_dollar1)
-  YYObj_List_Expr_(
-    ({();  @list.singleton(_dollar1) 
-    })
-  )
-}
-
-///|
-// file:///./stdlib.mbty
-// 32|    L X { $2 }
-fn yy_action_925(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_926(_args[1:4])
+  let _sub_action_0_result = yy_action_925(_args[1:4])
   guard! _sub_action_0_result is YYObj_Expr(_dollar2)
+  guard! _args[0].0 is YYObj_ReductionContext(_dollar1)
+  let _start_pos_of_item0 = _args[0].1
+  let _end_pos_of_item0 = _args[0].2
   YYObj_Expr(
-    ({();  _dollar2 
+    ({(); 
+    if removed_pipe_function(_dollar2) {
+      _dollar1.reject(@tokens.PIPE, (_start_pos_of_item0, _end_pos_of_item0), [])
+    }
+    _dollar2
+  
     })
   )
 }
@@ -30065,7 +30054,7 @@ fn yy_action_925(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // 1618|    let func = make_arrow_fn(@list.singleton((Named($1), None)), $3, params_loc~, loc = fn_loc)
 // 1619|    Function(func~, loc = fn_loc)
 // 1620|  }
-fn yy_action_926(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_925(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[0:1])
   let _start_pos_of_item0 = _args[0].1
   let _end_pos_of_item0 = _args[0].2
@@ -30086,11 +30075,46 @@ fn yy_action_926(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
+// 1624|    "|>" forward_pipeline_atom {
+// 1625|    if removed_pipe_function($2) {
+// 1626|      $1.reject(@tokens.PIPE, $loc($1), [])
+// 1627|    }
+// 1628|    $2
+// 1629|  }
+fn yy_action_631(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  let _sub_action_0_result = yy_action_926(_args[1:2])
+  guard! _sub_action_0_result is YYObj_Expr(_dollar2)
+  guard! _args[0].0 is YYObj_ReductionContext(_dollar1)
+  let _start_pos_of_item0 = _args[0].1
+  let _end_pos_of_item0 = _args[0].2
+  YYObj_Expr(
+    ({(); 
+    if removed_pipe_function(_dollar2) {
+      _dollar1.reject(@tokens.PIPE, (_start_pos_of_item0, _end_pos_of_item0), [])
+    }
+    _dollar2
+  
+    })
+  )
+}
+
+///|
+// file:///./parser.mbty
+// 1614|    infix_expr { $1 }
+fn yy_action_926(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  guard! _args[0].0 is YYObj_Expr(_dollar1)
+  YYObj_Expr(
+    ({();  _dollar1 
+    })
+  )
+}
+
+///|
+// file:///./parser.mbty
 // 191|    X non_empty_list(X) { $2.prepend($1) }
 fn yy_action_632(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_927(_args[0:2])
-  guard! _args[2].0 is YYObj_List_Expr_(_dollar2)
-  guard! _sub_action_0_result is YYObj_Expr(_dollar1)
+  guard! _args[1].0 is YYObj_List_Expr_(_dollar2)
+  guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_List_Expr_(
     ({();  _dollar2.prepend(_dollar1) 
     })
@@ -30101,8 +30125,7 @@ fn yy_action_632(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // file:///./parser.mbty
 // 190|    X { @list.singleton($1) }
 fn yy_action_633(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_927(_args[0:2])
-  guard! _sub_action_0_result is YYObj_Expr(_dollar1)
+  guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_List_Expr_(
     ({();  @list.singleton(_dollar1) 
     })
@@ -30110,31 +30133,8 @@ fn yy_action_633(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 }
 
 ///|
-// file:///./stdlib.mbty
-// 32|    L X { $2 }
-fn yy_action_927(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_928(_args[1:2])
-  guard! _sub_action_0_result is YYObj_Expr(_dollar2)
-  YYObj_Expr(
-    ({();  _dollar2 
-    })
-  )
-}
-
-///|
 // file:///./parser.mbty
-// 1614|    infix_expr { $1 }
-fn yy_action_928(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  guard! _args[0].0 is YYObj_Expr(_dollar1)
-  YYObj_Expr(
-    ({();  _dollar1 
-    })
-  )
-}
-
-///|
-// file:///./parser.mbty
-// 1635|    infix_expr { $1 }
+// 1644|    infix_expr { $1 }
 fn yy_action_634(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Expr(
@@ -30145,9 +30145,9 @@ fn yy_action_634(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1639|    "∀" binder ":" type_ "," quantifier_body_expr {
-// 1640|    Quantifier(kind = Forall, binder = $2, binder_ty = $4, body = $6, loc = mk_loc($sloc))
-// 1641|  }
+// 1648|    "∀" binder ":" type_ "," quantifier_body_expr {
+// 1649|    Quantifier(kind = Forall, binder = $2, binder_ty = $4, body = $6, loc = mk_loc($sloc))
+// 1650|  }
 fn yy_action_635(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[1:2])
   guard! _sub_action_0_result is YYObj_Binder(_dollar2)
@@ -30189,9 +30189,9 @@ fn yy_action_635(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1642|    "∃" binder ":" type_ "," quantifier_body_expr {
-// 1643|    Quantifier(kind = Exists, binder = $2, binder_ty = $4, body = $6, loc = mk_loc($sloc))
-// 1644|  }
+// 1651|    "∃" binder ":" type_ "," quantifier_body_expr {
+// 1652|    Quantifier(kind = Exists, binder = $2, binder_ty = $4, body = $6, loc = mk_loc($sloc))
+// 1653|  }
 fn yy_action_636(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[1:2])
   guard! _sub_action_0_result is YYObj_Binder(_dollar2)
@@ -30233,7 +30233,7 @@ fn yy_action_636(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1648|    quantifier_expr { $1 }
+// 1657|    quantifier_expr { $1 }
 fn yy_action_637(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Expr(
@@ -30244,9 +30244,9 @@ fn yy_action_637(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1653|    infix_expr "→" infix_expr {
-// 1654|    Implies(lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1655|  }
+// 1662|    infix_expr "→" infix_expr {
+// 1663|    Implies(lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1664|  }
 fn yy_action_638(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[2].0 is YYObj_Expr(_dollar3)
@@ -30274,10 +30274,108 @@ fn yy_action_638(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
 fn yy_action_639(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  let _sub_action_0_result = yy_action_927(_args[1:2])
+  guard! _sub_action_0_result is YYObj_Var(_dollar2)
+  guard! _args[0].0 is YYObj_Expr(_dollar1)
+  guard! _args[2].0 is YYObj_Expr(_dollar3)
+  let _symbol_start_pos = if _args[0].1 != _args[0].2 {
+    _args[0].1
+  } else {
+    if _args[1].1 != _args[1].2 {
+      _args[1].1
+    } else {
+      if _args[2].1 != _args[2].2 {
+        _args[2].1
+      } else {
+        _args[2].2
+      }
+    }
+  }
+  let _end_pos = _args[2].2
+  YYObj_Expr(
+    ({(); 
+    Infix(op = _dollar2, lhs = _dollar1, rhs = _dollar3, loc = mk_loc((_symbol_start_pos, _end_pos)))
+  
+    })
+  )
+}
+
+///|
+// file:///./parser.mbty
+// 2127|    INFIX4 { { name: Ident(name = $1), loc: mk_loc($sloc) } }
+fn yy_action_927(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  guard! _args[0].0 is YYObj_String(_dollar1)
+  let _symbol_start_pos = if _args[0].1 != _args[0].2 {
+    _args[0].1
+  } else {
+    _args[0].2
+  }
+  let _end_pos = _args[0].2
+  YYObj_Var(
+    ({();  { name: Ident(name = _dollar1), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    })
+  )
+}
+
+///|
+// file:///./parser.mbty
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_640(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  let _sub_action_0_result = yy_action_928(_args[1:2])
+  guard! _sub_action_0_result is YYObj_Var(_dollar2)
+  guard! _args[0].0 is YYObj_Expr(_dollar1)
+  guard! _args[2].0 is YYObj_Expr(_dollar3)
+  let _symbol_start_pos = if _args[0].1 != _args[0].2 {
+    _args[0].1
+  } else {
+    if _args[1].1 != _args[1].2 {
+      _args[1].1
+    } else {
+      if _args[2].1 != _args[2].2 {
+        _args[2].1
+      } else {
+        _args[2].2
+      }
+    }
+  }
+  let _end_pos = _args[2].2
+  YYObj_Expr(
+    ({(); 
+    Infix(op = _dollar2, lhs = _dollar1, rhs = _dollar3, loc = mk_loc((_symbol_start_pos, _end_pos)))
+  
+    })
+  )
+}
+
+///|
+// file:///./parser.mbty
+// 2128|    INFIX3 { { name: Ident(name = $1), loc: mk_loc($sloc) } }
+fn yy_action_928(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  guard! _args[0].0 is YYObj_String(_dollar1)
+  let _symbol_start_pos = if _args[0].1 != _args[0].2 {
+    _args[0].1
+  } else {
+    _args[0].2
+  }
+  let _end_pos = _args[0].2
+  YYObj_Var(
+    ({();  { name: Ident(name = _dollar1), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    })
+  )
+}
+
+///|
+// file:///./parser.mbty
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_641(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_929(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30306,9 +30404,8 @@ fn yy_action_639(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2118|    INFIX4 { { name: Ident(name = $1), loc: mk_loc($sloc) } }
+// 2129|    STAR { { name: Ident(name = "*"), loc: mk_loc($sloc) } }
 fn yy_action_929(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  guard! _args[0].0 is YYObj_String(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
   } else {
@@ -30316,17 +30413,17 @@ fn yy_action_929(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   }
   let _end_pos = _args[0].2
   YYObj_Var(
-    ({();  { name: Ident(name = _dollar1), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    ({();  { name: Ident(name = "*"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
     })
   )
 }
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_640(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_642(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_930(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30355,7 +30452,7 @@ fn yy_action_640(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2119|    INFIX3 { { name: Ident(name = $1), loc: mk_loc($sloc) } }
+// 2130|    INFIX2 { { name: Ident(name = $1), loc: mk_loc($sloc) } }
 fn yy_action_930(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -30372,10 +30469,10 @@ fn yy_action_930(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_641(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_643(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_931(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30404,8 +30501,9 @@ fn yy_action_641(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2120|    STAR { { name: Ident(name = "*"), loc: mk_loc($sloc) } }
+// 2131|    INFIX1 { { name: Ident(name = $1), loc: mk_loc($sloc) } }
 fn yy_action_931(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  guard! _args[0].0 is YYObj_String(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
   } else {
@@ -30413,17 +30511,17 @@ fn yy_action_931(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   }
   let _end_pos = _args[0].2
   YYObj_Var(
-    ({();  { name: Ident(name = "*"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    ({();  { name: Ident(name = _dollar1), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
     })
   )
 }
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_642(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_644(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_932(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30452,9 +30550,8 @@ fn yy_action_642(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2121|    INFIX2 { { name: Ident(name = $1), loc: mk_loc($sloc) } }
+// 2132|    PLUS { { name: Ident(name = "+"), loc: mk_loc($sloc) } }
 fn yy_action_932(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  guard! _args[0].0 is YYObj_String(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
   } else {
@@ -30462,17 +30559,17 @@ fn yy_action_932(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   }
   let _end_pos = _args[0].2
   YYObj_Var(
-    ({();  { name: Ident(name = _dollar1), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    ({();  { name: Ident(name = "+"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
     })
   )
 }
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_643(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_645(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_933(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30501,9 +30598,8 @@ fn yy_action_643(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2122|    INFIX1 { { name: Ident(name = $1), loc: mk_loc($sloc) } }
+// 2133|    MINUS { { name: Ident(name = "-"), loc: mk_loc($sloc) } }
 fn yy_action_933(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  guard! _args[0].0 is YYObj_String(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
   } else {
@@ -30511,17 +30607,17 @@ fn yy_action_933(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   }
   let _end_pos = _args[0].2
   YYObj_Var(
-    ({();  { name: Ident(name = _dollar1), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    ({();  { name: Ident(name = "-"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
     })
   )
 }
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_644(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_646(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_934(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30550,7 +30646,7 @@ fn yy_action_644(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2123|    PLUS { { name: Ident(name = "+"), loc: mk_loc($sloc) } }
+// 2134|    AMPER { { name: Ident(name = "&"), loc: mk_loc($sloc) } }
 fn yy_action_934(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -30559,17 +30655,17 @@ fn yy_action_934(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   }
   let _end_pos = _args[0].2
   YYObj_Var(
-    ({();  { name: Ident(name = "+"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    ({();  { name: Ident(name = "&"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
     })
   )
 }
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_645(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_647(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_935(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30598,7 +30694,7 @@ fn yy_action_645(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2124|    MINUS { { name: Ident(name = "-"), loc: mk_loc($sloc) } }
+// 2135|    CARET { { name: Ident(name = "^"), loc: mk_loc($sloc) } }
 fn yy_action_935(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -30607,17 +30703,17 @@ fn yy_action_935(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   }
   let _end_pos = _args[0].2
   YYObj_Var(
-    ({();  { name: Ident(name = "-"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    ({();  { name: Ident(name = "^"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
     })
   )
 }
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_646(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_648(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_936(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30646,7 +30742,7 @@ fn yy_action_646(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2125|    AMPER { { name: Ident(name = "&"), loc: mk_loc($sloc) } }
+// 2136|    BAR { { name: Ident(name = "|"), loc: mk_loc($sloc) } }
 fn yy_action_936(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -30655,17 +30751,17 @@ fn yy_action_936(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   }
   let _end_pos = _args[0].2
   YYObj_Var(
-    ({();  { name: Ident(name = "&"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    ({();  { name: Ident(name = "|"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
     })
   )
 }
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_647(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_649(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_937(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30694,7 +30790,7 @@ fn yy_action_647(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2126|    CARET { { name: Ident(name = "^"), loc: mk_loc($sloc) } }
+// 2137|    AMPERAMPER { { name: Ident(name = "&&"), loc: mk_loc($sloc) } }
 fn yy_action_937(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -30703,17 +30799,17 @@ fn yy_action_937(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   }
   let _end_pos = _args[0].2
   YYObj_Var(
-    ({();  { name: Ident(name = "^"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
+    ({();  { name: Ident(name = "&&"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
     })
   )
 }
 
 ///|
 // file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_648(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1665|    infix_expr infixop infix_expr {
+// 1666|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
+// 1667|  }
+fn yy_action_650(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_938(_args[1:2])
   guard! _sub_action_0_result is YYObj_Var(_dollar2)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30742,104 +30838,8 @@ fn yy_action_648(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2127|    BAR { { name: Ident(name = "|"), loc: mk_loc($sloc) } }
+// 2138|    BARBAR { { name: Ident(name = "||"), loc: mk_loc($sloc) } }
 fn yy_action_938(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _symbol_start_pos = if _args[0].1 != _args[0].2 {
-    _args[0].1
-  } else {
-    _args[0].2
-  }
-  let _end_pos = _args[0].2
-  YYObj_Var(
-    ({();  { name: Ident(name = "|"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
-    })
-  )
-}
-
-///|
-// file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_649(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_939(_args[1:2])
-  guard! _sub_action_0_result is YYObj_Var(_dollar2)
-  guard! _args[0].0 is YYObj_Expr(_dollar1)
-  guard! _args[2].0 is YYObj_Expr(_dollar3)
-  let _symbol_start_pos = if _args[0].1 != _args[0].2 {
-    _args[0].1
-  } else {
-    if _args[1].1 != _args[1].2 {
-      _args[1].1
-    } else {
-      if _args[2].1 != _args[2].2 {
-        _args[2].1
-      } else {
-        _args[2].2
-      }
-    }
-  }
-  let _end_pos = _args[2].2
-  YYObj_Expr(
-    ({(); 
-    Infix(op = _dollar2, lhs = _dollar1, rhs = _dollar3, loc = mk_loc((_symbol_start_pos, _end_pos)))
-  
-    })
-  )
-}
-
-///|
-// file:///./parser.mbty
-// 2128|    AMPERAMPER { { name: Ident(name = "&&"), loc: mk_loc($sloc) } }
-fn yy_action_939(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _symbol_start_pos = if _args[0].1 != _args[0].2 {
-    _args[0].1
-  } else {
-    _args[0].2
-  }
-  let _end_pos = _args[0].2
-  YYObj_Var(
-    ({();  { name: Ident(name = "&&"), loc: mk_loc((_symbol_start_pos, _end_pos)) } 
-    })
-  )
-}
-
-///|
-// file:///./parser.mbty
-// 1656|    infix_expr infixop infix_expr {
-// 1657|    Infix(op = $2, lhs = $1, rhs = $3, loc = mk_loc($sloc))
-// 1658|  }
-fn yy_action_650(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_940(_args[1:2])
-  guard! _sub_action_0_result is YYObj_Var(_dollar2)
-  guard! _args[0].0 is YYObj_Expr(_dollar1)
-  guard! _args[2].0 is YYObj_Expr(_dollar3)
-  let _symbol_start_pos = if _args[0].1 != _args[0].2 {
-    _args[0].1
-  } else {
-    if _args[1].1 != _args[1].2 {
-      _args[1].1
-    } else {
-      if _args[2].1 != _args[2].2 {
-        _args[2].1
-      } else {
-        _args[2].2
-      }
-    }
-  }
-  let _end_pos = _args[2].2
-  YYObj_Expr(
-    ({(); 
-    Infix(op = _dollar2, lhs = _dollar1, rhs = _dollar3, loc = mk_loc((_symbol_start_pos, _end_pos)))
-  
-    })
-  )
-}
-
-///|
-// file:///./parser.mbty
-// 2129|    BARBAR { { name: Ident(name = "||"), loc: mk_loc($sloc) } }
-fn yy_action_940(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
   } else {
@@ -30854,7 +30854,7 @@ fn yy_action_940(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1649|    infix_expr { $1 }
+// 1658|    infix_expr { $1 }
 fn yy_action_651(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Expr(
@@ -30865,7 +30865,7 @@ fn yy_action_651(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1659|    postfix_expr { $1 }
+// 1668|    postfix_expr { $1 }
 fn yy_action_652(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Expr(
@@ -30876,9 +30876,9 @@ fn yy_action_652(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1663|    range_expr "as" type_name {
-// 1664|    As(expr = $1, trait_ = $3, loc = mk_loc($sloc))
-// 1665|  }
+// 1672|    range_expr "as" type_name {
+// 1673|    As(expr = $1, trait_ = $3, loc = mk_loc($sloc))
+// 1674|  }
 fn yy_action_653(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[2].0 is YYObj_TypeName(_dollar3)
@@ -30906,9 +30906,9 @@ fn yy_action_653(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1666|    range_expr "is" range_pattern {
-// 1667|    Is(expr = $1, pat = $3, loc = mk_loc($sloc))
-// 1668|  }
+// 1675|    range_expr "is" range_pattern {
+// 1676|    Is(expr = $1, pat = $3, loc = mk_loc($sloc))
+// 1677|  }
 fn yy_action_654(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[2].0 is YYObj_Pattern(_dollar3)
@@ -30936,10 +30936,10 @@ fn yy_action_654(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1669|    range_expr "=~" regex_match_rhs {
-// 1670|    let (pat, bindings) = $3
-// 1671|    RegexMatch(expr = $1, pat~, bindings~, loc = mk_loc($sloc))
-// 1672|  }
+// 1678|    range_expr "=~" regex_match_rhs {
+// 1679|    let (pat, bindings) = $3
+// 1680|    RegexMatch(expr = $1, pat~, bindings~, loc = mk_loc($sloc))
+// 1681|  }
 fn yy_action_655(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj__RegexPattern__List__Label__Binder____(_dollar3)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -30968,7 +30968,7 @@ fn yy_action_655(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1681|    regex_atom_pattern { ($1, List([])) }
+// 1690|    regex_atom_pattern { ($1, List([])) }
 fn yy_action_656(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_RegexPattern(_dollar1)
   YYObj__RegexPattern__List__Label__Binder____(
@@ -30979,7 +30979,7 @@ fn yy_action_656(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1682|    "(" regex_as_pattern "," list_commas(regex_match_binding) ")" { ($2, $4) }
+// 1691|    "(" regex_as_pattern "," list_commas(regex_match_binding) ")" { ($2, $4) }
 fn yy_action_657(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_RegexPattern(_dollar2)
   guard! _args[3].0 is YYObj_List__Label__Binder___(_dollar4)
@@ -31002,10 +31002,10 @@ fn yy_action_658(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1686|    lident_string "=" binder {
-// 1687|    let label = Label::{ name : $1, loc : mk_loc($loc($1)) }
-// 1688|    (label, Some($3))
-// 1689|  }
+// 1695|    lident_string "=" binder {
+// 1696|    let label = Label::{ name : $1, loc : mk_loc($loc($1)) }
+// 1697|    (label, Some($3))
+// 1698|  }
 fn yy_action_659(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_889(_args[0:1])
   let _sub_action_1_result = yy_action_883(_args[2:3])
@@ -31024,11 +31024,11 @@ fn yy_action_659(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1690|    lident_string "=" "_" {
-// 1691|    let label : Label = { name : $1, loc : mk_loc($loc($1)) }
-// 1692|    let binder : Binder = { name: "_", loc: mk_loc($loc($3)) }
-// 1693|    (label, Some(binder))
-// 1694|  }
+// 1699|    lident_string "=" "_" {
+// 1700|    let label : Label = { name : $1, loc : mk_loc($loc($1)) }
+// 1701|    let binder : Binder = { name: "_", loc: mk_loc($loc($3)) }
+// 1702|    (label, Some(binder))
+// 1703|  }
 fn yy_action_660(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_889(_args[0:1])
   guard! _sub_action_0_result is YYObj_String(_dollar1)
@@ -31048,10 +31048,10 @@ fn yy_action_660(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1695|    POST_LABEL {
-// 1696|    let label = Label::{ name : $1, loc : mk_loc($loc($1)) }
-// 1697|    (label, None)
-// 1698|  }
+// 1704|    POST_LABEL {
+// 1705|    let label = Label::{ name : $1, loc : mk_loc($loc($1)) }
+// 1706|    (label, None)
+// 1707|  }
 fn yy_action_661(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   let _start_pos_of_item0 = _args[0].1
@@ -31111,9 +31111,9 @@ fn yy_action_665(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1710|    regex_or_pattern "|" regex_sequence_pattern {
-// 1711|    Alternation(pat1 = $1, pat2 = $3, loc = mk_loc($sloc))
-// 1712|  }
+// 1719|    regex_or_pattern "|" regex_sequence_pattern {
+// 1720|    Alternation(pat1 = $1, pat2 = $3, loc = mk_loc($sloc))
+// 1721|  }
 fn yy_action_666(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_RegexPattern(_dollar1)
   guard! _args[2].0 is YYObj_RegexPattern(_dollar3)
@@ -31141,7 +31141,7 @@ fn yy_action_666(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1702|    regex_or_pattern { $1 }
+// 1711|    regex_or_pattern { $1 }
 fn yy_action_667(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_RegexPattern(_dollar1)
   YYObj_RegexPattern(
@@ -31152,9 +31152,9 @@ fn yy_action_667(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1703|    regex_atom_pattern "as" binder {
-// 1704|    Alias(pat = $1, binder = $3, loc = mk_loc($sloc))
-// 1705|  }
+// 1712|    regex_atom_pattern "as" binder {
+// 1713|    Alias(pat = $1, binder = $3, loc = mk_loc($sloc))
+// 1714|  }
 fn yy_action_668(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[2:3])
   guard! _args[0].0 is YYObj_RegexPattern(_dollar1)
@@ -31183,7 +31183,7 @@ fn yy_action_668(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1716|    regex_atom_pattern { $1 }
+// 1725|    regex_atom_pattern { $1 }
 fn yy_action_669(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_RegexPattern(_dollar1)
   YYObj_RegexPattern(
@@ -31194,9 +31194,9 @@ fn yy_action_669(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1717|    regex_sequence_pattern "+" regex_atom_pattern {
-// 1718|    Sequence(pat1 = $1, pat2 = $3, loc = mk_loc($sloc))
-// 1719|  }
+// 1726|    regex_sequence_pattern "+" regex_atom_pattern {
+// 1727|    Sequence(pat1 = $1, pat2 = $3, loc = mk_loc($sloc))
+// 1728|  }
 fn yy_action_670(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_RegexPattern(_dollar1)
   guard! _args[2].0 is YYObj_RegexPattern(_dollar3)
@@ -31224,7 +31224,7 @@ fn yy_action_670(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1709|    regex_sequence_pattern { $1 }
+// 1718|    regex_sequence_pattern { $1 }
 fn yy_action_671(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_RegexPattern(_dollar1)
   YYObj_RegexPattern(
@@ -31235,7 +31235,7 @@ fn yy_action_671(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1730|    "(" regex_as_pattern ")" { $2 }
+// 1739|    "(" regex_as_pattern ")" { $2 }
 fn yy_action_672(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_RegexPattern(_dollar2)
   YYObj_RegexPattern(
@@ -31246,9 +31246,9 @@ fn yy_action_672(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1723|    REGEX_LITERAL {
-// 1724|    Literal(lit = $1, recovered_ = false, loc = mk_loc($loc($1)))
-// 1725|  }
+// 1732|    REGEX_LITERAL {
+// 1733|    Literal(lit = $1, recovered_ = false, loc = mk_loc($loc($1)))
+// 1734|  }
 fn yy_action_673(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   let _start_pos_of_item0 = _args[0].1
@@ -31263,7 +31263,7 @@ fn yy_action_673(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1726|    BYTES_REGEX_LITERAL { BytesLiteral(lit=$1, loc=mk_loc($loc($1))) }
+// 1735|    BYTES_REGEX_LITERAL { BytesLiteral(lit=$1, loc=mk_loc($loc($1))) }
 fn yy_action_674(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   let _start_pos_of_item0 = _args[0].1
@@ -31276,11 +31276,11 @@ fn yy_action_674(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1727|    qual_uident {
-// 1728|    Reference(lid = $1, loc = mk_loc($sloc))
-// 1729|  }
+// 1736|    qual_uident {
+// 1737|    Reference(lid = $1, loc = mk_loc($sloc))
+// 1738|  }
 fn yy_action_675(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_941(_args[0:1])
+  let _sub_action_0_result = yy_action_939(_args[0:1])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -31299,7 +31299,7 @@ fn yy_action_675(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./parser.mbty
 // 1072|    UIDENT { Ident(name = $1) }
-fn yy_action_941(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_939(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   YYObj_LongIdent(
     ({();  Ident(name = _dollar1) 
@@ -31309,11 +31309,11 @@ fn yy_action_941(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1727|    qual_uident {
-// 1728|    Reference(lid = $1, loc = mk_loc($sloc))
-// 1729|  }
+// 1736|    qual_uident {
+// 1737|    Reference(lid = $1, loc = mk_loc($sloc))
+// 1738|  }
 fn yy_action_676(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_942(_args[0:2])
+  let _sub_action_0_result = yy_action_940(_args[0:2])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[1].2 {
     _args[0].1
@@ -31332,7 +31332,7 @@ fn yy_action_676(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./parser.mbty
 // 1073|    PACKAGE_NAME DOT_UIDENT { Dot(pkg = $1, id = $2) }
-fn yy_action_942(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_940(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   guard! _args[1].0 is YYObj_String(_dollar2)
   YYObj_LongIdent(
@@ -31448,9 +31448,9 @@ fn yy_action_681(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1673|    range_expr "<+" template_rhs {
-// 1674|    TemplateWriting(expr = $1, template = $3, loc = mk_loc($sloc))
-// 1675|  }
+// 1682|    range_expr "<+" template_rhs {
+// 1683|    TemplateWriting(expr = $1, template = $3, loc = mk_loc($sloc))
+// 1684|  }
 fn yy_action_682(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   guard! _args[2].0 is YYObj_Expr(_dollar3)
@@ -31478,7 +31478,7 @@ fn yy_action_682(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1677|    range_expr { $1 }
+// 1686|    range_expr { $1 }
 fn yy_action_683(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Expr(
@@ -31489,14 +31489,14 @@ fn yy_action_683(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1734|    prefix_expr "..<" prefix_expr {
-// 1735|    Infix(
-// 1736|      op = { name: Ident(name = "..<"), loc: mk_loc($loc($2)) },
-// 1737|      lhs = $1,
-// 1738|      rhs = $3,
-// 1739|      loc = mk_loc($sloc)
-// 1740|    )
-// 1741|  }
+// 1743|    prefix_expr "..<" prefix_expr {
+// 1744|    Infix(
+// 1745|      op = { name: Ident(name = "..<"), loc: mk_loc($loc($2)) },
+// 1746|      lhs = $1,
+// 1747|      rhs = $3,
+// 1748|      loc = mk_loc($sloc)
+// 1749|    )
+// 1750|  }
 fn yy_action_684(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _start_pos_of_item1 = _args[1].1
   let _end_pos_of_item1 = _args[1].2
@@ -31531,14 +31531,14 @@ fn yy_action_684(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1742|    prefix_expr "..=" prefix_expr {
-// 1743|    Infix(
-// 1744|      op = { name: Ident(name = "..="), loc: mk_loc($loc($2)) },
-// 1745|      lhs = $1,
-// 1746|      rhs = $3,
-// 1747|      loc = mk_loc($sloc)
-// 1748|    )
-// 1749|  }
+// 1751|    prefix_expr "..=" prefix_expr {
+// 1752|    Infix(
+// 1753|      op = { name: Ident(name = "..="), loc: mk_loc($loc($2)) },
+// 1754|      lhs = $1,
+// 1755|      rhs = $3,
+// 1756|      loc = mk_loc($sloc)
+// 1757|    )
+// 1758|  }
 fn yy_action_685(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _start_pos_of_item1 = _args[1].1
   let _end_pos_of_item1 = _args[1].2
@@ -31573,14 +31573,14 @@ fn yy_action_685(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1750|    prefix_expr "..<=" prefix_expr {
-// 1751|    Infix(
-// 1752|      op = { name: Ident(name = "..<="), loc: mk_loc($loc($2)) },
-// 1753|      lhs = $1,
-// 1754|      rhs = $3,
-// 1755|      loc = mk_loc($sloc)
-// 1756|    )
-// 1757|  }
+// 1759|    prefix_expr "..<=" prefix_expr {
+// 1760|    Infix(
+// 1761|      op = { name: Ident(name = "..<="), loc: mk_loc($loc($2)) },
+// 1762|      lhs = $1,
+// 1763|      rhs = $3,
+// 1764|      loc = mk_loc($sloc)
+// 1765|    )
+// 1766|  }
 fn yy_action_686(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _start_pos_of_item1 = _args[1].1
   let _end_pos_of_item1 = _args[1].2
@@ -31615,14 +31615,14 @@ fn yy_action_686(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1758|    prefix_expr ">=.." prefix_expr {
-// 1759|    Infix(
-// 1760|      op = { name: Ident(name = ">=.."), loc: mk_loc($loc($2)) },
-// 1761|      lhs = $1,
-// 1762|      rhs = $3,
-// 1763|      loc = mk_loc($sloc)
-// 1764|    )
-// 1765|  }
+// 1767|    prefix_expr ">=.." prefix_expr {
+// 1768|    Infix(
+// 1769|      op = { name: Ident(name = ">=.."), loc: mk_loc($loc($2)) },
+// 1770|      lhs = $1,
+// 1771|      rhs = $3,
+// 1772|      loc = mk_loc($sloc)
+// 1773|    )
+// 1774|  }
 fn yy_action_687(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _start_pos_of_item1 = _args[1].1
   let _end_pos_of_item1 = _args[1].2
@@ -31657,14 +31657,14 @@ fn yy_action_687(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1766|    prefix_expr ">.." prefix_expr {
-// 1767|    Infix(
-// 1768|      op = { name: Ident(name = ">.."), loc: mk_loc($loc($2)) },
-// 1769|      lhs = $1,
-// 1770|      rhs = $3,
-// 1771|      loc = mk_loc($sloc)
-// 1772|    )
-// 1773|  }
+// 1775|    prefix_expr ">.." prefix_expr {
+// 1776|    Infix(
+// 1777|      op = { name: Ident(name = ">.."), loc: mk_loc($loc($2)) },
+// 1778|      lhs = $1,
+// 1779|      rhs = $3,
+// 1780|      loc = mk_loc($sloc)
+// 1781|    )
+// 1782|  }
 fn yy_action_688(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _start_pos_of_item1 = _args[1].1
   let _end_pos_of_item1 = _args[1].2
@@ -31699,7 +31699,7 @@ fn yy_action_688(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1774|    prefix_expr { $1 }
+// 1783|    prefix_expr { $1 }
 fn yy_action_689(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Expr(
@@ -31734,9 +31734,9 @@ fn yy_action_691(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1778|    id(plus) prefix_expr { make_uplus(loc = mk_loc($sloc), $1, $2) }
+// 1787|    id(plus) prefix_expr { make_uplus(loc = mk_loc($sloc), $1, $2) }
 fn yy_action_692(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_943(_args[0:1])
+  let _sub_action_0_result = yy_action_941(_args[0:1])
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
   } else {
@@ -31758,8 +31758,8 @@ fn yy_action_692(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./parser.mbty
 // 261|    X { $1 }
-fn yy_action_943(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_944(_args[0:1])
+fn yy_action_941(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  let _sub_action_0_result = yy_action_942(_args[0:1])
   guard! _sub_action_0_result is YYObj_String(_dollar1)
   YYObj_String(
     ({();  _dollar1 
@@ -31769,8 +31769,8 @@ fn yy_action_943(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1785|    PLUS { "+" }
-fn yy_action_944(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1794|    PLUS { "+" }
+fn yy_action_942(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_String(
     ({();  "+" 
     })
@@ -31779,9 +31779,9 @@ fn yy_action_944(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1779|    id(minus) prefix_expr { make_uminus(loc = mk_loc($sloc), $1, $2) }
+// 1788|    id(minus) prefix_expr { make_uminus(loc = mk_loc($sloc), $1, $2) }
 fn yy_action_693(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_945(_args[0:1])
+  let _sub_action_0_result = yy_action_943(_args[0:1])
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
   } else {
@@ -31803,8 +31803,8 @@ fn yy_action_693(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./parser.mbty
 // 261|    X { $1 }
-fn yy_action_945(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_946(_args[0:1])
+fn yy_action_943(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  let _sub_action_0_result = yy_action_944(_args[0:1])
   guard! _sub_action_0_result is YYObj_String(_dollar1)
   YYObj_String(
     ({();  _dollar1 
@@ -31814,8 +31814,8 @@ fn yy_action_945(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1789|    MINUS { "-" }
-fn yy_action_946(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+// 1798|    MINUS { "-" }
+fn yy_action_944(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_String(
     ({();  "-" 
     })
@@ -31824,7 +31824,7 @@ fn yy_action_946(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1830|    expr ioption(",") ")" { @list.singleton($1) }
+// 1839|    expr ioption(",") ")" { @list.singleton($1) }
 fn yy_action_694(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_913(_args[1:1])
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -31836,7 +31836,7 @@ fn yy_action_694(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1830|    expr ioption(",") ")" { @list.singleton($1) }
+// 1839|    expr ioption(",") ")" { @list.singleton($1) }
 fn yy_action_695(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_914(_args[1:2])
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -31848,7 +31848,7 @@ fn yy_action_695(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1831|    expr "," non_empty_tuple_elems { $3.prepend($1) }
+// 1840|    expr "," non_empty_tuple_elems { $3.prepend($1) }
 fn yy_action_696(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_List_Expr_(_dollar3)
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -31860,7 +31860,7 @@ fn yy_action_696(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1861|    "(" expr ":" type_ ")" { Constraint(expr = $2, ty = $4, loc = mk_loc($sloc)) }
+// 1870|    "(" expr ":" type_ ")" { Constraint(expr = $2, ty = $4, loc = mk_loc($sloc)) }
 fn yy_action_697(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_Expr(_dollar2)
   guard! _args[3].0 is YYObj_Type(_dollar4)
@@ -31894,7 +31894,7 @@ fn yy_action_697(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1837|    non_empty_tuple_elems { $1 }
+// 1846|    non_empty_tuple_elems { $1 }
 fn yy_action_698(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_List_Expr_(_dollar1)
   YYObj_List_Expr_(
@@ -31905,18 +31905,18 @@ fn yy_action_698(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1841|    "(" arrow_fn_prefix_no_constraint {
-// 1842|    let es = $2.map(@syntax.arrow_fn_param_to_expr)
-// 1843|    match es {
-// 1844|      More(expr, tail=Empty) => {
-// 1845|        match expr {
-// 1846|          Constraint(..) => expr
-// 1847|          _ => Group(expr~, group = Paren, loc = mk_loc($sloc))
-// 1848|        }
-// 1849|      }
-// 1850|      _ => @syntax.make_tuple_expr(loc = mk_loc($sloc), es)
-// 1851|    }
-// 1852|  }
+// 1850|    "(" arrow_fn_prefix_no_constraint {
+// 1851|    let es = $2.map(@syntax.arrow_fn_param_to_expr)
+// 1852|    match es {
+// 1853|      More(expr, tail=Empty) => {
+// 1854|        match expr {
+// 1855|          Constraint(..) => expr
+// 1856|          _ => Group(expr~, group = Paren, loc = mk_loc($sloc))
+// 1857|        }
+// 1858|      }
+// 1859|      _ => @syntax.make_tuple_expr(loc = mk_loc($sloc), es)
+// 1860|    }
+// 1861|  }
 fn yy_action_699(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_List_ArrowFnParam_(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -31948,12 +31948,12 @@ fn yy_action_699(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1853|    "(" non_empty_tuple_elems_with_prefix {
-// 1854|    match $2 {
-// 1855|      More(expr, tail=Empty) => Group(expr~, group = Paren, loc = mk_loc($sloc))
-// 1856|      exprs => @syntax.make_tuple_expr(loc = mk_loc($sloc), exprs)
-// 1857|    }
-// 1858|  }
+// 1862|    "(" non_empty_tuple_elems_with_prefix {
+// 1863|    match $2 {
+// 1864|      More(expr, tail=Empty) => Group(expr~, group = Paren, loc = mk_loc($sloc))
+// 1865|      exprs => @syntax.make_tuple_expr(loc = mk_loc($sloc), exprs)
+// 1866|    }
+// 1867|  }
 fn yy_action_700(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_List_Expr_(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -31979,7 +31979,7 @@ fn yy_action_700(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1862|    "(" ")" { Unit(loc = mk_loc($sloc), faked = false) }
+// 1871|    "(" ")" { Unit(loc = mk_loc($sloc), faked = false) }
 fn yy_action_701(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -31999,7 +31999,7 @@ fn yy_action_701(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2145|    expr { { value: $1, kind: Positional } }
+// 2154|    expr { { value: $1, kind: Positional } }
 fn yy_action_702(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Argument(
@@ -32054,9 +32054,9 @@ fn yy_action_706(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1973|    simple_expr accessor %prec prec_field {
-// 1974|    Field(record = $1, accessor = $2, loc = mk_loc($sloc))
-// 1975|  }
+// 1982|    simple_expr accessor %prec prec_field {
+// 1983|    Field(record = $1, accessor = $2, loc = mk_loc($sloc))
+// 1984|  }
 fn yy_action_707(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_912(_args[1:2])
   guard! _args[0].0 is YYObj_Expr(_dollar1)
@@ -32081,7 +32081,7 @@ fn yy_action_707(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2037|    DOT_INT { Index(tuple_index = $1, loc = mk_loc($sloc)) }
+// 2046|    DOT_INT { Index(tuple_index = $1, loc = mk_loc($sloc)) }
 fn yy_action_912(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Int(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -32098,7 +32098,7 @@ fn yy_action_912(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1781|    simple_expr { $1 }
+// 1790|    simple_expr { $1 }
 fn yy_action_708(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Expr(
@@ -32132,7 +32132,7 @@ fn yy_action_709(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // file:///./parser.mbty
 // 269|    ioption(annot) { $1 }
 fn yy_action_885(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_947(_args[0:0])
+  let _sub_action_0_result = yy_action_945(_args[0:0])
   guard! _sub_action_0_result is YYObj_Option_Type_(_dollar1)
   YYObj_Type_(
     ({();  _dollar1 
@@ -32143,7 +32143,7 @@ fn yy_action_885(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./stdlib.mbty
 // 9|    { None }
-fn yy_action_947(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_945(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_Option_Type_(
     ({();  None 
     })
@@ -32196,20 +32196,20 @@ fn yy_action_713(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1866|    "fn" parameters func_return_type block_expr {
-// 1867|    let (return_type, error_type, nocancel_) = $3
-// 1868|    {
-// 1869|      parameters : $2,
-// 1870|      params_loc : mk_loc($loc($2)),
-// 1871|      body : $4,
-// 1872|      return_type,
-// 1873|      error_type,
-// 1874|      nocancel_,
-// 1875|      kind : Lambda,
-// 1876|      is_async : None,
-// 1877|      loc : mk_loc($sloc)
-// 1878|    }
-// 1879|  }
+// 1875|    "fn" parameters func_return_type block_expr {
+// 1876|    let (return_type, error_type, nocancel_) = $3
+// 1877|    {
+// 1878|      parameters : $2,
+// 1879|      params_loc : mk_loc($loc($2)),
+// 1880|      body : $4,
+// 1881|      return_type,
+// 1882|      error_type,
+// 1883|      nocancel_,
+// 1884|      kind : Lambda,
+// 1885|      is_async : None,
+// 1886|      loc : mk_loc($sloc)
+// 1887|    }
+// 1888|  }
 fn yy_action_714(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj__Type___ErrorType__Location__(_dollar3)
   guard! _args[1].0 is YYObj_List_Parameter_(_dollar2)
@@ -32255,7 +32255,7 @@ fn yy_action_714(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2491|    labeled_expr { $1 }
+// 2500|    labeled_expr { $1 }
 fn yy_action_715(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_904(_args[0:3])
   guard! _sub_action_0_result is YYObj_FieldDef(_dollar1)
@@ -32267,7 +32267,7 @@ fn yy_action_715(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2496|    label ":" expr { @syntax.make_field_def(loc = mk_loc($sloc), $1, $3, false) }
+// 2505|    label ":" expr { @syntax.make_field_def(loc = mk_loc($sloc), $1, $3, false) }
 fn yy_action_904(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_900(_args[0:1])
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -32294,7 +32294,7 @@ fn yy_action_904(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2492|   label_pun { $1 }
+// 2501|   label_pun { $1 }
 fn yy_action_716(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_903(_args[0:1])
   guard! _sub_action_0_result is YYObj_FieldDef(_dollar1)
@@ -32306,7 +32306,7 @@ fn yy_action_716(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2500|    label { @syntax.make_field_def(loc = mk_loc($sloc), $1, @syntax.label_to_expr(loc = mk_loc($sloc), $1), true) }
+// 2509|    label { @syntax.make_field_def(loc = mk_loc($sloc), $1, @syntax.label_to_expr(loc = mk_loc($sloc), $1), true) }
 fn yy_action_903(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_900(_args[0:1])
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -32373,10 +32373,10 @@ fn yy_action_720(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1976|    type_name "::" lident_string {
-// 1977|    let method_name = Label::{ name: $3, loc: mk_loc($loc($3)) }
-// 1978|    Method(type_name = $1, method_name~, loc = mk_loc($sloc))
-// 1979|  }
+// 1985|    type_name "::" lident_string {
+// 1986|    let method_name = Label::{ name: $3, loc: mk_loc($loc($3)) }
+// 1987|    Method(type_name = $1, method_name~, loc = mk_loc($sloc))
+// 1988|  }
 fn yy_action_721(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_889(_args[2:3])
   guard! _sub_action_0_result is YYObj_String(_dollar3)
@@ -32410,7 +32410,7 @@ fn yy_action_721(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // file:///./parser.mbty
 // 191|    X non_empty_list(X) { $2.prepend($1) }
 fn yy_action_722(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_948(_args[0:1])
+  let _sub_action_0_result = yy_action_946(_args[0:1])
   guard! _args[1].0 is YYObj_List_Attribute_(_dollar2)
   guard! _sub_action_0_result is YYObj_Attribute(_dollar1)
   YYObj_List_Attribute_(
@@ -32423,7 +32423,7 @@ fn yy_action_722(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // file:///./parser.mbty
 // 190|    X { @list.singleton($1) }
 fn yy_action_723(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_948(_args[0:1])
+  let _sub_action_0_result = yy_action_946(_args[0:1])
   guard! _sub_action_0_result is YYObj_Attribute(_dollar1)
   YYObj_List_Attribute_(
     ({();  @list.singleton(_dollar1) 
@@ -32434,7 +32434,7 @@ fn yy_action_723(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./parser.mbty
 // 861|    ATTRIBUTE { Attribute::new(loc=mk_loc($sloc), $1) }
-fn yy_action_948(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_946(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
   } else {
@@ -32515,20 +32515,20 @@ fn yy_action_729(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1880|    "async" "fn" parameters func_return_type block_expr {
-// 1881|    let (return_type, error_type, nocancel_) = $4
-// 1882|    {
-// 1883|      parameters : $3,
-// 1884|      params_loc : mk_loc($loc($3)),
-// 1885|      body : $5,
-// 1886|      return_type,
-// 1887|      error_type,
-// 1888|      nocancel_,
-// 1889|      kind : Lambda,
-// 1890|      is_async : Some(mk_loc($loc($1))),
-// 1891|      loc : mk_loc($sloc)
-// 1892|    }
-// 1893|  }
+// 1889|    "async" "fn" parameters func_return_type block_expr {
+// 1890|    let (return_type, error_type, nocancel_) = $4
+// 1891|    {
+// 1892|      parameters : $3,
+// 1893|      params_loc : mk_loc($loc($3)),
+// 1894|      body : $5,
+// 1895|      return_type,
+// 1896|      error_type,
+// 1897|      nocancel_,
+// 1898|      kind : Lambda,
+// 1899|      is_async : Some(mk_loc($loc($1))),
+// 1900|      loc : mk_loc($sloc)
+// 1901|    }
+// 1902|  }
 fn yy_action_730(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[3].0 is YYObj__Type___ErrorType__Location__(_dollar4)
   guard! _args[2].0 is YYObj_List_Parameter_(_dollar3)
@@ -32580,11 +32580,11 @@ fn yy_action_730(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2318|    "->" return_type {
-// 2319|    match $2 {
-// 2320|      (ty, err, nocancel_) => (Some(ty), err, nocancel_)
-// 2321|    }
-// 2322|  }
+// 2327|    "->" return_type {
+// 2328|    match $2 {
+// 2329|      (ty, err, nocancel_) => (Some(ty), err, nocancel_)
+// 2330|    }
+// 2331|  }
 fn yy_action_731(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj__Type__ErrorType__Location__(_dollar2)
   YYObj__Type___ErrorType__Location__(
@@ -32599,10 +32599,10 @@ fn yy_action_731(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2323|    effect_annotation {
-// 2324|    let (err, nocancel_) = $1
-// 2325|    (None, err, nocancel_)
-// 2326|  }
+// 2332|    effect_annotation {
+// 2333|    let (err, nocancel_) = $1
+// 2334|    (None, err, nocancel_)
+// 2335|  }
 fn yy_action_732(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj__ErrorType__Location__(_dollar1)
   YYObj__Type___ErrorType__Location__(
@@ -32616,7 +32616,7 @@ fn yy_action_732(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2327|     { (None, NoErrorType, None) }
+// 2336|     { (None, NoErrorType, None) }
 fn yy_action_733(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj__Type___ErrorType__Location__(
     ({();  (None, NoErrorType, None) 
@@ -32626,14 +32626,14 @@ fn yy_action_733(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2166|    map_syntax_key ":" expr {
-// 2167|    {
-// 2168|      key: $1,
-// 2169|      expr: $3,
-// 2170|      key_loc: mk_loc($loc($1)),
-// 2171|      loc: mk_loc($sloc)
-// 2172|    }
-// 2173|  }
+// 2175|    map_syntax_key ":" expr {
+// 2176|    {
+// 2177|      key: $1,
+// 2178|      expr: $3,
+// 2179|      key_loc: mk_loc($loc($1)),
+// 2180|      loc: mk_loc($sloc)
+// 2181|    }
+// 2182|  }
 fn yy_action_734(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Constant(_dollar1)
   guard! _args[2].0 is YYObj_Expr(_dollar3)
@@ -32712,7 +32712,7 @@ fn yy_action_738(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1933|    anony_fn { Function(func = $1, loc = mk_loc($sloc)) }
+// 1942|    anony_fn { Function(func = $1, loc = mk_loc($sloc)) }
 fn yy_action_739(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Func(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -32729,7 +32729,7 @@ fn yy_action_739(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1934|    atomic_expr { $1 }
+// 1943|    atomic_expr { $1 }
 fn yy_action_740(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Expr(
@@ -32740,7 +32740,7 @@ fn yy_action_740(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1935|    "_" %prec prec_lower_than_arrow_fn { Hole(loc = mk_loc($sloc), kind = Incomplete) }
+// 1944|    "_" %prec prec_lower_than_arrow_fn { Hole(loc = mk_loc($sloc), kind = Incomplete) }
 fn yy_action_741(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -32756,7 +32756,7 @@ fn yy_action_741(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1936|    qual_ident_simple_expr { @syntax.make_ident_expr(loc = mk_loc($sloc), { name: $1, loc: mk_loc($sloc) }) }
+// 1945|    qual_ident_simple_expr { @syntax.make_ident_expr(loc = mk_loc($sloc), { name: $1, loc: mk_loc($sloc) }) }
 fn yy_action_742(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -32773,7 +32773,7 @@ fn yy_action_742(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1937|    constr { Constr(constr = $1, loc = mk_loc($sloc)) }
+// 1946|    constr { Constr(constr = $1, loc = mk_loc($sloc)) }
 fn yy_action_743(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Constructor(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -32790,7 +32790,7 @@ fn yy_action_743(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2182|    binder "=" prefix_expr { ($1, $3) }
+// 2191|    binder "=" prefix_expr { ($1, $3) }
 fn yy_action_744(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[0:1])
   guard! _sub_action_0_result is YYObj_Binder(_dollar1)
@@ -32826,7 +32826,7 @@ fn yy_action_746(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2235|    "(" pattern ")" { $2 }
+// 2244|    "(" pattern ")" { $2 }
 fn yy_action_747(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_Pattern(_dollar2)
   YYObj_Pattern(
@@ -32848,7 +32848,7 @@ fn yy_action_748(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2236|    "(" pattern "," non_empty_list_commas(pattern) ")" { @syntax.make_tuple_pattern(loc = mk_loc($sloc), $4.prepend($2)) }
+// 2245|    "(" pattern "," non_empty_list_commas(pattern) ")" { @syntax.make_tuple_pattern(loc = mk_loc($sloc), $4.prepend($2)) }
 fn yy_action_749(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -32882,7 +32882,7 @@ fn yy_action_749(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2237|    "(" pattern annot ")" { Constraint(pat = $2, ty = $3, loc = mk_loc($sloc)) }
+// 2246|    "(" pattern annot ")" { Constraint(pat = $2, ty = $3, loc = mk_loc($sloc)) }
 fn yy_action_750(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_908(_args[2:4])
   guard! _args[1].0 is YYObj_Pattern(_dollar2)
@@ -32924,16 +32924,16 @@ fn yy_action_908(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2366|    "async" "(" type_ "," ioption(non_empty_list_commas(type_)) ")" "->" return_type {
-// 2367|    let (ty_res, ty_err, nocancel_) = $8
-// 2368|    let ts = match $5 {
-// 2369|      None => List([])
-// 2370|      Some(ts) => ts
-// 2371|    }
-// 2372|    Arrow(args = ts.prepend($3), res = ty_res, err = ty_err, is_async = Some(mk_loc($loc($1))), nocancel_~, loc = mk_loc($sloc))
-// 2373|  }
+// 2375|    "async" "(" type_ "," ioption(non_empty_list_commas(type_)) ")" "->" return_type {
+// 2376|    let (ty_res, ty_err, nocancel_) = $8
+// 2377|    let ts = match $5 {
+// 2378|      None => List([])
+// 2379|      Some(ts) => ts
+// 2380|    }
+// 2381|    Arrow(args = ts.prepend($3), res = ty_res, err = ty_err, is_async = Some(mk_loc($loc($1))), nocancel_~, loc = mk_loc($sloc))
+// 2382|  }
 fn yy_action_751(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_949(_args[4:4])
+  let _sub_action_0_result = yy_action_947(_args[4:4])
   guard! _args[6].0 is YYObj__Type__ErrorType__Location__(_dollar8)
   guard! _sub_action_0_result is YYObj_Option_List_Type__(_dollar5)
   guard! _args[2].0 is YYObj_Type(_dollar3)
@@ -32984,16 +32984,16 @@ fn yy_action_751(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2366|    "async" "(" type_ "," ioption(non_empty_list_commas(type_)) ")" "->" return_type {
-// 2367|    let (ty_res, ty_err, nocancel_) = $8
-// 2368|    let ts = match $5 {
-// 2369|      None => List([])
-// 2370|      Some(ts) => ts
-// 2371|    }
-// 2372|    Arrow(args = ts.prepend($3), res = ty_res, err = ty_err, is_async = Some(mk_loc($loc($1))), nocancel_~, loc = mk_loc($sloc))
-// 2373|  }
+// 2375|    "async" "(" type_ "," ioption(non_empty_list_commas(type_)) ")" "->" return_type {
+// 2376|    let (ty_res, ty_err, nocancel_) = $8
+// 2377|    let ts = match $5 {
+// 2378|      None => List([])
+// 2379|      Some(ts) => ts
+// 2380|    }
+// 2381|    Arrow(args = ts.prepend($3), res = ty_res, err = ty_err, is_async = Some(mk_loc($loc($1))), nocancel_~, loc = mk_loc($sloc))
+// 2382|  }
 fn yy_action_752(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_950(_args[4:5])
+  let _sub_action_0_result = yy_action_948(_args[4:5])
   guard! _args[7].0 is YYObj__Type__ErrorType__Location__(_dollar8)
   guard! _sub_action_0_result is YYObj_Option_List_Type__(_dollar5)
   guard! _args[2].0 is YYObj_Type(_dollar3)
@@ -33048,10 +33048,10 @@ fn yy_action_752(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2386|    "async" "(" type_ ")" "->" return_type {
-// 2387|    let (ty_res, ty_err, nocancel_) = $6
-// 2388|    Arrow(args = @list.singleton($3), res = ty_res, err = ty_err, is_async = Some(mk_loc($loc($1))), nocancel_~, loc = mk_loc($sloc))
-// 2389|  }
+// 2395|    "async" "(" type_ ")" "->" return_type {
+// 2396|    let (ty_res, ty_err, nocancel_) = $6
+// 2397|    Arrow(args = @list.singleton($3), res = ty_res, err = ty_err, is_async = Some(mk_loc($loc($1))), nocancel_~, loc = mk_loc($sloc))
+// 2398|  }
 fn yy_action_753(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[5].0 is YYObj__Type__ErrorType__Location__(_dollar6)
   guard! _args[2].0 is YYObj_Type(_dollar3)
@@ -33094,16 +33094,16 @@ fn yy_action_753(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2345|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
-// 2346|    Name(
-// 2347|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
-// 2348|      tys = $2,
-// 2349|      loc = mk_loc($sloc)
-// 2350|    )
-// 2351|  }
+// 2354|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
+// 2355|    Name(
+// 2356|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
+// 2357|      tys = $2,
+// 2358|      loc = mk_loc($sloc)
+// 2359|    )
+// 2360|  }
 fn yy_action_754(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_951(_args[0:2])
-  let _sub_action_1_result = yy_action_952(_args[2:5])
+  let _sub_action_0_result = yy_action_949(_args[0:2])
+  let _sub_action_1_result = yy_action_950(_args[2:5])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   let _start_pos_of_item0 = _args[0].1
   let _end_pos_of_item0 = _args[1].2
@@ -33132,16 +33132,16 @@ fn yy_action_754(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2345|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
-// 2346|    Name(
-// 2347|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
-// 2348|      tys = $2,
-// 2349|      loc = mk_loc($sloc)
-// 2350|    )
-// 2351|  }
+// 2354|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
+// 2355|    Name(
+// 2356|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
+// 2357|      tys = $2,
+// 2358|      loc = mk_loc($sloc)
+// 2359|    )
+// 2360|  }
 fn yy_action_755(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_951(_args[0:2])
-  let _sub_action_1_result = yy_action_953(_args[2:2])
+  let _sub_action_0_result = yy_action_949(_args[0:2])
+  let _sub_action_1_result = yy_action_951(_args[2:2])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   let _start_pos_of_item0 = _args[0].1
   let _end_pos_of_item0 = _args[1].2
@@ -33166,16 +33166,16 @@ fn yy_action_755(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2345|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
-// 2346|    Name(
-// 2347|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
-// 2348|      tys = $2,
-// 2349|      loc = mk_loc($sloc)
-// 2350|    )
-// 2351|  }
+// 2354|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
+// 2355|    Name(
+// 2356|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
+// 2357|      tys = $2,
+// 2358|      loc = mk_loc($sloc)
+// 2359|    )
+// 2360|  }
 fn yy_action_756(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_954(_args[0:2])
-  let _sub_action_1_result = yy_action_952(_args[2:5])
+  let _sub_action_0_result = yy_action_952(_args[0:2])
+  let _sub_action_1_result = yy_action_950(_args[2:5])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   let _start_pos_of_item0 = _args[0].1
   let _end_pos_of_item0 = _args[1].2
@@ -33215,16 +33215,16 @@ fn yy_action_757(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2358|    "(" type_ "," ioption(non_empty_list_commas(type_)) ")" "->" return_type {
-// 2359|    let (ty_res, ty_err, nocancel_) = $7
-// 2360|    let ts = match $4 {
-// 2361|      None => List([])
-// 2362|      Some(ts) => ts
-// 2363|    }
-// 2364|    Arrow(args = ts.prepend($2), res = ty_res, err = ty_err, is_async = None, nocancel_~, loc = mk_loc($sloc))
-// 2365|  }
+// 2367|    "(" type_ "," ioption(non_empty_list_commas(type_)) ")" "->" return_type {
+// 2368|    let (ty_res, ty_err, nocancel_) = $7
+// 2369|    let ts = match $4 {
+// 2370|      None => List([])
+// 2371|      Some(ts) => ts
+// 2372|    }
+// 2373|    Arrow(args = ts.prepend($2), res = ty_res, err = ty_err, is_async = None, nocancel_~, loc = mk_loc($sloc))
+// 2374|  }
 fn yy_action_758(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_950(_args[3:4])
+  let _sub_action_0_result = yy_action_948(_args[3:4])
   guard! _args[6].0 is YYObj__Type__ErrorType__Location__(_dollar7)
   guard! _sub_action_0_result is YYObj_Option_List_Type__(_dollar4)
   guard! _args[1].0 is YYObj_Type(_dollar2)
@@ -33274,7 +33274,7 @@ fn yy_action_758(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./stdlib.mbty
 // 10|    X { Some($1) }
-fn yy_action_950(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_948(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_List_Type_(_dollar1)
   YYObj_Option_List_Type__(
     ({();  Some(_dollar1) 
@@ -33284,7 +33284,7 @@ fn yy_action_950(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2343|    "(" type_ "," non_empty_list_commas(type_) ")" { @syntax.make_tuple_type(loc = mk_loc($sloc), $4.prepend($2)) }
+// 2352|    "(" type_ "," non_empty_list_commas(type_) ")" { @syntax.make_tuple_type(loc = mk_loc($sloc), $4.prepend($2)) }
 fn yy_action_759(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -33318,16 +33318,16 @@ fn yy_action_759(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2358|    "(" type_ "," ioption(non_empty_list_commas(type_)) ")" "->" return_type {
-// 2359|    let (ty_res, ty_err, nocancel_) = $7
-// 2360|    let ts = match $4 {
-// 2361|      None => List([])
-// 2362|      Some(ts) => ts
-// 2363|    }
-// 2364|    Arrow(args = ts.prepend($2), res = ty_res, err = ty_err, is_async = None, nocancel_~, loc = mk_loc($sloc))
-// 2365|  }
+// 2367|    "(" type_ "," ioption(non_empty_list_commas(type_)) ")" "->" return_type {
+// 2368|    let (ty_res, ty_err, nocancel_) = $7
+// 2369|    let ts = match $4 {
+// 2370|      None => List([])
+// 2371|      Some(ts) => ts
+// 2372|    }
+// 2373|    Arrow(args = ts.prepend($2), res = ty_res, err = ty_err, is_async = None, nocancel_~, loc = mk_loc($sloc))
+// 2374|  }
 fn yy_action_760(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_949(_args[3:3])
+  let _sub_action_0_result = yy_action_947(_args[3:3])
   guard! _args[5].0 is YYObj__Type__ErrorType__Location__(_dollar7)
   guard! _sub_action_0_result is YYObj_Option_List_Type__(_dollar4)
   guard! _args[1].0 is YYObj_Type(_dollar2)
@@ -33373,7 +33373,7 @@ fn yy_action_760(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./stdlib.mbty
 // 9|    { None }
-fn yy_action_949(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_947(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_Option_List_Type__(
     ({();  None 
     })
@@ -33382,10 +33382,10 @@ fn yy_action_949(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2382|    "(" type_ ")" "->" return_type {
-// 2383|    let (ty_res, ty_err, nocancel_) = $5
-// 2384|    Arrow(args = @list.singleton($2), res = ty_res, err = ty_err, is_async = None, nocancel_~, loc = mk_loc($sloc))
-// 2385|  }
+// 2391|    "(" type_ ")" "->" return_type {
+// 2392|    let (ty_res, ty_err, nocancel_) = $5
+// 2393|    Arrow(args = @list.singleton($2), res = ty_res, err = ty_err, is_async = None, nocancel_~, loc = mk_loc($sloc))
+// 2394|  }
 fn yy_action_761(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[4].0 is YYObj__Type__ErrorType__Location__(_dollar5)
   guard! _args[1].0 is YYObj_Type(_dollar2)
@@ -33422,7 +33422,7 @@ fn yy_action_761(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2344|    "(" type_ ")" { $2 }
+// 2353|    "(" type_ ")" { $2 }
 fn yy_action_762(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_Type(_dollar2)
   YYObj_Type(
@@ -33433,7 +33433,7 @@ fn yy_action_762(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2310|    type_ { ($1, NoErrorType, None) }
+// 2319|    type_ { ($1, NoErrorType, None) }
 fn yy_action_763(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Type(_dollar1)
   YYObj__Type__ErrorType__Location__(
@@ -33444,7 +33444,7 @@ fn yy_action_763(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2299|    "nocancel" { mk_loc($sloc) }
+// 2308|    "nocancel" { mk_loc($sloc) }
 fn yy_action_764(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -33460,7 +33460,7 @@ fn yy_action_764(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2303|    error_annotation "+" nocancel_annotation { ($1, Some($3)) }
+// 2312|    error_annotation "+" nocancel_annotation { ($1, Some($3)) }
 fn yy_action_765(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_ErrorType(_dollar1)
   guard! _args[2].0 is YYObj_Location(_dollar3)
@@ -33472,7 +33472,7 @@ fn yy_action_765(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2305|    error_annotation { ($1, None) }
+// 2314|    error_annotation { ($1, None) }
 fn yy_action_766(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_ErrorType(_dollar1)
   YYObj__ErrorType__Location__(
@@ -33483,7 +33483,7 @@ fn yy_action_766(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2286|    "raise" error_type { ErrorType(ty = $2) }
+// 2295|    "raise" error_type { ErrorType(ty = $2) }
 fn yy_action_767(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_Type(_dollar2)
   YYObj_ErrorType(
@@ -33494,14 +33494,14 @@ fn yy_action_767(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2288|    "raise" "?" {
-// 2289|    let fake_error = Type::Name(
-// 2290|      constr_id = { id: Ident(name = "Error"), loc: mk_loc($sloc) },
-// 2291|      tys = List([]),
-// 2292|      loc = mk_loc($sloc)
-// 2293|    )
-// 2294|    MaybeError(ty = fake_error)
-// 2295|  }
+// 2297|    "raise" "?" {
+// 2298|    let fake_error = Type::Name(
+// 2299|      constr_id = { id: Ident(name = "Error"), loc: mk_loc($sloc) },
+// 2300|      tys = List([]),
+// 2301|      loc = mk_loc($sloc)
+// 2302|    )
+// 2303|    MaybeError(ty = fake_error)
+// 2304|  }
 fn yy_action_768(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -33528,13 +33528,13 @@ fn yy_action_768(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2331|    qual_ident_ty {
-// 2332|    Name(
-// 2333|      constr_id = { id: $1, loc: mk_loc($sloc) },
-// 2334|      tys = List([]),
-// 2335|      loc = mk_loc($sloc)
-// 2336|    )
-// 2337|  }
+// 2340|    qual_ident_ty {
+// 2341|    Name(
+// 2342|      constr_id = { id: $1, loc: mk_loc($sloc) },
+// 2343|      tys = List([]),
+// 2344|      loc = mk_loc($sloc)
+// 2345|    )
+// 2346|  }
 fn yy_action_769(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_LongIdent(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -33557,7 +33557,7 @@ fn yy_action_769(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2338|    "_" { Any(loc = mk_loc($sloc)) }
+// 2347|    "_" { Any(loc = mk_loc($sloc)) }
 fn yy_action_770(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -33573,7 +33573,7 @@ fn yy_action_770(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2285|    "raise" { DefaultErrorType(loc = mk_loc($sloc)) }
+// 2294|    "raise" { DefaultErrorType(loc = mk_loc($sloc)) }
 fn yy_action_771(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -33589,7 +33589,7 @@ fn yy_action_771(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2287|    "noraise" { Noraise(loc = mk_loc($sloc)) }
+// 2296|    "noraise" { Noraise(loc = mk_loc($sloc)) }
 fn yy_action_772(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -33605,7 +33605,7 @@ fn yy_action_772(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2304|    nocancel_annotation "+" error_annotation { ($3, Some($1)) }
+// 2313|    nocancel_annotation "+" error_annotation { ($3, Some($1)) }
 fn yy_action_773(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_ErrorType(_dollar3)
   guard! _args[0].0 is YYObj_Location(_dollar1)
@@ -33617,7 +33617,7 @@ fn yy_action_773(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2306|    nocancel_annotation { (NoErrorType, Some($1)) }
+// 2315|    nocancel_annotation { (NoErrorType, Some($1)) }
 fn yy_action_774(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Location(_dollar1)
   YYObj__ErrorType__Location__(
@@ -33628,10 +33628,10 @@ fn yy_action_774(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2311|    simple_type effect_annotation {
-// 2312|    let (err, nocancel_) = $2
-// 2313|    ($1, err, nocancel_)
-// 2314|  }
+// 2320|    simple_type effect_annotation {
+// 2321|    let (err, nocancel_) = $2
+// 2322|    ($1, err, nocancel_)
+// 2323|  }
 fn yy_action_775(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj__ErrorType__Location__(_dollar2)
   guard! _args[0].0 is YYObj_Type(_dollar1)
@@ -33646,7 +33646,7 @@ fn yy_action_775(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2342|    simple_type "?" { @syntax.make_option_type(loc = mk_loc($sloc), constr_loc = mk_loc($loc($2)), $1) }
+// 2351|    simple_type "?" { @syntax.make_option_type(loc = mk_loc($sloc), constr_loc = mk_loc($loc($2)), $1) }
 fn yy_action_776(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -33669,7 +33669,7 @@ fn yy_action_776(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2357|    simple_type { $1 }
+// 2366|    simple_type { $1 }
 fn yy_action_777(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Type(_dollar1)
   YYObj_Type(
@@ -33680,10 +33680,10 @@ fn yy_action_777(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2374|    "(" ")" "->" return_type {
-// 2375|    let (ty_res, ty_err, nocancel_) = $4
-// 2376|    Arrow(args = List([]), res = ty_res, err = ty_err, is_async = None, nocancel_~, loc = mk_loc($sloc))
-// 2377|  }
+// 2383|    "(" ")" "->" return_type {
+// 2384|    let (ty_res, ty_err, nocancel_) = $4
+// 2385|    Arrow(args = List([]), res = ty_res, err = ty_err, is_async = None, nocancel_~, loc = mk_loc($sloc))
+// 2386|  }
 fn yy_action_778(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[3].0 is YYObj__Type__ErrorType__Location__(_dollar4)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -33715,16 +33715,16 @@ fn yy_action_778(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2345|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
-// 2346|    Name(
-// 2347|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
-// 2348|      tys = $2,
-// 2349|      loc = mk_loc($sloc)
-// 2350|    )
-// 2351|  }
+// 2354|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
+// 2355|    Name(
+// 2356|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
+// 2357|      tys = $2,
+// 2358|      loc = mk_loc($sloc)
+// 2359|    )
+// 2360|  }
 fn yy_action_779(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_955(_args[0:1])
-  let _sub_action_1_result = yy_action_952(_args[1:4])
+  let _sub_action_0_result = yy_action_953(_args[0:1])
+  let _sub_action_1_result = yy_action_950(_args[1:4])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   let _start_pos_of_item0 = _args[0].1
   let _end_pos_of_item0 = _args[0].2
@@ -33759,8 +33759,8 @@ fn yy_action_779(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // 328|      Some(params) => params
 // 329|    }
 // 330|  }
-fn yy_action_952(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_956(_args[0:3])
+fn yy_action_950(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  let _sub_action_0_result = yy_action_954(_args[0:3])
   guard! _sub_action_0_result is YYObj_Option_List_Type__(_dollar1)
   YYObj_List_Type_(
     ({(); 
@@ -33776,8 +33776,8 @@ fn yy_action_952(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./stdlib.mbty
 // 10|    X { Some($1) }
-fn yy_action_956(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_957(_args[0:3])
+fn yy_action_954(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  let _sub_action_0_result = yy_action_955(_args[0:3])
   guard! _sub_action_0_result is YYObj_List_Type_(_dollar1)
   YYObj_Option_List_Type__(
     ({();  Some(_dollar1) 
@@ -33788,7 +33788,7 @@ fn yy_action_956(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./stdlib.mbty
 // 40|    L X R { $2 }
-fn yy_action_957(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_955(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_List_Type_(_dollar2)
   YYObj_List_Type_(
     ({();  _dollar2 
@@ -33798,16 +33798,16 @@ fn yy_action_957(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2345|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
-// 2346|    Name(
-// 2347|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
-// 2348|      tys = $2,
-// 2349|      loc = mk_loc($sloc)
-// 2350|    )
-// 2351|  }
+// 2354|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
+// 2355|    Name(
+// 2356|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
+// 2357|      tys = $2,
+// 2358|      loc = mk_loc($sloc)
+// 2359|    )
+// 2360|  }
 fn yy_action_780(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_955(_args[0:1])
-  let _sub_action_1_result = yy_action_953(_args[1:1])
+  let _sub_action_0_result = yy_action_953(_args[0:1])
+  let _sub_action_1_result = yy_action_951(_args[1:1])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   let _start_pos_of_item0 = _args[0].1
   let _end_pos_of_item0 = _args[0].2
@@ -33855,16 +33855,16 @@ fn yy_action_782(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2345|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
-// 2346|    Name(
-// 2347|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
-// 2348|      tys = $2,
-// 2349|      loc = mk_loc($sloc)
-// 2350|    )
-// 2351|  }
+// 2354|    qual_ident_ty_inline optional_type_arguments %prec prec_lower_than_as {
+// 2355|    Name(
+// 2356|      constr_id = { id: $1, loc: mk_loc($loc($1)) },
+// 2357|      tys = $2,
+// 2358|      loc = mk_loc($sloc)
+// 2359|    )
+// 2360|  }
 fn yy_action_783(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_954(_args[0:2])
-  let _sub_action_1_result = yy_action_953(_args[2:2])
+  let _sub_action_0_result = yy_action_952(_args[0:2])
+  let _sub_action_1_result = yy_action_951(_args[2:2])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   let _start_pos_of_item0 = _args[0].1
   let _end_pos_of_item0 = _args[1].2
@@ -33895,8 +33895,8 @@ fn yy_action_783(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // 328|      Some(params) => params
 // 329|    }
 // 330|  }
-fn yy_action_953(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_958(_args[0:0])
+fn yy_action_951(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+  let _sub_action_0_result = yy_action_956(_args[0:0])
   guard! _sub_action_0_result is YYObj_Option_List_Type__(_dollar1)
   YYObj_List_Type_(
     ({(); 
@@ -33912,7 +33912,7 @@ fn yy_action_953(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./stdlib.mbty
 // 9|    { None }
-fn yy_action_958(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_956(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_Option_List_Type__(
     ({();  None 
     })
@@ -33921,7 +33921,7 @@ fn yy_action_958(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2352|    "&" qual_ident_ty { Object({ id: $2, loc: mk_loc($loc($2)) }) }
+// 2361|    "&" qual_ident_ty { Object({ id: $2, loc: mk_loc($loc($2)) }) }
 fn yy_action_784(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_LongIdent(_dollar2)
   let _start_pos_of_item1 = _args[1].1
@@ -33934,7 +33934,7 @@ fn yy_action_784(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2353|    "_" { Any(loc = mk_loc($sloc)) }
+// 2362|    "_" { Any(loc = mk_loc($sloc)) }
 fn yy_action_785(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -33950,10 +33950,10 @@ fn yy_action_785(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2378|    "async" "(" ")" "->" return_type {
-// 2379|    let (ty_res, ty_err, nocancel_) = $5
-// 2380|    Arrow(args = List([]), res = ty_res, err = ty_err, is_async = Some(mk_loc($loc($1))), nocancel_~, loc = mk_loc($sloc))
-// 2381|  }
+// 2387|    "async" "(" ")" "->" return_type {
+// 2388|    let (ty_res, ty_err, nocancel_) = $5
+// 2389|    Arrow(args = List([]), res = ty_res, err = ty_err, is_async = Some(mk_loc($loc($1))), nocancel_~, loc = mk_loc($sloc))
+// 2390|  }
 fn yy_action_786(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[4].0 is YYObj__Type__ErrorType__Location__(_dollar5)
   let _start_pos_of_item0 = _args[0].1
@@ -33991,13 +33991,13 @@ fn yy_action_786(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2214|    constr option(delimited("(", constr_pat_arguments, ")")) {
-// 2215|    let (args, is_open) = match $2 {
-// 2216|      None => (None, false)
-// 2217|      Some((args, is_open)) => (Some(args), is_open)
-// 2218|    }
-// 2219|    @syntax.make_constr_pattern(loc = mk_loc($sloc), $1, args, is_open)
-// 2220|  }
+// 2223|    constr option(delimited("(", constr_pat_arguments, ")")) {
+// 2224|    let (args, is_open) = match $2 {
+// 2225|      None => (None, false)
+// 2226|      Some((args, is_open)) => (Some(args), is_open)
+// 2227|    }
+// 2228|    @syntax.make_constr_pattern(loc = mk_loc($sloc), $1, args, is_open)
+// 2229|  }
 fn yy_action_787(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_Option__List_ConstrPatArg___Bool__(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -34025,7 +34025,7 @@ fn yy_action_787(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2539|    constr_pat_argument option(",") { (@list.singleton($1), false) }
+// 2548|    constr_pat_argument option(",") { (@list.singleton($1), false) }
 fn yy_action_788(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_ConstrPatArg(_dollar1)
   YYObj__List_ConstrPatArg___Bool_(
@@ -34036,12 +34036,12 @@ fn yy_action_788(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2553|    label "=" pattern {
-// 2554|    {
-// 2555|      pat: $3,
-// 2556|      kind: Labelled($1)
-// 2557|    }
-// 2558|  }
+// 2562|    label "=" pattern {
+// 2563|    {
+// 2564|      pat: $3,
+// 2565|      kind: Labelled($1)
+// 2566|    }
+// 2567|  }
 fn yy_action_789(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_900(_args[0:1])
   guard! _args[2].0 is YYObj_Pattern(_dollar3)
@@ -34059,7 +34059,7 @@ fn yy_action_789(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2026|    lident_string { { name: $1, loc: mk_loc($sloc) } }
+// 2035|    lident_string { { name: $1, loc: mk_loc($sloc) } }
 fn yy_action_900(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_889(_args[0:1])
   guard! _sub_action_0_result is YYObj_String(_dollar1)
@@ -34077,11 +34077,11 @@ fn yy_action_900(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2229|    binder delimited("(", constr_pat_arguments_no_open, ")") {
-// 2230|    SpecialConstr(binder = $1, args = $2, loc = mk_loc($sloc))
-// 2231|  }
+// 2238|    binder delimited("(", constr_pat_arguments_no_open, ")") {
+// 2239|    SpecialConstr(binder = $1, args = $2, loc = mk_loc($sloc))
+// 2240|  }
 fn yy_action_790(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_959(_args[1:4])
+  let _sub_action_0_result = yy_action_957(_args[1:4])
   let _sub_action_1_result = yy_action_883(_args[0:1])
   guard! _sub_action_1_result is YYObj_Binder(_dollar1)
   guard! _sub_action_0_result is YYObj_List_ConstrPatArg_(_dollar2)
@@ -34106,7 +34106,7 @@ fn yy_action_790(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./stdlib.mbty
 // 40|    L X R { $2 }
-fn yy_action_959(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_957(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_List_ConstrPatArg_(_dollar2)
   YYObj_List_ConstrPatArg_(
     ({();  _dollar2 
@@ -34116,7 +34116,7 @@ fn yy_action_959(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2548|    constr_pat_argument option(",") { @list.singleton($1) }
+// 2557|    constr_pat_argument option(",") { @list.singleton($1) }
 fn yy_action_791(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_ConstrPatArg(_dollar1)
   YYObj_List_ConstrPatArg_(
@@ -34127,7 +34127,7 @@ fn yy_action_791(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2177|    pattern "as" binder { @syntax.make_alias_pattern(loc = mk_loc($sloc), $1, $3) }
+// 2186|    pattern "as" binder { @syntax.make_alias_pattern(loc = mk_loc($sloc), $1, $3) }
 fn yy_action_792(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[2:3])
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -34154,12 +34154,12 @@ fn yy_action_792(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2568|    pattern {
-// 2569|    {
-// 2570|      pat: $1,
-// 2571|      kind: Positional
-// 2572|    }
-// 2573|  }
+// 2577|    pattern {
+// 2578|    {
+// 2579|      pat: $1,
+// 2580|      kind: Positional
+// 2581|    }
+// 2582|  }
 fn yy_action_793(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   YYObj_ConstrPatArg(
@@ -34175,7 +34175,7 @@ fn yy_action_793(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2178|    or_pattern { $1 }
+// 2187|    or_pattern { $1 }
 fn yy_action_794(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   YYObj_Pattern(
@@ -34186,7 +34186,7 @@ fn yy_action_794(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2186|    range_pattern "|" or_pattern { Or(pat1 = $1, pat2 = $3, loc = mk_loc($sloc)) }
+// 2195|    range_pattern "|" or_pattern { Or(pat1 = $1, pat2 = $3, loc = mk_loc($sloc)) }
 fn yy_action_795(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   guard! _args[2].0 is YYObj_Pattern(_dollar3)
@@ -34212,7 +34212,7 @@ fn yy_action_795(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2187|    range_pattern { $1 }
+// 2196|    range_pattern { $1 }
 fn yy_action_796(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   YYObj_Pattern(
@@ -34223,7 +34223,7 @@ fn yy_action_796(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2191|    simple_pattern "..<" simple_pattern { Range(lhs = $1, rhs = $3, kind=Exclusive, loc = mk_loc($sloc)) }
+// 2200|    simple_pattern "..<" simple_pattern { Range(lhs = $1, rhs = $3, kind=Exclusive, loc = mk_loc($sloc)) }
 fn yy_action_797(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   guard! _args[2].0 is YYObj_Pattern(_dollar3)
@@ -34249,7 +34249,7 @@ fn yy_action_797(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2192|    simple_pattern "..=" simple_pattern { Range(lhs = $1, rhs = $3, kind=Inclusive, loc = mk_loc($sloc)) }
+// 2201|    simple_pattern "..=" simple_pattern { Range(lhs = $1, rhs = $3, kind=Inclusive, loc = mk_loc($sloc)) }
 fn yy_action_798(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   guard! _args[2].0 is YYObj_Pattern(_dollar3)
@@ -34275,7 +34275,7 @@ fn yy_action_798(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2193|    simple_pattern "..<=" simple_pattern { Range(lhs = $1, rhs = $3, kind=Inclusive, loc = mk_loc($sloc)) }
+// 2202|    simple_pattern "..<=" simple_pattern { Range(lhs = $1, rhs = $3, kind=Inclusive, loc = mk_loc($sloc)) }
 fn yy_action_799(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   guard! _args[2].0 is YYObj_Pattern(_dollar3)
@@ -34301,7 +34301,7 @@ fn yy_action_799(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2194|    simple_pattern ">=.." simple_pattern { Range(lhs=$1, rhs=$3, kind=InclusiveReverse, loc=mk_loc($sloc)) }
+// 2203|    simple_pattern ">=.." simple_pattern { Range(lhs=$1, rhs=$3, kind=InclusiveReverse, loc=mk_loc($sloc)) }
 fn yy_action_800(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   guard! _args[2].0 is YYObj_Pattern(_dollar3)
@@ -34327,13 +34327,13 @@ fn yy_action_800(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1799|    UIDENT {
-// 1800|    {
-// 1801|      name: { name: $1, loc: mk_loc($loc($1)) },
-// 1802|      extra_info: NoExtraInfo,
-// 1803|      loc: mk_loc($sloc)
-// 1804|    }
-// 1805|  }
+// 1808|    UIDENT {
+// 1809|    {
+// 1810|      name: { name: $1, loc: mk_loc($loc($1)) },
+// 1811|      extra_info: NoExtraInfo,
+// 1812|      loc: mk_loc($sloc)
+// 1813|    }
+// 1814|  }
 fn yy_action_801(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   let _start_pos_of_item0 = _args[0].1
@@ -34358,13 +34358,13 @@ fn yy_action_801(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1806|    PACKAGE_NAME DOT_UIDENT {
-// 1807|    {
-// 1808|      name: { name: $2, loc: mk_loc($loc($2)) },
-// 1809|      extra_info: Package($1),
-// 1810|      loc: mk_loc($sloc)
-// 1811|    }
-// 1812|  }
+// 1815|    PACKAGE_NAME DOT_UIDENT {
+// 1816|    {
+// 1817|      name: { name: $2, loc: mk_loc($loc($2)) },
+// 1818|      extra_info: Package($1),
+// 1819|      loc: mk_loc($sloc)
+// 1820|    }
+// 1821|  }
 fn yy_action_802(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_String(_dollar2)
   let _start_pos_of_item1 = _args[1].1
@@ -34394,13 +34394,13 @@ fn yy_action_802(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1813|    type_name "::" UIDENT {
-// 1814|    {
-// 1815|      name: { name: $3, loc: mk_loc($loc($3)) },
-// 1816|      extra_info: TypeName($1),
-// 1817|      loc: mk_loc($sloc)
-// 1818|    }
-// 1819|  }
+// 1822|    type_name "::" UIDENT {
+// 1823|    {
+// 1824|      name: { name: $3, loc: mk_loc($loc($3)) },
+// 1825|      extra_info: TypeName($1),
+// 1826|      loc: mk_loc($sloc)
+// 1827|    }
+// 1828|  }
 fn yy_action_803(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_String(_dollar3)
   let _start_pos_of_item2 = _args[2].1
@@ -34434,13 +34434,13 @@ fn yy_action_803(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 1820|    type_name "::" PACKAGE_NAME DOT_UIDENT {
-// 1821|    {
-// 1822|      name: { name: $4, loc: mk_loc($loc($4)) },
-// 1823|      extra_info: TypeNameWithConstrPackage(type_name = $1, pkg = $3),
-// 1824|      loc: mk_loc($sloc)
-// 1825|    }
-// 1826|  }
+// 1829|    type_name "::" PACKAGE_NAME DOT_UIDENT {
+// 1830|    {
+// 1831|      name: { name: $4, loc: mk_loc($loc($4)) },
+// 1832|      extra_info: TypeNameWithConstrPackage(type_name = $1, pkg = $3),
+// 1833|      loc: mk_loc($sloc)
+// 1834|    }
+// 1835|  }
 fn yy_action_804(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[3].0 is YYObj_String(_dollar4)
   let _start_pos_of_item3 = _args[3].1
@@ -34479,9 +34479,9 @@ fn yy_action_804(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2221|    type_name "::" "_" {
-// 2222|    ConstrAny(type_name = $1, loc = mk_loc($sloc))
-// 2223|  }
+// 2230|    type_name "::" "_" {
+// 2231|    ConstrAny(type_name = $1, loc = mk_loc($sloc))
+// 2232|  }
 fn yy_action_805(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_TypeName(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -34508,9 +34508,9 @@ fn yy_action_805(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2224|    type_name "::" ".." {
-// 2225|    ConstrUnknown(type_name = $1, loc = mk_loc($sloc))
-// 2226|  }
+// 2233|    type_name "::" ".." {
+// 2234|    ConstrUnknown(type_name = $1, loc = mk_loc($sloc))
+// 2235|  }
 fn yy_action_806(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_TypeName(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -34537,7 +34537,7 @@ fn yy_action_806(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2195|    simple_pattern ">.." simple_pattern { Range(lhs=$1, rhs=$3, kind=ExclusiveReverse, loc=mk_loc($sloc)) }
+// 2204|    simple_pattern ">.." simple_pattern { Range(lhs=$1, rhs=$3, kind=ExclusiveReverse, loc=mk_loc($sloc)) }
 fn yy_action_807(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   guard! _args[2].0 is YYObj_Pattern(_dollar3)
@@ -34563,7 +34563,7 @@ fn yy_action_807(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2196|    simple_pattern { $1 }
+// 2205|    simple_pattern { $1 }
 fn yy_action_808(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Pattern(_dollar1)
   YYObj_Pattern(
@@ -34574,7 +34574,7 @@ fn yy_action_808(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2200|    TRUE { @syntax.make_constant_pattern(loc = mk_loc($sloc), Bool(true)) }
+// 2209|    TRUE { @syntax.make_constant_pattern(loc = mk_loc($sloc), Bool(true)) }
 fn yy_action_809(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34590,7 +34590,7 @@ fn yy_action_809(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2201|    FALSE { @syntax.make_constant_pattern(loc = mk_loc($sloc), Bool(false)) }
+// 2210|    FALSE { @syntax.make_constant_pattern(loc = mk_loc($sloc), Bool(false)) }
 fn yy_action_810(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34606,7 +34606,7 @@ fn yy_action_810(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2202|    CHAR { @syntax.make_constant_pattern(loc = mk_loc($sloc), Char($1)) }
+// 2211|    CHAR { @syntax.make_constant_pattern(loc = mk_loc($sloc), Char($1)) }
 fn yy_action_811(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34623,7 +34623,7 @@ fn yy_action_811(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2203|    INT { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_int($1)) }
+// 2212|    INT { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_int($1)) }
 fn yy_action_812(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34640,7 +34640,7 @@ fn yy_action_812(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2204|    BYTE { @syntax.make_constant_pattern(loc = mk_loc($sloc), Byte($1)) }
+// 2213|    BYTE { @syntax.make_constant_pattern(loc = mk_loc($sloc), Byte($1)) }
 fn yy_action_813(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34657,7 +34657,7 @@ fn yy_action_813(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2205|    DOUBLE { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_double($1)) }
+// 2214|    DOUBLE { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_double($1)) }
 fn yy_action_814(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34674,7 +34674,7 @@ fn yy_action_814(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2206|    FLOAT { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_float($1)) }
+// 2215|    FLOAT { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_float($1)) }
 fn yy_action_815(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34691,7 +34691,7 @@ fn yy_action_815(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2207|    "-" INT { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_int("-" + $2)) }
+// 2216|    "-" INT { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_int("-" + $2)) }
 fn yy_action_816(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34712,7 +34712,7 @@ fn yy_action_816(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2208|    "-" DOUBLE { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_double("-" + $2)) }
+// 2217|    "-" DOUBLE { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_double("-" + $2)) }
 fn yy_action_817(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34733,7 +34733,7 @@ fn yy_action_817(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2209|    "-" FLOAT { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_float("-" + $2)) }
+// 2218|    "-" FLOAT { @syntax.make_constant_pattern(loc = mk_loc($sloc), @syntax.make_float("-" + $2)) }
 fn yy_action_818(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34754,7 +34754,7 @@ fn yy_action_818(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2210|    STRING { @syntax.make_constant_pattern(loc = mk_loc($sloc), String($1)) }
+// 2219|    STRING { @syntax.make_constant_pattern(loc = mk_loc($sloc), String($1)) }
 fn yy_action_819(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34771,7 +34771,7 @@ fn yy_action_819(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2211|    BYTES { @syntax.make_constant_pattern(loc = mk_loc($sloc), Bytes($1)) }
+// 2220|    BYTES { @syntax.make_constant_pattern(loc = mk_loc($sloc), Bytes($1)) }
 fn yy_action_820(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34788,7 +34788,7 @@ fn yy_action_820(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2212|    UNDERSCORE { Any(loc = mk_loc($sloc)) }
+// 2221|    UNDERSCORE { Any(loc = mk_loc($sloc)) }
 fn yy_action_821(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -34804,7 +34804,7 @@ fn yy_action_821(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2549|    constr_pat_argument "," constr_pat_arguments_no_open { $3.prepend($1) }
+// 2558|    constr_pat_argument "," constr_pat_arguments_no_open { $3.prepend($1) }
 fn yy_action_822(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_List_ConstrPatArg_(_dollar3)
   guard! _args[0].0 is YYObj_ConstrPatArg(_dollar1)
@@ -34816,7 +34816,7 @@ fn yy_action_822(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2213|    binder { Var($1) }
+// 2222|    binder { Var($1) }
 fn yy_action_823(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_883(_args[0:1])
   guard! _sub_action_0_result is YYObj_Binder(_dollar1)
@@ -34828,7 +34828,7 @@ fn yy_action_823(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2041|    lident_string { { name: $1, loc: mk_loc($sloc) } }
+// 2050|    lident_string { { name: $1, loc: mk_loc($sloc) } }
 fn yy_action_883(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_889(_args[0:1])
   guard! _sub_action_0_result is YYObj_String(_dollar1)
@@ -34857,10 +34857,10 @@ fn yy_action_889(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2541|    constr_pat_argument "," constr_pat_arguments {
-// 2542|    let (args, is_open) = $3
-// 2543|    (args.prepend($1), is_open)
-// 2544|  }
+// 2550|    constr_pat_argument "," constr_pat_arguments {
+// 2551|    let (args, is_open) = $3
+// 2552|    (args.prepend($1), is_open)
+// 2553|  }
 fn yy_action_824(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj__List_ConstrPatArg___Bool_(_dollar3)
   guard! _args[0].0 is YYObj_ConstrPatArg(_dollar1)
@@ -34875,7 +34875,7 @@ fn yy_action_824(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2540|    ".." option(",") { (List([]), true) }
+// 2549|    ".." option(",") { (List([]), true) }
 fn yy_action_825(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj__List_ConstrPatArg___Bool_(
     ({();  (List([]), true) 
@@ -34885,15 +34885,15 @@ fn yy_action_825(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2559|    POST_LABEL {
-// 2560|    let loc = mk_loc($loc($1))
-// 2561|    let label = Label::{ name: $1, loc }
-// 2562|    let pat = @syntax.label_to_pat(loc = loc.trim_last_char(), label)
-// 2563|    {
-// 2564|      pat,
-// 2565|      kind: LabelledPun(label)
-// 2566|    }
-// 2567|  }
+// 2568|    POST_LABEL {
+// 2569|    let loc = mk_loc($loc($1))
+// 2570|    let label = Label::{ name: $1, loc }
+// 2571|    let pat = @syntax.label_to_pat(loc = loc.trim_last_char(), label)
+// 2572|    {
+// 2573|      pat,
+// 2574|      kind: LabelledPun(label)
+// 2575|    }
+// 2576|  }
 fn yy_action_826(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _start_pos_of_item0 = _args[0].1
   let _end_pos_of_item0 = _args[0].2
@@ -34916,7 +34916,7 @@ fn yy_action_826(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // file:///./stdlib.mbty
 // 5|    X { Some($1) }
 fn yy_action_827(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_960(_args[0:3])
+  let _sub_action_0_result = yy_action_958(_args[0:3])
   guard! _sub_action_0_result is YYObj__List_ConstrPatArg___Bool_(_dollar1)
   YYObj_Option__List_ConstrPatArg___Bool__(
     ({();  Some(_dollar1) 
@@ -34927,7 +34927,7 @@ fn yy_action_827(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./stdlib.mbty
 // 40|    L X R { $2 }
-fn yy_action_960(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_958(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj__List_ConstrPatArg___Bool_(_dollar2)
   YYObj__List_ConstrPatArg___Bool_(
     ({();  _dollar2 
@@ -34947,7 +34947,7 @@ fn yy_action_828(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2253|    ".." STRING { StringSpread(str = $2, loc = mk_loc($loc($2))) }
+// 2262|    ".." STRING { StringSpread(str = $2, loc = mk_loc($loc($2))) }
 fn yy_action_829(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_StringLiteral(_dollar2)
   let _start_pos_of_item1 = _args[1].1
@@ -34960,7 +34960,7 @@ fn yy_action_829(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2254|    ".." BYTES { BytesSpread(bytes = $2, loc = mk_loc($loc($2))) }
+// 2263|    ".." BYTES { BytesSpread(bytes = $2, loc = mk_loc($loc($2))) }
 fn yy_action_830(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_StringLiteral(_dollar2)
   let _start_pos_of_item1 = _args[1].1
@@ -34973,10 +34973,10 @@ fn yy_action_830(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2255|    ".." UIDENT {
-// 2256|    let binder = Binder::{ name: $2, loc: mk_loc($loc($2)) }
-// 2257|    ConstSpread(binder~, pkg = None, loc = mk_loc($sloc))
-// 2258|  }
+// 2264|    ".." UIDENT {
+// 2265|    let binder = Binder::{ name: $2, loc: mk_loc($loc($2)) }
+// 2266|    ConstSpread(binder~, pkg = None, loc = mk_loc($sloc))
+// 2267|  }
 fn yy_action_831(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_String(_dollar2)
   let _start_pos_of_item1 = _args[1].1
@@ -35002,10 +35002,10 @@ fn yy_action_831(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2259|    ".." PACKAGE_NAME DOT_UIDENT {
-// 2260|    let binder = Binder::{ name: $3, loc: mk_loc($loc($3)) }
-// 2261|    ConstSpread(binder~, pkg = Some($2), loc = mk_loc($sloc))
-// 2262|  }
+// 2268|    ".." PACKAGE_NAME DOT_UIDENT {
+// 2269|    let binder = Binder::{ name: $3, loc: mk_loc($loc($3)) }
+// 2270|    ConstSpread(binder~, pkg = Some($2), loc = mk_loc($sloc))
+// 2271|  }
 fn yy_action_832(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[2].0 is YYObj_String(_dollar3)
   let _start_pos_of_item2 = _args[2].1
@@ -35070,7 +35070,7 @@ fn yy_action_835(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2281|    dotdot_binder ioption(",") { Open(List([]), List([]), $1) }
+// 2290|    dotdot_binder ioption(",") { Open(List([]), List([]), $1) }
 fn yy_action_836(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_914(_args[1:2])
   guard! _args[0].0 is YYObj_DotDotBinder(_dollar1)
@@ -35093,7 +35093,7 @@ fn yy_action_914(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2281|    dotdot_binder ioption(",") { Open(List([]), List([]), $1) }
+// 2290|    dotdot_binder ioption(",") { Open(List([]), List([]), $1) }
 fn yy_action_837(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _sub_action_0_result = yy_action_913(_args[1:1])
   guard! _args[0].0 is YYObj_DotDotBinder(_dollar1)
@@ -35115,7 +35115,7 @@ fn yy_action_913(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2272|     { Closed(List([])) }
+// 2281|     { Closed(List([])) }
 fn yy_action_838(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_ArrayPatterns(
     ({();  Closed(List([])) 
@@ -35145,7 +35145,7 @@ fn yy_action_840(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2020|    "[" list_commas(spreadable_elem) "]" { @syntax.make_array_expr(loc = mk_loc($sloc), is_iter = false, $2) }
+// 2029|    "[" list_commas(spreadable_elem) "]" { @syntax.make_array_expr(loc = mk_loc($sloc), is_iter = false, $2) }
 fn yy_action_841(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -35170,7 +35170,7 @@ fn yy_action_841(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2161|    expr { Regular($1) }
+// 2170|    expr { Regular($1) }
 fn yy_action_842(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_SpreadableElem(
@@ -35192,7 +35192,7 @@ fn yy_action_843(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2162|    ".." expr { Spread(expr = $2, loc = mk_loc($sloc)) }
+// 2171|    ".." expr { Spread(expr = $2, loc = mk_loc($sloc)) }
 fn yy_action_844(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_Expr(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -35278,7 +35278,7 @@ fn yy_action_850(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2022|    tuple_expr { $1 }
+// 2031|    tuple_expr { $1 }
 fn yy_action_851(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_Expr(_dollar1)
   YYObj_Expr(
@@ -35289,7 +35289,7 @@ fn yy_action_851(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2067|    qual_ident_ty { { name: $1, is_object: false, loc: mk_loc($sloc) } }
+// 2076|    qual_ident_ty { { name: $1, is_object: false, loc: mk_loc($sloc) } }
 fn yy_action_852(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_LongIdent(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -35308,7 +35308,7 @@ fn yy_action_852(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // file:///./parser.mbty
 // 1068|    qual_ident_ty_inline { $1 }
 fn yy_action_853(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_955(_args[0:1])
+  let _sub_action_0_result = yy_action_953(_args[0:1])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   YYObj_LongIdent(
     ({();  _dollar1 
@@ -35319,7 +35319,7 @@ fn yy_action_853(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./parser.mbty
 // 1062|    UIDENT { Ident(name = $1) }
-fn yy_action_955(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_953(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   YYObj_LongIdent(
     ({();  Ident(name = _dollar1) 
@@ -35331,7 +35331,7 @@ fn yy_action_955(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // file:///./parser.mbty
 // 1068|    qual_ident_ty_inline { $1 }
 fn yy_action_854(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_951(_args[0:2])
+  let _sub_action_0_result = yy_action_949(_args[0:2])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   YYObj_LongIdent(
     ({();  _dollar1 
@@ -35342,7 +35342,7 @@ fn yy_action_854(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./parser.mbty
 // 1063|    PACKAGE_NAME DOT_LIDENT { Dot(pkg = $1, id = $2) }
-fn yy_action_951(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_949(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   guard! _args[1].0 is YYObj_String(_dollar2)
   YYObj_LongIdent(
@@ -35355,7 +35355,7 @@ fn yy_action_951(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 // file:///./parser.mbty
 // 1068|    qual_ident_ty_inline { $1 }
 fn yy_action_855(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
-  let _sub_action_0_result = yy_action_954(_args[0:2])
+  let _sub_action_0_result = yy_action_952(_args[0:2])
   guard! _sub_action_0_result is YYObj_LongIdent(_dollar1)
   YYObj_LongIdent(
     ({();  _dollar1 
@@ -35366,7 +35366,7 @@ fn yy_action_855(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 ///|
 // file:///./parser.mbty
 // 1064|    PACKAGE_NAME DOT_UIDENT { Dot(pkg = $1, id = $2) }
-fn yy_action_954(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
+fn yy_action_952(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   guard! _args[1].0 is YYObj_String(_dollar2)
   YYObj_LongIdent(
@@ -35377,7 +35377,7 @@ fn yy_action_954(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2068|    "&" qual_ident_ty { { name: $2, is_object: true, loc: mk_loc($sloc) } }
+// 2077|    "&" qual_ident_ty { { name: $2, is_object: true, loc: mk_loc($sloc) } }
 fn yy_action_856(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[1].0 is YYObj_LongIdent(_dollar2)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -35398,7 +35398,7 @@ fn yy_action_856(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2079|    simple_constant { make_constant_expr(loc = mk_loc($sloc), $1) }
+// 2088|    simple_constant { make_constant_expr(loc = mk_loc($sloc), $1) }
 fn yy_action_857(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -35415,9 +35415,9 @@ fn yy_action_857(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2080|    non_empty_list(multiline_string) {
-// 2081|    MultilineString(elems = $1, loc = mk_loc($sloc))
-// 2082|  }
+// 2089|    non_empty_list(multiline_string) {
+// 2090|    MultilineString(elems = $1, loc = mk_loc($sloc))
+// 2091|  }
 fn yy_action_858(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_List_MultilineStringElem_(_dollar1)
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
@@ -35436,7 +35436,7 @@ fn yy_action_858(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2083|    INTERP { make_interp_expr(loc = mk_loc($sloc), $1) }
+// 2092|    INTERP { make_interp_expr(loc = mk_loc($sloc), $1) }
 fn yy_action_859(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -35453,7 +35453,7 @@ fn yy_action_859(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2084|    BYTES_INTERP { make_bytes_interp_expr(loc = mk_loc($sloc), $1) }
+// 2093|    BYTES_INTERP { make_bytes_interp_expr(loc = mk_loc($sloc), $1) }
 fn yy_action_860(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   let _symbol_start_pos = if _args[0].1 != _args[0].2 {
     _args[0].1
@@ -35470,7 +35470,7 @@ fn yy_action_860(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2088|    TRUE { Bool(true) }
+// 2097|    TRUE { Bool(true) }
 fn yy_action_861(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_Constant(
     ({();  Bool(true) 
@@ -35480,7 +35480,7 @@ fn yy_action_861(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2089|    FALSE { Bool(false) }
+// 2098|    FALSE { Bool(false) }
 fn yy_action_862(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   YYObj_Constant(
     ({();  Bool(false) 
@@ -35490,7 +35490,7 @@ fn yy_action_862(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2090|    BYTE { Byte($1) }
+// 2099|    BYTE { Byte($1) }
 fn yy_action_863(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_CharLiteral(_dollar1)
   YYObj_Constant(
@@ -35501,7 +35501,7 @@ fn yy_action_863(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2091|    BYTES { Bytes($1) }
+// 2100|    BYTES { Bytes($1) }
 fn yy_action_864(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_StringLiteral(_dollar1)
   YYObj_Constant(
@@ -35512,7 +35512,7 @@ fn yy_action_864(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2092|    CHAR { Char($1) }
+// 2101|    CHAR { Char($1) }
 fn yy_action_865(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_CharLiteral(_dollar1)
   YYObj_Constant(
@@ -35523,7 +35523,7 @@ fn yy_action_865(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2093|    INT { make_int($1) }
+// 2102|    INT { make_int($1) }
 fn yy_action_866(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   YYObj_Constant(
@@ -35534,7 +35534,7 @@ fn yy_action_866(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2094|    DOUBLE { make_double($1) }
+// 2103|    DOUBLE { make_double($1) }
 fn yy_action_867(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   YYObj_Constant(
@@ -35545,7 +35545,7 @@ fn yy_action_867(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2095|    FLOAT { make_float($1) }
+// 2104|    FLOAT { make_float($1) }
 fn yy_action_868(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   YYObj_Constant(
@@ -35556,7 +35556,7 @@ fn yy_action_868(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2096|    STRING { String($1) }
+// 2105|    STRING { String($1) }
 fn yy_action_869(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_StringLiteral(_dollar1)
   YYObj_Constant(
@@ -35567,7 +35567,7 @@ fn yy_action_869(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2097|    REGEX_LITERAL { Regex($1) }
+// 2106|    REGEX_LITERAL { Regex($1) }
 fn yy_action_870(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   YYObj_Constant(
@@ -35578,7 +35578,7 @@ fn yy_action_870(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2098|    BYTES_REGEX_LITERAL { BytesRegex($1) }
+// 2107|    BYTES_REGEX_LITERAL { BytesRegex($1) }
 fn yy_action_871(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   YYObj_Constant(
@@ -35589,7 +35589,7 @@ fn yy_action_871(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2072|    MULTILINE_STRING { String($1) }
+// 2081|    MULTILINE_STRING { String($1) }
 fn yy_action_872(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_String(_dollar1)
   YYObj_MultilineStringElem(
@@ -35600,9 +35600,9 @@ fn yy_action_872(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
 
 ///|
 // file:///./parser.mbty
-// 2073|    MULTILINE_INTERP {
-// 2074|    Interp(make_interps($1))
-// 2075|  }
+// 2082|    MULTILINE_INTERP {
+// 2083|    Interp(make_interps($1))
+// 2084|  }
 fn yy_action_873(_args : ArrayView[(YYObj, Position, Position)]) -> YYObj {
   guard! _args[0].0 is YYObj_InterpLiteral(_dollar1)
   YYObj_MultilineStringElem(
@@ -41851,9 +41851,9 @@ fn yy_state_407(_lookahead : YYSymbol) -> YYDecision {
     T_INFIX3 => Shift(yy_state_393)
     T_INFIX4 => Shift(yy_state_395)
     T_IMPLIES => Shift(yy_state_397)
-    T_PIPE => Shift(yy_state_408)
-    NT_non_empty_list_preceded_PIPE_forward_pipeline_atom__ =>
-      Shift(yy_state_415)
+    NT_forward_pipeline_link => Shift(yy_state_408)
+    T_PIPE => Shift(yy_state_410)
+    NT_non_empty_list_forward_pipeline_link_ => Shift(yy_state_415)
     T_PIPE_LEFT => Shift(yy_state_416)
     T_EOF | T_CATCH | T_RPAREN | T_COMMA | T_COLON | T_SEMI | T_RBRACKET | T_BAR_RBRACKET | T_LBRACE | T_RBRACE | T_AND =>
       Reduce(1, NT_pipe_expr, yy_reduction_634)
@@ -41863,6 +41863,25 @@ fn yy_state_407(_lookahead : YYSymbol) -> YYDecision {
 
 ///|
 fn yy_state_408(_lookahead : YYSymbol) -> YYDecision {
+  match _lookahead {
+    NT_forward_pipeline_link => Shift(yy_state_408)
+    NT_non_empty_list_forward_pipeline_link_ => Shift(yy_state_409)
+    T_PIPE => Shift(yy_state_410)
+    T_EOF | T_CATCH | T_RPAREN | T_COMMA | T_COLON | T_SEMI | T_RBRACKET | T_BAR_RBRACKET | T_LBRACE | T_RBRACE | T_AND =>
+      Reduce(1, NT_non_empty_list_forward_pipeline_link_, yy_reduction_633)
+    _ => Error
+  }
+}
+
+///|
+fn yy_state_409(_lookahead : YYSymbol) -> YYDecision {
+  ReduceNoLookahead(
+    2, NT_non_empty_list_forward_pipeline_link_, yy_reduction_632
+  )
+}
+
+///|
+fn yy_state_410(_lookahead : YYSymbol) -> YYDecision {
   match _lookahead {
     NT_multiline_string => Shift(yy_state_2)
     T_MULTILINE_INTERP => Shift(yy_state_4)
@@ -41906,14 +41925,14 @@ fn yy_state_408(_lookahead : YYSymbol) -> YYDecision {
     NT_prefix_expr => Shift(yy_state_306)
     NT_range_expr => Shift(yy_state_317)
     NT_postfix_expr => Shift(yy_state_366)
-    NT_infix_expr => Shift(yy_state_409)
-    T_LIDENT => Shift(yy_state_411)
+    NT_infix_expr => Shift(yy_state_411)
+    T_LIDENT => Shift(yy_state_412)
     _ => Error
   }
 }
 
 ///|
-fn yy_state_409(_lookahead : YYSymbol) -> YYDecision {
+fn yy_state_411(_lookahead : YYSymbol) -> YYDecision {
   match _lookahead {
     T_BARBAR => Shift(yy_state_373)
     T_AMPERAMPER => Shift(yy_state_375)
@@ -41928,31 +41947,8 @@ fn yy_state_409(_lookahead : YYSymbol) -> YYDecision {
     T_INFIX3 => Shift(yy_state_393)
     T_INFIX4 => Shift(yy_state_395)
     T_IMPLIES => Shift(yy_state_397)
-    T_PIPE => Shift(yy_state_408)
-    NT_non_empty_list_preceded_PIPE_forward_pipeline_atom__ =>
-      Shift(yy_state_410)
-    T_EOF | T_CATCH | T_RPAREN | T_COMMA | T_COLON | T_SEMI | T_RBRACKET | T_BAR_RBRACKET | T_LBRACE | T_RBRACE | T_AND =>
-      Reduce(
-        2, NT_non_empty_list_preceded_PIPE_forward_pipeline_atom__,
-        yy_reduction_633
-      )
-    _ => Error
-  }
-}
-
-///|
-fn yy_state_410(_lookahead : YYSymbol) -> YYDecision {
-  ReduceNoLookahead(
-    3, NT_non_empty_list_preceded_PIPE_forward_pipeline_atom__, yy_reduction_632
-  )
-}
-
-///|
-fn yy_state_411(_lookahead : YYSymbol) -> YYDecision {
-  match _lookahead {
-    T_FAT_ARROW => Shift(yy_state_412)
-    T_INFIX1 | T_INFIX2 | T_INFIX3 | T_INFIX4 | T_EOF | T_CATCH | T_EQ_TILDE | T_LPAREN | T_RPAREN | T_COMMA | T_MINUS | T_DOT_LIDENT | T_DOT_INT | T_COLON | T_SEMI | T_LBRACKET | T_PLUS | T_STAR | T_RBRACKET | T_BAR_RBRACKET | T_BAR | T_LBRACE | T_RBRACE | T_AMPERAMPER | T_AMPER | T_CARET | T_BARBAR | T_AS | T_PIPE | T_LT_PLUS | T_DOTDOT | T_RANGE_INCLUSIVE | T_RANGE_LT_INCLUSIVE | T_RANGE_EXCLUSIVE | T_RANGE_INCLUSIVE_REV | T_RANGE_EXCLUSIVE_REV | T_IS | T_AND | T_IMPLIES =>
-      Reduce(1, NT_qual_ident_simple_expr, yy_reduction_690)
+    T_EOF | T_CATCH | T_RPAREN | T_COMMA | T_COLON | T_SEMI | T_RBRACKET | T_BAR_RBRACKET | T_LBRACE | T_RBRACE | T_PIPE | T_AND =>
+      Reduce(2, NT_forward_pipeline_link, yy_reduction_631)
     _ => Error
   }
 }
@@ -41960,8 +41956,9 @@ fn yy_state_411(_lookahead : YYSymbol) -> YYDecision {
 ///|
 fn yy_state_412(_lookahead : YYSymbol) -> YYDecision {
   match _lookahead {
-    T_LBRACE => Shift(yy_state_241)
-    NT_block_expr => Shift(yy_state_413)
+    T_FAT_ARROW => Shift(yy_state_413)
+    T_INFIX1 | T_INFIX2 | T_INFIX3 | T_INFIX4 | T_EOF | T_CATCH | T_EQ_TILDE | T_LPAREN | T_RPAREN | T_COMMA | T_MINUS | T_DOT_LIDENT | T_DOT_INT | T_COLON | T_SEMI | T_LBRACKET | T_PLUS | T_STAR | T_RBRACKET | T_BAR_RBRACKET | T_BAR | T_LBRACE | T_RBRACE | T_AMPERAMPER | T_AMPER | T_CARET | T_BARBAR | T_AS | T_PIPE | T_LT_PLUS | T_DOTDOT | T_RANGE_INCLUSIVE | T_RANGE_LT_INCLUSIVE | T_RANGE_EXCLUSIVE | T_RANGE_INCLUSIVE_REV | T_RANGE_EXCLUSIVE_REV | T_IS | T_AND | T_IMPLIES =>
+      Reduce(1, NT_qual_ident_simple_expr, yy_reduction_690)
     _ => Error
   }
 }
@@ -41969,23 +41966,15 @@ fn yy_state_412(_lookahead : YYSymbol) -> YYDecision {
 ///|
 fn yy_state_413(_lookahead : YYSymbol) -> YYDecision {
   match _lookahead {
-    T_PIPE => Shift(yy_state_408)
-    NT_non_empty_list_preceded_PIPE_forward_pipeline_atom__ =>
-      Shift(yy_state_414)
-    T_EOF | T_CATCH | T_RPAREN | T_COMMA | T_COLON | T_SEMI | T_RBRACKET | T_BAR_RBRACKET | T_LBRACE | T_RBRACE | T_AND =>
-      Reduce(
-        4, NT_non_empty_list_preceded_PIPE_forward_pipeline_atom__,
-        yy_reduction_631
-      )
+    T_LBRACE => Shift(yy_state_241)
+    NT_block_expr => Shift(yy_state_414)
     _ => Error
   }
 }
 
 ///|
 fn yy_state_414(_lookahead : YYSymbol) -> YYDecision {
-  ReduceNoLookahead(
-    5, NT_non_empty_list_preceded_PIPE_forward_pipeline_atom__, yy_reduction_630
-  )
+  ReduceNoLookahead(4, NT_forward_pipeline_link, yy_reduction_630)
 }
 
 ///|
