@@ -158,7 +158,7 @@ pub extend BasePos with Debug::{to_repr}
 ///|
 #deprecated
 #doc(hidden)
-pub extend BasePos with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend BasePos with Compare::{lt, le, ge, compare, gt}
 
 ///|
 #deprecated
@@ -178,7 +178,7 @@ pub extend Location with Debug::{to_repr}
 ///|
 #deprecated
 #doc(hidden)
-pub extend Location with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Location with Compare::{lt, le, ge, compare, gt}
 
 ///|
 #deprecated
@@ -208,7 +208,7 @@ pub extend Position with Debug::{to_repr}
 ///|
 #deprecated
 #doc(hidden)
-pub extend Position with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Position with Compare::{lt, le, ge, compare, gt}
 
 ///|
 #deprecated

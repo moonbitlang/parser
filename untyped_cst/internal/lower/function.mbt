@@ -176,9 +176,17 @@ fn lower_let_expr_with_body(
         expr~,
         body~,
         loc=node.loc.merge(body.loc()),
+        attrs=lower_attrs(node),
       )
     }
-    _ => Let(pattern=pat, expr~, body~, loc=node.loc.merge(body.loc()))
+    _ =>
+      Let(
+        pattern=pat,
+        expr~,
+        body~,
+        loc=node.loc.merge(body.loc()),
+        attrs=lower_attrs(node),
+      )
   }
 }
 
@@ -242,6 +250,7 @@ fn lower_letfn_expr_with_body(
     func=lower_func_from_decl_like_node(node),
     body~,
     loc=node.loc.merge(body.loc()),
+    attrs=lower_attrs(node),
   )
 }
 
@@ -277,6 +286,7 @@ fn lower_letrec_expr_with_body(
     bindings=lower_letrec_bindings(node),
     body~,
     loc=node.loc.merge(body.loc()),
+    attrs=lower_attrs(node),
   )
 }
 
@@ -300,6 +310,7 @@ fn lower_guard_expr_with_body(
       .map(anchor => anchor.loc)
       .unwrap_or(node.loc),
     loc=node.loc.merge(body.loc()),
+    attrs=lower_attrs(node),
   )
 }
 
@@ -314,9 +325,9 @@ fn lower_defer_expr_with_body(
     .unwrap_or(lower_hole_expr(node.loc))
   let loc = node.loc.merge(body.loc())
   if node.kind is Expr_ErrDefer {
-    ErrDefer(expr~, body~, loc~)
+    ErrDefer(expr~, body~, loc~, attrs=lower_attrs(node))
   } else {
-    Defer(expr~, body~, loc~)
+    Defer(expr~, body~, loc~, attrs=lower_attrs(node))
   }
 }
 

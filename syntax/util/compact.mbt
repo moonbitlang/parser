@@ -21,7 +21,12 @@ pub(all) enum Statement {
   /// ```skip
   /// let pat = expr
   /// ```
-  StmtLet(pat~ : Pattern, expr~ : Expr, loc~ : Location)
+  StmtLet(
+    pat~ : Pattern,
+    expr~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[@attribute.Attribute],
+  )
   /// guard statement
   ///
   /// ```skip
@@ -33,25 +38,49 @@ pub(all) enum Statement {
     exclamation~ : Bool,
     guard_loc~ : Location,
     loc~ : Location,
+    attrs~ : @list.List[@attribute.Attribute],
   )
   /// let mut statement
   ///
   /// ```skip
   /// let mut binder : ty_opt = expr
   /// ```
-  StmtLetmut(binder~ : Binder, ty_opt~ : Type?, expr~ : Expr, loc~ : Location)
+  StmtLetmut(
+    binder~ : Binder,
+    ty_opt~ : Type?,
+    expr~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[@attribute.Attribute],
+  )
   /// local function
   /// 
   /// ```skip
   /// fn local() { ... }
   /// ```
-  StmtFunc(binder~ : Binder, func~ : Func, loc~ : Location)
+  StmtFunc(
+    binder~ : Binder,
+    func~ : Func,
+    loc~ : Location,
+    attrs~ : @list.List[@attribute.Attribute],
+  )
   /// letand statement
-  StmtLetand(bindings~ : @list.List[(Binder, Type?, Func)], loc~ : Location)
+  StmtLetand(
+    bindings~ : @list.List[(Binder, Type?, Func)],
+    loc~ : Location,
+    attrs~ : @list.List[@attribute.Attribute],
+  )
   /// defer statement
-  StmtDefer(expr~ : Expr, loc~ : Location)
+  StmtDefer(
+    expr~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[@attribute.Attribute],
+  )
   /// errdefer statement
-  StmtErrdefer(expr~ : Expr, loc~ : Location)
+  StmtErrdefer(
+    expr~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[@attribute.Attribute],
+  )
 }
 
 ///|
@@ -90,9 +119,12 @@ pub fn Statement::collect_rev(
     Empty => cont
     More(x, tail=xs) =>
       match x {
-        StmtFunc(binder~, func~, loc~) => {
+        StmtFunc(binder~, func~, loc~, attrs~) => {
           let loc = loc.merge(loc_of_expression(cont))
-          Statement::collect_rev(xs, LetFn(name=binder, func~, loc~, body=cont))
+          Statement::collect_rev(
+            xs,
+            LetFn(name=binder, func~, loc~, body=cont, attrs~),
+          )
         }
         StmtExpr(_) =>
           Statement::collect_sequence(
@@ -103,11 +135,11 @@ pub fn Statement::collect_rev(
           )
         _ => {
           let acc = match x {
-            StmtLet(pat~, expr~, loc~) => {
+            StmtLet(pat~, expr~, loc~, attrs~) => {
               let loc = loc.merge(cont.loc())
-              Expr::Let(pattern=pat, expr~, loc~, body=cont)
+              Expr::Let(pattern=pat, expr~, loc~, body=cont, attrs~)
             }
-            StmtGuard(cond~, otherwise~, exclamation~, guard_loc~, loc~) => {
+            StmtGuard(cond~, otherwise~, exclamation~, guard_loc~, loc~, attrs~) => {
               let loc = loc.merge(cont.loc())
               Guard(
                 cond~,
@@ -116,23 +148,24 @@ pub fn Statement::collect_rev(
                 guard_loc~,
                 loc~,
                 body=cont,
+                attrs~,
               )
             }
-            StmtLetmut(binder~, ty_opt~, expr~, loc~) => {
+            StmtLetmut(binder~, ty_opt~, expr~, loc~, attrs~) => {
               let loc = loc.merge(cont.loc())
-              LetMut(binder~, ty=ty_opt, expr~, loc~, body=cont)
+              LetMut(binder~, ty=ty_opt, expr~, loc~, body=cont, attrs~)
             }
-            StmtLetand(bindings~, loc~) => {
+            StmtLetand(bindings~, loc~, attrs~) => {
               let loc = loc.merge(loc_of_expression(cont))
-              LetAnd(bindings~, loc~, body=cont)
+              LetAnd(bindings~, loc~, body=cont, attrs~)
             }
-            StmtDefer(expr~, loc~) => {
+            StmtDefer(expr~, loc~, attrs~) => {
               let loc = loc.merge(loc_of_expression(cont))
-              Defer(expr~, loc~, body=cont)
+              Defer(expr~, loc~, body=cont, attrs~)
             }
-            StmtErrdefer(expr~, loc~) => {
+            StmtErrdefer(expr~, loc~, attrs~) => {
               let loc = loc.merge(loc_of_expression(cont))
-              ErrDefer(expr~, loc~, body=cont)
+              ErrDefer(expr~, loc~, body=cont, attrs~)
             }
             StmtExpr(_) | StmtFunc(..) => panic()
           }
@@ -155,5 +188,39 @@ fn Statement::collect_sequence(
       Statement::collect_sequence(loc~, acc.prepend(expr), rest, cont)
     }
     _ => Statement::collect_rev(todo, Sequence(exprs=acc, last_expr=cont, loc~))
+  }
+}
+
+///|
+/// Attach a statement prefix while preserving the locations of its inner expressions.
+pub fn Statement::with_attrs(
+  self : Self,
+  attrs : @list.List[@attribute.Attribute],
+) -> Self {
+  guard attrs.head() is Some(first) else { self }
+  match self {
+    StmtExpr(body) =>
+      StmtExpr(Attributes(attrs~, body~, loc=first.loc.merge(body.loc())))
+    StmtLet(pat~, expr~, loc~, attrs=_) =>
+      StmtLet(pat~, expr~, attrs~, loc=first.loc.merge(loc))
+    StmtLetmut(binder~, ty_opt~, expr~, loc~, attrs=_) =>
+      StmtLetmut(binder~, ty_opt~, expr~, attrs~, loc=first.loc.merge(loc))
+    StmtFunc(binder~, func~, loc~, attrs=_) =>
+      StmtFunc(binder~, func~, attrs~, loc=first.loc.merge(loc))
+    StmtLetand(bindings~, loc~, attrs=_) =>
+      StmtLetand(bindings~, attrs~, loc=first.loc.merge(loc))
+    StmtDefer(expr~, loc~, attrs=_) =>
+      StmtDefer(expr~, attrs~, loc=first.loc.merge(loc))
+    StmtErrdefer(expr~, loc~, attrs=_) =>
+      StmtErrdefer(expr~, attrs~, loc=first.loc.merge(loc))
+    StmtGuard(cond~, otherwise~, exclamation~, guard_loc~, loc~, attrs=_) =>
+      StmtGuard(
+        cond~,
+        otherwise~,
+        exclamation~,
+        guard_loc~,
+        attrs~,
+        loc=first.loc.merge(loc),
+      )
   }
 }

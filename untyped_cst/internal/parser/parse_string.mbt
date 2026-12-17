@@ -275,13 +275,14 @@ fn parse_interp_source_expr(
 ) -> CstNode {
   let lex = @lexer.tokens_from_string(
     interp_source.source,
+    name=interp_source.loc.start.fname,
     start_pos=interp_source.loc.start,
     is_interpolation=true,
     enable_metavar=state.enable_metavar,
     comment=true,
   )
   for report in reports_from_lex_errors(lex.errors) {
-    state.reports.push(report)
+    push_lex_report(state.reports, report)
   }
   let inner_state = new_state(
     lex.tokens,

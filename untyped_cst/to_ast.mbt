@@ -36,7 +36,7 @@ pub fn ParseResult::to_impls(
       )
   }
   let impls = @lower.lower_impls_from_cst(self.root())
-  @lower.attach_docstrings_to_impls(self.docstrings_view(), impls)
+  @docstring.attach_docstrings_to_impls(self.docstrings_view(), impls)
   (impls, [])
 }
 

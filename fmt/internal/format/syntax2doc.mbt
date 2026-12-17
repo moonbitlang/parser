@@ -594,8 +594,14 @@ fn Fmt::impl_(fmt : Self, toplevel : @syntax.Impl) -> Doc {
           (extern_, equal + code)
         }
       }
+      let declare_ = if decl_body is DeclNone {
+        text("declare") + space
+      } else {
+        empty
+      }
       let layout = doc +
         attrs +
+        declare_ +
         vis +
         extern_ +
         async_ +
@@ -1004,44 +1010,6 @@ fn Fmt::type_decl_binders(
 }
 
 ///|
-fn plain_type_decl_binders(binders : List[@syntax.TypeDeclBinder]) -> Doc {
-  match binders {
-    Empty => empty
-    More(_) =>
-      group(
-        char('[') +
-        nest(
-          softline +
-          separate_map(binders, comma + line, binder => {
-            match binder.name {
-              Some(name) => text(name)
-              None => char('_')
-            }
-          }),
-        ) +
-        softline +
-        char(']'),
-      )
-  }
-}
-
-///|
-fn plain_visibility(vis : @syntax.Visibility, declaration~ : Bool) -> Doc {
-  match vis {
-    Pub(attr~, ..) => {
-      let attr = if declaration && attr is Some("all") { None } else { attr }
-      let modifier = match attr {
-        Some(value) => char('(') + text(value) + char(')')
-        None => empty
-      }
-      text("pub") + modifier + space
-    }
-    Priv(..) => text("priv") + space
-    Default => empty
-  }
-}
-
-///|
 fn Fmt::constr_param(fmt : Self, constr_param : @syntax.ConstrParam) -> Doc {
   let { mut_, label, ty, } = constr_param
   let mut_ = if mut_ { text("mut") + space } else { empty }
@@ -1080,51 +1048,6 @@ fn Fmt::constr_decl(fmt : Self, constr_decl : @syntax.ConstrDecl) -> Doc {
   let after = fmt.placeholder()
   ignore(fmt.checkpoint(loc.end))
   before + doc + attrs + name + args + tag + after
-}
-
-///|
-fn Fmt::deriving_directive(
-  fmt : Self,
-  deriving : @syntax.DerivingDirective,
-) -> Doc {
-  let { type_name, args, loc, } = deriving
-  ignore(fmt.checkpoint(loc.start))
-  let before = fmt.placeholder()
-  let type_name = fmt.type_name(type_name)
-  let args = match args {
-    Empty => empty
-    More(_) =>
-      fmt.commented_parens(fn() {
-        series(args, comma, x => fmt.argument(x), separator=fn() {
-          fmt.comma_placeholder()
-        })
-      })
-  }
-  let after = fmt.placeholder()
-  ignore(fmt.checkpoint(loc.end))
-  before + type_name + args + after
-}
-
-///|
-fn Fmt::deriving_directives(
-  fmt : Self,
-  deriving : List[@syntax.DerivingDirective],
-) -> Doc {
-  match deriving {
-    Empty => empty
-    More(_) => {
-      ignore(fmt.token(TK_DERIVE))
-      let derive_ = text("derive")
-      let xs = group(
-        fmt.commented_parens(fn() {
-          series(deriving, comma, x => fmt.deriving_directive(x), separator=fn() {
-            fmt.comma_placeholder()
-          })
-        }),
-      )
-      space + derive_ + xs
-    }
-  }
 }
 
 ///|
@@ -1221,7 +1144,6 @@ fn Fmt::typedecl(fmt : Fmt, typedecl : @syntax.TypeDecl) -> Doc {
     attrs,
     doc,
     type_vis,
-    deriving,
     loc: _,
     is_declare,
   } = typedecl
@@ -1244,70 +1166,18 @@ fn Fmt::typedecl(fmt : Fmt, typedecl : @syntax.TypeDecl) -> Doc {
           },
           force_newline=true,
         )
-      let deriving = fmt.deriving_directives(deriving)
-      doc + attrs + declare_ + vis + enum_ + tycon + params + constrs + deriving
+      doc + attrs + declare_ + vis + enum_ + tycon + params + constrs
     }
-    ExtensibleEnum(None) => {
+    ExtensibleEnum => {
       let params = fmt.type_decl_binders(params)
-      let deriving = fmt.deriving_directives(deriving)
-      let declaration_vis = match type_vis {
-        Pub(loc~, attr=Some("all")) => fmt.visibility(Pub(loc~, attr=None))
-        _ => vis
-      }
       doc +
       attrs +
       declare_ +
-      declaration_vis +
+      vis +
       text("extenum") +
       space +
       text(tycon) +
-      params +
-      deriving
-    }
-    ExtensibleEnum(Some(constr_decls)) => {
-      // Migrate the deprecated owner-body form into a bare declaration and a
-      // separate extension. The plain copies avoid printing comments attached
-      // to visibility/type-parameter tokens twice.
-      let declaration_vis = plain_visibility(type_vis, declaration=true)
-      let declaration_params = plain_type_decl_binders(params)
-      let extension_vis = fmt.visibility(type_vis)
-      let extension_params = fmt.type_decl_binders(params)
-      let extension_doc = if fmt.block_line {
-        text("///|") + hardline
-      } else {
-        empty
-      }
-      let constrs = space +
-        fmt.commented_braces(
-          fn() {
-            series(constr_decls, semi, x => fmt.constr_decl(x), separator=fn() {
-              fmt.semi_placeholder()
-            })
-          },
-          force_newline=true,
-        )
-      let deriving = fmt.deriving_directives(deriving)
-      doc +
-      attrs +
-      declare_ +
-      declaration_vis +
-      text("extenum") +
-      space +
-      text(tycon) +
-      declaration_params +
-      hardline +
-      hardline +
-      extension_doc +
-      attrs +
-      extension_vis +
-      text("extenum") +
-      space +
-      text(tycon) +
-      extension_params +
-      space +
-      text("+=") +
-      constrs +
-      deriving
+      params
     }
     Record(fields~, constr_decl~) => {
       let struct_ = text("struct")
@@ -1334,16 +1204,7 @@ fn Fmt::typedecl(fmt : Fmt, typedecl : @syntax.TypeDecl) -> Doc {
           },
           force_newline=true,
         )
-      let deriving = fmt.deriving_directives(deriving)
-      doc +
-      attrs +
-      declare_ +
-      vis +
-      struct_ +
-      tycon +
-      params +
-      fields_doc +
-      deriving
+      doc + attrs + declare_ + vis + struct_ + tycon + params + fields_doc
     }
     Error(exception_decl) => {
       let struct_ = text("suberror")
@@ -1378,7 +1239,6 @@ fn Fmt::typedecl(fmt : Fmt, typedecl : @syntax.TypeDecl) -> Doc {
           },
           force_newline=true,
         )
-      let deriving = fmt.deriving_directives(deriving)
       doc +
       attrs +
       declare_ +
@@ -1387,8 +1247,7 @@ fn Fmt::typedecl(fmt : Fmt, typedecl : @syntax.TypeDecl) -> Doc {
       target +
       params +
       plus_equal +
-      constrs +
-      deriving
+      constrs
     }
     Abstract => {
       let type_ = text("type")
@@ -2800,7 +2659,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       Normal(doc)
     }
     ArrayAugmentedSet(op~, array~, index~, value~, loc=_) => {
-      let op = fmt.var_(op)
+      let op = fmt.var_(op) + text("=")
       let array = fmt.compose(array, Simple)
       let index = group(
         fmt.commented_brackets(fn() { fmt.compose(index, Expr) }),
@@ -2906,7 +2765,8 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       }
       Collapsible(if_ + cond, ifso + ifnot)
     }
-    Guard(cond~, otherwise~, body~, exclamation~, loc=_, ..) => {
+    Guard(cond~, otherwise~, body~, exclamation~, loc=_, attrs~, ..) => {
+      let attrs = fmt.statement_attributes(attrs)
       let guard_ = text(if exclamation { "guard!" } else { "guard" })
       let cond = space + fmt.compose(cond, Infix(Other))
       let otherwise = if otherwise is Some(e) {
@@ -2916,7 +2776,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       }
       let body = hardline + fmt.compose(body, Stmt)
       let doc = guard_ + cond + otherwise + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
     Is(expr~, pat~, loc=_) => {
       // The right-hand side of the `is` expression is a simple pattern.
@@ -2973,26 +2833,30 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       }
       Normal(group(expr + space + text("=~") + space + pat))
     }
-    Defer(expr~, body~, loc=_) => {
+    Defer(expr~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let defer_ = text("defer")
       let expr = space + fmt.compose(expr, Pipeline) // TODO: compose_rhs
       let body = hardline + fmt.compose(body, Stmt)
       let doc = defer_ + expr + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
-    ErrDefer(expr~, body~, loc=_) => {
+    ErrDefer(expr~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let errdefer_ = text("errdefer")
       let expr = space + fmt.compose(expr, Pipeline)
       let body = hardline + fmt.compose(body, Stmt)
       let doc = errdefer_ + expr + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
-    LetFn(name~, func~, body~, loc=_) => {
+    LetFn(name~, func~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let func = fmt.func(func, binder=name).to_doc()
       let body = hardline + fmt.compose(body, Stmt)
-      Normal(func + body)
+      Normal(attrs + func + body)
     }
-    LetAnd(bindings~, body~, loc=_) => {
+    LetAnd(bindings~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       fn rec_binding2doc(
         triple : (@syntax.Binder, @syntax.Type?, @syntax.Func),
       ) {
@@ -3003,19 +2867,12 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
         } else {
           empty
         }
-        let { parameters, body, .. } = func
-        let params = space +
-          group(
-            fmt.parameters(
-              parameters,
-              lparen=None,
-              param_tables=@comment.NodeTableArray::empty(),
-              commas=@comment.NodeArray::empty(),
-              rparen=None,
-            ),
-          )
-        let body = space + fmt.expr_block(body)
-        binder + ty + space + equal + params + text("=>") + body
+        let function = match func.kind {
+          Arrow =>
+            fmt.arrow_function(parameters=func.parameters, body=func.body)
+          Lambda => fmt.func(func)
+        }
+        binder + ty + space + equal + space + function.to_doc()
       }
 
       let letrec_ = text("letrec")
@@ -3023,9 +2880,10 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
         separate_map(bindings, hardline + text("and") + space, rec_binding2doc)
       let body = hardline + fmt.compose(body, Stmt)
       let doc = letrec_ + bindings + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
-    Let(pattern~, expr~, body~, loc=_) => {
+    Let(pattern~, expr~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let lhs = if pattern is Constraint(pat~, ty~, loc=_) {
         let pattern = fmt.pattern(pat)
         let ty = fmt.ty(ty)
@@ -3037,8 +2895,10 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       let doc = group(text("let") + space + lhs + space + equal + expr) +
         hardline +
         fmt.compose(body, Stmt)
-      Normal(doc)
+      Normal(attrs + doc)
     }
+    Attributes(attrs~, body~, loc=_) =>
+      Normal(fmt.statement_attributes(attrs) + fmt.compose(body, ExprStmt))
     Sequence(exprs~, last_expr~, loc~) => {
       let before_comment = fmt.before_comment(Some(Node(loc)))
       let exprs = separate(exprs.map(e => fmt.compose(e, ExprStmt)), hardline)
@@ -3146,7 +3006,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       let record = fmt.expr_before_dot(record)
       let accessor = fmt.accessor(accessor)
       let op = if augmented_by is Some(op) {
-        space + fmt.var_(op)
+        space + fmt.var_(op) + text("=")
       } else {
         space + text("=")
       }
@@ -3166,7 +3026,8 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
         )
       Collapsible(match_ + cond, cases)
     }
-    LetMut(binder~, ty~, expr~, body~, loc=_) => {
+    LetMut(binder~, ty~, expr~, body~, loc=_, attrs~) => {
+      let attrs = fmt.statement_attributes(attrs)
       let let_ = text("let") + space + text("mut")
       let binder = space + fmt.binder(binder)
       let ty = if ty is Some(ty) {
@@ -3179,7 +3040,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       let expr = space + fmt.compose(expr, Expr) // TODO: compose_rhs
       let body = hardline + fmt.compose(body, Stmt)
       let doc = let_ + binder + ty + assign + expr + body
-      Normal(doc)
+      Normal(attrs + doc)
     }
     Pipe(lhs~, rhs~, loc=_) => {
       fn pipe2doc(lhs : @syntax.Expr, rhs) {
@@ -3202,7 +3063,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
     Assign(var_~, expr~, augmented_by~, loc=_) => {
       let var_ = fmt.var_(var_)
       let op = if augmented_by is Some(op) {
-        space + fmt.var_(op)
+        space + fmt.var_(op) + text("=")
       } else {
         space + text("=")
       }
@@ -3294,18 +3155,31 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       label~,
       ..
     ) => {
-      fn binder_expr2doc(pair : (@syntax.Binder, @syntax.Expr)) -> Doc {
+      fn binder_expr2doc(
+        pair : (@syntax.Binder, @syntax.Expr),
+        update : Bool,
+      ) -> Doc {
         let (binder, expr) = pair
         let binder = fmt.binder(binder)
         let assign = space + equal
-        let expr = space + fmt.compose(expr, Infix(Other))
+        let expr = space +
+          (if update {
+            fmt.compose_for_header(expr)
+          } else {
+            fmt.compose(expr, Infix(Other))
+          })
         binder + assign + expr
       }
 
       let label = fmt.loop_label(label, trailing_colon=true)
       let for_ = text("for")
       let binders_doc = space +
-        series(binders, comma, binder_expr2doc, trailing=AlwaysHidden)
+        series(
+          binders,
+          comma,
+          pair => binder_expr2doc(pair, false),
+          trailing=AlwaysHidden,
+        )
       let condition = if condition is Some(e) {
         Some(fmt.compose(e, Infix(Other)))
       } else {
@@ -3318,7 +3192,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
             series(
               continue_block,
               comma,
-              binder_expr2doc,
+              pair => binder_expr2doc(pair, true),
               trailing=AlwaysHidden,
             ),
           )
@@ -3380,7 +3254,7 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
           series(patterns, comma, x => fmt.pattern(x), trailing=AlwaysHidden),
         )
       let in_ = space + text("in")
-      let expr = space + fmt.compose(expr, Infix(Other))
+      let expr = space + fmt.compose_for_header(expr)
       let semi_or_newline = switch(semi + space, softline)
       let init = match init {
         Empty => empty
@@ -3426,10 +3300,8 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       let doc = try_ + body + catch_ + noraise_
       Normal(doc)
     }
-    TryOperator(body~, kind=op, try_loc=_, loc=_) => {
-      let try_ = match op {
-        Exclamation => text("try!")
-      }
+    TryOperator(body~, try_loc=_, loc=_) => {
+      let try_ = text("try!")
       let body = space + fmt.compose(body, Simple)
       let doc = try_ + body
       Normal(doc)
@@ -3449,10 +3321,10 @@ fn Fmt::expr(fmt : Self, expr : @syntax.Expr) -> RawExprDoc {
       )
       Normal(doc)
     }
-    TemplateWriting(expr~, template~, is_conditional~, loc=_) => {
+    TemplateWriting(expr~, template~, loc=_) => {
       let expr = fmt.compose(expr, Infix(Other))
       let template = fmt.compose(template, Infix(Other))
-      let op = if is_conditional { "<?" } else { "<+" }
+      let op = "<+"
       Normal(group(expr + space + text(op) + space + template))
     }
     LexScan(streaming~, strategy~, expr~, match_loc=_, cases~, loc=_) => {

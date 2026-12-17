@@ -128,12 +128,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -154,7 +149,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -318,7 +312,6 @@
                                     "loc": null,
                                     "children": {}
                                   },
-                                  "has_error": null,
                                   "is_async": null
                                 }
                               }
@@ -818,12 +811,7 @@
             "loc": null,
             "children": {}
           },
-          "is_declare": false,
-          "deriving": {
-            "kind": "TypeDecl::DerivingList",
-            "loc": null,
-            "children": []
-          }
+          "is_declare": false
         }
       }
     }
@@ -857,7 +845,6 @@
               "name": "step_"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1078,7 +1065,6 @@
               "name": "get"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1374,7 +1360,6 @@
               "name": "set"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -1724,7 +1709,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -1888,7 +1872,6 @@
                                     "loc": null,
                                     "children": {}
                                   },
-                                  "has_error": null,
                                   "is_async": null
                                 }
                               }
@@ -2164,7 +2147,6 @@
                                     "loc": null,
                                     "children": {}
                                   },
-                                  "has_error": null,
                                   "is_async": null
                                 }
                               }
@@ -2579,7 +2561,6 @@
                                     "loc": null,
                                     "children": {}
                                   },
-                                  "has_error": null,
                                   "is_async": null
                                 }
                               }

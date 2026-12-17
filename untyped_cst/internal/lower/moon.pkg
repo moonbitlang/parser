@@ -1,5 +1,4 @@
 import {
-  "moonbitlang/parser/internal/docstring",
   "moonbitlang/lexer/tokens",
   "moonbitlang/lexer/basic",
   "moonbitlang/parser/untyped_cst/node",

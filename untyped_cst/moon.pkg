@@ -1,5 +1,6 @@
 import {
   "moonbitlang/parser/frontmatter",
+  "moonbitlang/parser/internal/docstring",
   "moonbitlang/moon_config",
   "moonbitlang/lexer/tokens",
   "moonbitlang/lexer/basic",
@@ -14,6 +15,7 @@ import {
 import {
   "moonbitlang/parser",
   "moonbitlang/parser/handrolled_parser",
+  "moonbitlang/parser/yacc_parser",
   "moonbitlang/lexer",
   "moonbitlang/core/json",
   "moonbitlang/core/test",

@@ -195,9 +195,6 @@ pub(open) trait MapVisitor {
   fn visit_MultilineStringElem_String(Self, String) -> MultilineStringElem = _
   fn visit_MultilineStringElem_Interp(Self, @list.List[InterpElem]) -> MultilineStringElem = _
 
-  // TryOperatorKind
-  fn visit_TryOperatorKind(Self, TryOperatorKind) -> TryOperatorKind = _
-
   // DotDotBinder
   fn visit_DotDotBinder(Self, DotDotBinder) -> DotDotBinder = _
   fn visit_DotDotBinder_BinderAs(Self, Binder) -> DotDotBinder = _
@@ -303,9 +300,6 @@ pub(open) trait MapVisitor {
     args~ : @list.List[ConstrPatArg],
     loc~ : Location,
   ) -> Pattern = _
-
-  // DerivingDirective
-  fn visit_DerivingDirective(Self, DerivingDirective) -> DerivingDirective = _
 
   // TypeDecl
   fn visit_TypeDecl(Self, TypeDecl) -> TypeDecl = _
@@ -557,27 +551,49 @@ pub(open) trait MapVisitor {
     exclamation~ : Bool,
     guard_loc~ : Location,
     loc~ : Location,
+    attrs~ : @list.List[Attribute],
   ) -> Expr = _
   fn visit_Expr_Is(Self, expr~ : Expr, pat~ : Pattern, loc~ : Location) -> Expr = _
-  fn visit_Expr_Defer(Self, expr~ : Expr, body~ : Expr, loc~ : Location) -> Expr = _
-  fn visit_Expr_ErrDefer(Self, expr~ : Expr, body~ : Expr, loc~ : Location) -> Expr = _
+  fn visit_Expr_Defer(
+    Self,
+    expr~ : Expr,
+    body~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[Attribute],
+  ) -> Expr = _
+  fn visit_Expr_ErrDefer(
+    Self,
+    expr~ : Expr,
+    body~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[Attribute],
+  ) -> Expr = _
   fn visit_Expr_LetFn(
     Self,
     name~ : Binder,
     func~ : Func,
     body~ : Expr,
     loc~ : Location,
+    attrs~ : @list.List[Attribute],
   ) -> Expr = _
   fn visit_Expr_LetAnd(
     Self,
     bindings~ : @list.List[(Binder, Type?, Func)],
     body~ : Expr,
     loc~ : Location,
+    attrs~ : @list.List[Attribute],
   ) -> Expr = _
   fn visit_Expr_Let(
     Self,
     pattern~ : Pattern,
     expr~ : Expr,
+    body~ : Expr,
+    loc~ : Location,
+    attrs~ : @list.List[Attribute],
+  ) -> Expr = _
+  fn visit_Expr_Attributes(
+    Self,
+    attrs~ : @list.List[Attribute],
     body~ : Expr,
     loc~ : Location,
   ) -> Expr = _
@@ -659,6 +675,7 @@ pub(open) trait MapVisitor {
     expr~ : Expr,
     body~ : Expr,
     loc~ : Location,
+    attrs~ : @list.List[Attribute],
   ) -> Expr = _
   fn visit_Expr_Pipe(Self, lhs~ : Expr, rhs~ : Expr, loc~ : Location) -> Expr = _
   fn visit_Expr_Assign(
@@ -716,7 +733,6 @@ pub(open) trait MapVisitor {
   fn visit_Expr_TryOperator(
     Self,
     body~ : Expr,
-    kind~ : TryOperatorKind,
     try_loc~ : Location,
     loc~ : Location,
   ) -> Expr = _
@@ -1139,6 +1155,7 @@ impl MapVisitor with fn visit_Expr_Guard(
   exclamation~,
   guard_loc~,
   loc~,
+  attrs~,
 ) {
   MapVisitor::visit_Expr_Guard(
     env.base(),
@@ -1148,6 +1165,7 @@ impl MapVisitor with fn visit_Expr_Guard(
     exclamation~,
     guard_loc~,
     loc~,
+    attrs~,
   )
 }
 
@@ -1157,28 +1175,35 @@ impl MapVisitor with fn visit_Expr_Is(env, expr~, pat~, loc~) {
 }
 
 ///|
-impl MapVisitor with fn visit_Expr_Defer(env, expr~, body~, loc~) {
-  MapVisitor::visit_Expr_Defer(env.base(), expr~, body~, loc~)
+impl MapVisitor with fn visit_Expr_Defer(env, expr~, body~, loc~, attrs~) {
+  MapVisitor::visit_Expr_Defer(env.base(), expr~, body~, loc~, attrs~)
 }
 
 ///|
-impl MapVisitor with fn visit_Expr_ErrDefer(env, expr~, body~, loc~) {
-  MapVisitor::visit_Expr_ErrDefer(env.base(), expr~, body~, loc~)
+impl MapVisitor with fn visit_Expr_ErrDefer(env, expr~, body~, loc~, attrs~) {
+  MapVisitor::visit_Expr_ErrDefer(env.base(), expr~, body~, loc~, attrs~)
 }
 
 ///|
-impl MapVisitor with fn visit_Expr_LetFn(env, name~, func~, body~, loc~) {
-  MapVisitor::visit_Expr_LetFn(env.base(), name~, func~, body~, loc~)
+impl MapVisitor with fn visit_Expr_LetFn(env, name~, func~, body~, loc~, attrs~) {
+  MapVisitor::visit_Expr_LetFn(env.base(), name~, func~, body~, loc~, attrs~)
 }
 
 ///|
-impl MapVisitor with fn visit_Expr_LetAnd(env, bindings~, body~, loc~) {
-  MapVisitor::visit_Expr_LetAnd(env.base(), bindings~, body~, loc~)
+impl MapVisitor with fn visit_Expr_LetAnd(env, bindings~, body~, loc~, attrs~) {
+  MapVisitor::visit_Expr_LetAnd(env.base(), bindings~, body~, loc~, attrs~)
 }
 
 ///|
-impl MapVisitor with fn visit_Expr_Let(env, pattern~, expr~, body~, loc~) {
-  MapVisitor::visit_Expr_Let(env.base(), pattern~, expr~, body~, loc~)
+impl MapVisitor with fn visit_Expr_Let(
+  env,
+  pattern~,
+  expr~,
+  body~,
+  loc~,
+  attrs~,
+) {
+  MapVisitor::visit_Expr_Let(env.base(), pattern~, expr~, body~, loc~, attrs~)
 }
 
 ///|
@@ -1284,8 +1309,24 @@ impl MapVisitor with fn visit_Expr_Match(env, expr~, cases~, match_loc~, loc~) {
 }
 
 ///|
-impl MapVisitor with fn visit_Expr_LetMut(env, binder~, ty~, expr~, body~, loc~) {
-  MapVisitor::visit_Expr_LetMut(env.base(), binder~, ty~, expr~, body~, loc~)
+impl MapVisitor with fn visit_Expr_LetMut(
+  env,
+  binder~,
+  ty~,
+  expr~,
+  body~,
+  loc~,
+  attrs~,
+) {
+  MapVisitor::visit_Expr_LetMut(
+    env.base(),
+    binder~,
+    ty~,
+    expr~,
+    body~,
+    loc~,
+    attrs~,
+  )
 }
 
 ///|
@@ -1412,14 +1453,8 @@ impl MapVisitor with fn visit_Expr_Try(
 }
 
 ///|
-impl MapVisitor with fn visit_Expr_TryOperator(
-  env,
-  body~,
-  kind~,
-  try_loc~,
-  loc~,
-) {
-  MapVisitor::visit_Expr_TryOperator(env.base(), body~, kind~, try_loc~, loc~)
+impl MapVisitor with fn visit_Expr_TryOperator(env, body~, try_loc~, loc~) {
+  MapVisitor::visit_Expr_TryOperator(env.base(), body~, try_loc~, loc~)
 }
 
 ///|
@@ -1870,11 +1905,6 @@ impl MapVisitor with fn visit_MultilineStringElem_Interp(env, interp_elems) {
 }
 
 ///|
-impl MapVisitor with fn visit_TryOperatorKind(env, try_operator_kind) {
-  MapVisitor::visit_TryOperatorKind(env.base(), try_operator_kind)
-}
-
-///|
 impl MapVisitor with fn visit_DotDotBinder(env, dot_dot_binder) {
   MapVisitor::visit_DotDotBinder(env.base(), dot_dot_binder)
 }
@@ -2053,11 +2083,6 @@ impl MapVisitor with fn visit_Pattern_With(env, pat~, bindings~, loc~) {
 ///|
 impl MapVisitor with fn visit_Pattern_SpecialConstr(env, binder~, args~, loc~) {
   MapVisitor::visit_Pattern_SpecialConstr(env.base(), binder~, args~, loc~)
-}
-
-///|
-impl MapVisitor with fn visit_DerivingDirective(env, deriving_directive) {
-  MapVisitor::visit_DerivingDirective(env.base(), deriving_directive)
 }
 
 ///|
@@ -2639,10 +2664,7 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_TypeDesc
 ) {
   match type_desc {
     Abstract => Abstract
-    ExtensibleEnum(constr_decls) =>
-      ExtensibleEnum(
-        constr_decls.map(constrs => constrs.map(x => env.0.visit_ConstrDecl(x))),
-      )
+    ExtensibleEnum => ExtensibleEnum
     Error(exception_decl) => env.0.visit_TypeDesc_Error(exception_decl)
     Variant(constr_decls) => env.0.visit_TypeDesc_Variant(constr_decls)
     ExtendEnum(target~, constructors~) => {
@@ -3189,14 +3211,6 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Multilin
 }
 
 ///|
-pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_TryOperatorKind(
-  _,
-  try_operator_kind,
-) {
-  try_operator_kind
-}
-
-///|
 pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_DotDotBinder(
   env,
   dot_dot_binder,
@@ -3585,24 +3599,13 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Pattern_
 }
 
 ///|
-pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_DerivingDirective(
-  env,
-  deriving_directive,
-) {
-  let type_name = env.0.visit_TypeName(deriving_directive.type_name)
-  let args = deriving_directive.args.map(x => env.0.visit_Argument(x))
-  let loc = deriving_directive.loc
-  { type_name, args, loc, }
-}
-
-///|
 pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_TypeDecl(
   env,
   type_decl,
 ) {
   let params = type_decl.params.map(x => env.0.visit_TypeDeclBinder(x))
   let components = env.0.visit_TypeDesc(type_decl.components)
-  let deriving = type_decl.deriving.map(x => env.0.visit_DerivingDirective(x))
+
   let type_vis = env.0.visit_Visibility(type_decl.type_vis)
   let tycon = type_decl.tycon
   let tycon_loc = type_decl.tycon_loc
@@ -3618,7 +3621,6 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_TypeDecl
     attrs,
     doc,
     type_vis,
-    deriving,
     loc,
     is_declare,
   }
@@ -4321,11 +4323,12 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Gua
   exclamation~,
   guard_loc~,
   loc~,
+  attrs~,
 ) {
   let cond = env.0.visit_Expr(cond)
   let body = env.0.visit_Expr(body)
   let otherwise = otherwise.map(expr => env.0.visit_Expr(expr))
-  Guard(cond~, otherwise~, body~, exclamation~, guard_loc~, loc~)
+  Guard(cond~, otherwise~, body~, exclamation~, guard_loc~, loc~, attrs~)
 }
 
 ///|
@@ -4346,10 +4349,11 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Def
   expr~,
   body~,
   loc~,
+  attrs~,
 ) {
   let expr = env.0.visit_Expr(expr)
   let body = env.0.visit_Expr(body)
-  Defer(expr~, body~, loc~)
+  Defer(expr~, body~, loc~, attrs~)
 }
 
 ///|
@@ -4358,10 +4362,11 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Err
   expr~,
   body~,
   loc~,
+  attrs~,
 ) {
   let expr = env.0.visit_Expr(expr)
   let body = env.0.visit_Expr(body)
-  ErrDefer(expr~, body~, loc~)
+  ErrDefer(expr~, body~, loc~, attrs~)
 }
 
 ///|
@@ -4371,11 +4376,12 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Let
   func~,
   body~,
   loc~,
+  attrs~,
 ) {
   let name = env.0.visit_Binder(name)
   let func = env.0.visit_Func(func)
   let body = env.0.visit_Expr(body)
-  LetFn(name~, func~, body~, loc~)
+  LetFn(name~, func~, body~, loc~, attrs~)
 }
 
 ///|
@@ -4384,6 +4390,7 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Let
   bindings~,
   body~,
   loc~,
+  attrs~,
 ) {
   let bindings = bindings.map(binding => {
     match binding {
@@ -4396,7 +4403,7 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Let
     }
   })
   let body = env.0.visit_Expr(body)
-  LetAnd(bindings~, body~, loc~)
+  LetAnd(bindings~, body~, loc~, attrs~)
 }
 
 ///|
@@ -4406,11 +4413,12 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Let
   expr~,
   body~,
   loc~,
+  attrs~,
 ) {
   let pattern = env.0.visit_Pattern(pattern)
   let expr = env.0.visit_Expr(expr)
   let body = env.0.visit_Expr(body)
-  Let(pattern~, expr~, body~, loc~)
+  Let(pattern~, expr~, body~, loc~, attrs~)
 }
 
 ///|
@@ -4551,12 +4559,13 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Let
   expr~,
   body~,
   loc~,
+  attrs~,
 ) {
   let binder = env.0.visit_Binder(binder)
   let ty = ty.map(x => env.0.visit_Type(x))
   let expr = env.0.visit_Expr(expr)
   let body = env.0.visit_Expr(body)
-  LetMut(binder~, ty~, expr~, body~, loc~)
+  LetMut(binder~, ty~, expr~, body~, loc~, attrs~)
 }
 
 ///|
@@ -4750,13 +4759,11 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Try
 pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_TryOperator(
   env,
   body~,
-  kind~,
   try_loc~,
   loc~,
 ) {
   let body = env.0.visit_Expr(body)
-  let kind = env.0.visit_TryOperatorKind(kind)
-  TryOperator(body~, kind~, try_loc~, loc~)
+  TryOperator(body~, try_loc~, loc~)
 }
 
 ///|
@@ -4900,7 +4907,7 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr(
     Ident(id~, loc~) => env.0.visit_Expr_Ident(id~, loc~)
     If(cond~, ifso~, ifnot~, loc~) =>
       env.0.visit_Expr_If(cond~, ifso~, ifnot~, loc~)
-    Guard(cond~, otherwise~, body~, exclamation~, guard_loc~, loc~) =>
+    Guard(cond~, otherwise~, body~, exclamation~, guard_loc~, loc~, attrs~) =>
       env.0.visit_Expr_Guard(
         cond~,
         otherwise~,
@@ -4908,6 +4915,7 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr(
         exclamation~,
         guard_loc~,
         loc~,
+        attrs~,
       )
     Is(expr~, pat~, loc~) => env.0.visit_Expr_Is(expr~, pat~, loc~)
     RegexMatch(expr~, pat~, bindings~, loc~) => {
@@ -4919,15 +4927,18 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr(
       })
       RegexMatch(expr~, pat~, bindings~, loc~)
     }
-    Defer(expr~, body~, loc~) => env.0.visit_Expr_Defer(expr~, body~, loc~)
-    ErrDefer(expr~, body~, loc~) =>
-      env.0.visit_Expr_ErrDefer(expr~, body~, loc~)
-    LetFn(name~, func~, body~, loc~) =>
-      env.0.visit_Expr_LetFn(name~, func~, body~, loc~)
-    LetAnd(bindings~, body~, loc~) =>
-      env.0.visit_Expr_LetAnd(bindings~, body~, loc~)
-    Let(pattern~, expr~, body~, loc~) =>
-      env.0.visit_Expr_Let(pattern~, expr~, body~, loc~)
+    Defer(expr~, body~, loc~, attrs~) =>
+      env.0.visit_Expr_Defer(expr~, body~, loc~, attrs~)
+    ErrDefer(expr~, body~, loc~, attrs~) =>
+      env.0.visit_Expr_ErrDefer(expr~, body~, loc~, attrs~)
+    LetFn(name~, func~, body~, loc~, attrs~) =>
+      env.0.visit_Expr_LetFn(name~, func~, body~, loc~, attrs~)
+    LetAnd(bindings~, body~, loc~, attrs~) =>
+      env.0.visit_Expr_LetAnd(bindings~, body~, loc~, attrs~)
+    Let(pattern~, expr~, body~, loc~, attrs~) =>
+      env.0.visit_Expr_Let(pattern~, expr~, body~, loc~, attrs~)
+    Attributes(attrs~, body~, loc~) =>
+      env.0.visit_Expr_Attributes(attrs~, body~, loc~)
     Sequence(exprs~, last_expr~, loc~) =>
       env.0.visit_Expr_Sequence(exprs~, last_expr~, loc~)
     Tuple(exprs~, loc~) => env.0.visit_Expr_Tuple(exprs~, loc~)
@@ -4955,8 +4966,8 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr(
         cases~,
         loc~,
       )
-    LetMut(binder~, ty~, expr~, body~, loc~) =>
-      env.0.visit_Expr_LetMut(binder~, ty~, expr~, body~, loc~)
+    LetMut(binder~, ty~, expr~, body~, loc~, attrs~) =>
+      env.0.visit_Expr_LetMut(binder~, ty~, expr~, body~, loc~, attrs~)
     Pipe(lhs~, rhs~, loc~) => env.0.visit_Expr_Pipe(lhs~, rhs~, loc~)
     RevPipe(lhs~, rhs~, loc~) => {
       let lhs = env.0.visit_Expr(lhs)
@@ -5054,14 +5065,14 @@ pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr(
         else_loc~,
         loc~,
       )
-    TryOperator(body~, kind~, try_loc~, loc~) =>
-      env.0.visit_Expr_TryOperator(body~, kind~, try_loc~, loc~)
+    TryOperator(body~, try_loc~, loc~) =>
+      env.0.visit_Expr_TryOperator(body~, try_loc~, loc~)
     Map(elems~, loc~) => env.0.visit_Expr_Map(elems~, loc~)
     Group(expr~, group~, loc~) => env.0.visit_Expr_Group(expr~, group~, loc~)
-    TemplateWriting(expr~, template~, is_conditional~, loc~) => {
+    TemplateWriting(expr~, template~, loc~) => {
       let expr = env.0.visit_Expr(expr)
       let template = env.0.visit_Expr(template)
-      TemplateWriting(expr~, template~, is_conditional~, loc~)
+      TemplateWriting(expr~, template~, loc~)
     }
     StaticAssert(asserts~, body~) =>
       env.0.visit_Expr_StaticAssert(asserts~, body~)
@@ -5208,7 +5219,6 @@ pub extend MapVisitorBase with MapVisitor::{
   visit_ConstrName,
   visit_Constructor,
   visit_ArrayPatterns_Open,
-  visit_DerivingDirective,
   visit_Expr_Apply,
   visit_Parameter_Labelled,
   visit_FuncStubs_Embedded,
@@ -5217,6 +5227,7 @@ pub extend MapVisitorBase with MapVisitor::{
   visit_Impl_TopImpl,
   visit_Visibility,
   visit_ArgumentKind_LabelledOption,
+  visit_Expr_Attributes,
   visit_Expr_Sequence,
   visit_Binder,
   visit_MapPatElem,
@@ -5249,7 +5260,6 @@ pub extend MapVisitorBase with MapVisitor::{
   visit_Impl_TopFuncDef,
   visit_Expr_Constr,
   visit_ErrorType,
-  visit_TryOperatorKind,
   visit_Pattern_Constant,
   visit_Impl_TopTypeDef,
   visit_Expr_Interp,
@@ -5356,4 +5366,20 @@ pub extend MapVisitorBase with MapVisitor::{
   visit_MultilineStringElem_Interp,
   visit_ArrayPattern_BytesSpread,
   visit_Expr_Array,
+}
+
+///|
+impl MapVisitor with fn visit_Expr_Attributes(env, attrs~, body~, loc~) {
+  MapVisitor::visit_Expr_Attributes(env.base(), attrs~, body~, loc~)
+}
+
+///|
+pub impl[T : MapVisitor] MapVisitor for MapVisitorBase[T] with fn visit_Expr_Attributes(
+  env,
+  attrs~,
+  body~,
+  loc~,
+) {
+  let body = env.0.visit_Expr(body)
+  Attributes(attrs~, body~, loc~)
 }

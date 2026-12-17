@@ -1,0 +1,2223 @@
+[
+  {
+    "kind": "Impl::TopFuncDef",
+    "loc": null,
+    "children": {
+      "fun_decl": {
+        "kind": "FunDecl",
+        "loc": null,
+        "children": {
+          "type_name": null,
+          "name": {
+            "kind": "Binder",
+            "loc": null,
+            "children": {
+              "name": "attributed_statements"
+            }
+          },
+          "is_async": null,
+          "decl_params": {
+            "kind": "FunDecl::ParameterList",
+            "loc": null,
+            "children": []
+          },
+          "quantifiers": {
+            "kind": "FunDecl::QuantifierList",
+            "loc": null,
+            "children": []
+          },
+          "return_type": {
+            "kind": "Type::Name",
+            "loc": null,
+            "children": {
+              "constr_id": {
+                "kind": "ConstrId",
+                "loc": null,
+                "children": {
+                  "id": {
+                    "kind": "LongIdent::Ident",
+                    "loc": null,
+                    "children": {
+                      "value": "Unit"
+                    }
+                  }
+                }
+              },
+              "tys": {
+                "kind": "Type::Name::TypeList",
+                "loc": null,
+                "children": []
+              }
+            }
+          },
+          "error_type": {
+            "kind": "ErrorType::NoErrorType",
+            "loc": null,
+            "children": {}
+          },
+          "vis": {
+            "kind": "Visibility::Default",
+            "loc": null,
+            "children": {}
+          },
+          "attrs": {
+            "kind": "FunDecl::AttrList",
+            "loc": null,
+            "children": []
+          },
+          "doc": ""
+        }
+      },
+      "where_clause": null,
+      "decl_body": {
+        "kind": "DeclBody::DeclBody",
+        "loc": null,
+        "children": {
+          "expr": {
+            "kind": "Expr::Let",
+            "loc": null,
+            "children": {
+              "pattern": {
+                "kind": "Pattern::Constraint",
+                "loc": null,
+                "children": {
+                  "pat": {
+                    "kind": "Pattern::Var",
+                    "loc": null,
+                    "children": {
+                      "value": {
+                        "kind": "Binder",
+                        "loc": null,
+                        "children": {
+                          "name": "immutable"
+                        }
+                      }
+                    }
+                  },
+                  "ty": {
+                    "kind": "Type::Name",
+                    "loc": null,
+                    "children": {
+                      "constr_id": {
+                        "kind": "ConstrId",
+                        "loc": null,
+                        "children": {
+                          "id": {
+                            "kind": "LongIdent::Ident",
+                            "loc": null,
+                            "children": {
+                              "value": "Int"
+                            }
+                          }
+                        }
+                      },
+                      "tys": {
+                        "kind": "Type::Name::TypeList",
+                        "loc": null,
+                        "children": []
+                      }
+                    }
+                  }
+                }
+              },
+              "expr": {
+                "kind": "Expr::Constant",
+                "loc": null,
+                "children": {
+                  "constant": {
+                    "kind": "Constant::Int",
+                    "loc": null,
+                    "children": {
+                      "value": "1"
+                    }
+                  }
+                }
+              },
+              "body": {
+                "kind": "Expr::LetMut",
+                "loc": null,
+                "children": {
+                  "binder": {
+                    "kind": "Binder",
+                    "loc": null,
+                    "children": {
+                      "name": "mutable"
+                    }
+                  },
+                  "ty": {
+                    "kind": "Type::Name",
+                    "loc": null,
+                    "children": {
+                      "constr_id": {
+                        "kind": "ConstrId",
+                        "loc": null,
+                        "children": {
+                          "id": {
+                            "kind": "LongIdent::Ident",
+                            "loc": null,
+                            "children": {
+                              "value": "Int"
+                            }
+                          }
+                        }
+                      },
+                      "tys": {
+                        "kind": "Type::Name::TypeList",
+                        "loc": null,
+                        "children": []
+                      }
+                    }
+                  },
+                  "expr": {
+                    "kind": "Expr::Constant",
+                    "loc": null,
+                    "children": {
+                      "constant": {
+                        "kind": "Constant::Int",
+                        "loc": null,
+                        "children": {
+                          "value": "2"
+                        }
+                      }
+                    }
+                  },
+                  "body": {
+                    "kind": "Expr::LetMut",
+                    "loc": null,
+                    "children": {
+                      "binder": {
+                        "kind": "Binder",
+                        "loc": null,
+                        "children": {
+                          "name": "deprecated"
+                        }
+                      },
+                      "ty": {
+                        "kind": "Type::Name",
+                        "loc": null,
+                        "children": {
+                          "constr_id": {
+                            "kind": "ConstrId",
+                            "loc": null,
+                            "children": {
+                              "id": {
+                                "kind": "LongIdent::Ident",
+                                "loc": null,
+                                "children": {
+                                  "value": "Int"
+                                }
+                              }
+                            }
+                          },
+                          "tys": {
+                            "kind": "Type::Name::TypeList",
+                            "loc": null,
+                            "children": []
+                          }
+                        }
+                      },
+                      "expr": {
+                        "kind": "Expr::Constant",
+                        "loc": null,
+                        "children": {
+                          "constant": {
+                            "kind": "Constant::Int",
+                            "loc": null,
+                            "children": {
+                              "value": "3"
+                            }
+                          }
+                        }
+                      },
+                      "body": {
+                        "kind": "Expr::LetAnd",
+                        "loc": null,
+                        "children": {
+                          "bindings": {
+                            "kind": "Expr::LetAnd::BindingList",
+                            "loc": null,
+                            "children": [
+                              {
+                                "kind": "LetAnd::Binding",
+                                "loc": null,
+                                "children": {
+                                  "binder": {
+                                    "kind": "Binder",
+                                    "loc": null,
+                                    "children": {
+                                      "name": "even"
+                                    }
+                                  },
+                                  "type": {
+                                    "kind": "Type::Arrow",
+                                    "loc": null,
+                                    "children": {
+                                      "args": {
+                                        "kind": "Type::Arrow::ArgList",
+                                        "loc": null,
+                                        "children": [
+                                          {
+                                            "kind": "Type::Name",
+                                            "loc": null,
+                                            "children": {
+                                              "constr_id": {
+                                                "kind": "ConstrId",
+                                                "loc": null,
+                                                "children": {
+                                                  "id": {
+                                                    "kind": "LongIdent::Ident",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "value": "Int"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "tys": {
+                                                "kind": "Type::Name::TypeList",
+                                                "loc": null,
+                                                "children": []
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "res": {
+                                        "kind": "Type::Name",
+                                        "loc": null,
+                                        "children": {
+                                          "constr_id": {
+                                            "kind": "ConstrId",
+                                            "loc": null,
+                                            "children": {
+                                              "id": {
+                                                "kind": "LongIdent::Ident",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": "Bool"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "tys": {
+                                            "kind": "Type::Name::TypeList",
+                                            "loc": null,
+                                            "children": []
+                                          }
+                                        }
+                                      },
+                                      "err": {
+                                        "kind": "ErrorType::NoErrorType",
+                                        "loc": null,
+                                        "children": {}
+                                      },
+                                      "is_async": null,
+                                      "nocancel": null
+                                    }
+                                  },
+                                  "func": {
+                                    "kind": "Func::Lambda",
+                                    "loc": null,
+                                    "children": {
+                                      "parameters": {
+                                        "kind": "Func::Lambda::ParameterList",
+                                        "loc": null,
+                                        "children": [
+                                          {
+                                            "kind": "Parameter::Positional",
+                                            "loc": null,
+                                            "children": {
+                                              "binder": {
+                                                "kind": "Binder",
+                                                "loc": null,
+                                                "children": {
+                                                  "name": "n"
+                                                }
+                                              },
+                                              "ty": null
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "body": {
+                                        "kind": "Expr::Infix",
+                                        "loc": null,
+                                        "children": {
+                                          "op": {
+                                            "kind": "Var",
+                                            "loc": null,
+                                            "children": {
+                                              "name": {
+                                                "kind": "LongIdent::Ident",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": "=="
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "lhs": {
+                                            "kind": "Expr::Ident",
+                                            "loc": null,
+                                            "children": {
+                                              "id": {
+                                                "kind": "Var",
+                                                "loc": null,
+                                                "children": {
+                                                  "name": {
+                                                    "kind": "LongIdent::Ident",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "value": "n"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "rhs": {
+                                            "kind": "Expr::Constant",
+                                            "loc": null,
+                                            "children": {
+                                              "constant": {
+                                                "kind": "Constant::Int",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": "0"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "return_type": null,
+                                      "error_type": {
+                                        "kind": "ErrorType::NoErrorType",
+                                        "loc": null,
+                                        "children": {}
+                                      },
+                                      "nocancel": null,
+                                      "kind": {
+                                        "kind": "FnKind::Arrow",
+                                        "loc": null,
+                                        "children": {}
+                                      },
+                                      "is_async": null
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "kind": "LetAnd::Binding",
+                                "loc": null,
+                                "children": {
+                                  "binder": {
+                                    "kind": "Binder",
+                                    "loc": null,
+                                    "children": {
+                                      "name": "odd"
+                                    }
+                                  },
+                                  "type": {
+                                    "kind": "Type::Arrow",
+                                    "loc": null,
+                                    "children": {
+                                      "args": {
+                                        "kind": "Type::Arrow::ArgList",
+                                        "loc": null,
+                                        "children": [
+                                          {
+                                            "kind": "Type::Name",
+                                            "loc": null,
+                                            "children": {
+                                              "constr_id": {
+                                                "kind": "ConstrId",
+                                                "loc": null,
+                                                "children": {
+                                                  "id": {
+                                                    "kind": "LongIdent::Ident",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "value": "Int"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "tys": {
+                                                "kind": "Type::Name::TypeList",
+                                                "loc": null,
+                                                "children": []
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "res": {
+                                        "kind": "Type::Name",
+                                        "loc": null,
+                                        "children": {
+                                          "constr_id": {
+                                            "kind": "ConstrId",
+                                            "loc": null,
+                                            "children": {
+                                              "id": {
+                                                "kind": "LongIdent::Ident",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": "Bool"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "tys": {
+                                            "kind": "Type::Name::TypeList",
+                                            "loc": null,
+                                            "children": []
+                                          }
+                                        }
+                                      },
+                                      "err": {
+                                        "kind": "ErrorType::NoErrorType",
+                                        "loc": null,
+                                        "children": {}
+                                      },
+                                      "is_async": null,
+                                      "nocancel": null
+                                    }
+                                  },
+                                  "func": {
+                                    "kind": "Func::Lambda",
+                                    "loc": null,
+                                    "children": {
+                                      "parameters": {
+                                        "kind": "Func::Lambda::ParameterList",
+                                        "loc": null,
+                                        "children": [
+                                          {
+                                            "kind": "Parameter::Positional",
+                                            "loc": null,
+                                            "children": {
+                                              "binder": {
+                                                "kind": "Binder",
+                                                "loc": null,
+                                                "children": {
+                                                  "name": "n"
+                                                }
+                                              },
+                                              "ty": null
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "body": {
+                                        "kind": "Expr::Infix",
+                                        "loc": null,
+                                        "children": {
+                                          "op": {
+                                            "kind": "Var",
+                                            "loc": null,
+                                            "children": {
+                                              "name": {
+                                                "kind": "LongIdent::Ident",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": "!="
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "lhs": {
+                                            "kind": "Expr::Ident",
+                                            "loc": null,
+                                            "children": {
+                                              "id": {
+                                                "kind": "Var",
+                                                "loc": null,
+                                                "children": {
+                                                  "name": {
+                                                    "kind": "LongIdent::Ident",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "value": "n"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "rhs": {
+                                            "kind": "Expr::Constant",
+                                            "loc": null,
+                                            "children": {
+                                              "constant": {
+                                                "kind": "Constant::Int",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": "0"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "return_type": null,
+                                      "error_type": {
+                                        "kind": "ErrorType::NoErrorType",
+                                        "loc": null,
+                                        "children": {}
+                                      },
+                                      "nocancel": null,
+                                      "kind": {
+                                        "kind": "FnKind::Arrow",
+                                        "loc": null,
+                                        "children": {}
+                                      },
+                                      "is_async": null
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "body": {
+                            "kind": "Expr::LetFn",
+                            "loc": null,
+                            "children": {
+                              "name": {
+                                "kind": "Binder",
+                                "loc": null,
+                                "children": {
+                                  "name": "local_value"
+                                }
+                              },
+                              "func": {
+                                "kind": "Func::Lambda",
+                                "loc": null,
+                                "children": {
+                                  "parameters": {
+                                    "kind": "Func::Lambda::ParameterList",
+                                    "loc": null,
+                                    "children": [
+                                      {
+                                        "kind": "Parameter::Positional",
+                                        "loc": null,
+                                        "children": {
+                                          "binder": {
+                                            "kind": "Binder",
+                                            "loc": null,
+                                            "children": {
+                                              "name": "value"
+                                            }
+                                          },
+                                          "ty": {
+                                            "kind": "Type::Name",
+                                            "loc": null,
+                                            "children": {
+                                              "constr_id": {
+                                                "kind": "ConstrId",
+                                                "loc": null,
+                                                "children": {
+                                                  "id": {
+                                                    "kind": "LongIdent::Ident",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "value": "Int"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "tys": {
+                                                "kind": "Type::Name::TypeList",
+                                                "loc": null,
+                                                "children": []
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "body": {
+                                    "kind": "Expr::Ident",
+                                    "loc": null,
+                                    "children": {
+                                      "id": {
+                                        "kind": "Var",
+                                        "loc": null,
+                                        "children": {
+                                          "name": {
+                                            "kind": "LongIdent::Ident",
+                                            "loc": null,
+                                            "children": {
+                                              "value": "value"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "return_type": {
+                                    "kind": "Type::Name",
+                                    "loc": null,
+                                    "children": {
+                                      "constr_id": {
+                                        "kind": "ConstrId",
+                                        "loc": null,
+                                        "children": {
+                                          "id": {
+                                            "kind": "LongIdent::Ident",
+                                            "loc": null,
+                                            "children": {
+                                              "value": "Int"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "tys": {
+                                        "kind": "Type::Name::TypeList",
+                                        "loc": null,
+                                        "children": []
+                                      }
+                                    }
+                                  },
+                                  "error_type": {
+                                    "kind": "ErrorType::NoErrorType",
+                                    "loc": null,
+                                    "children": {}
+                                  },
+                                  "nocancel": null,
+                                  "kind": {
+                                    "kind": "FnKind::Lambda",
+                                    "loc": null,
+                                    "children": {}
+                                  },
+                                  "is_async": null
+                                }
+                              },
+                              "body": {
+                                "kind": "Expr::LetFn",
+                                "loc": null,
+                                "children": {
+                                  "name": {
+                                    "kind": "Binder",
+                                    "loc": null,
+                                    "children": {
+                                      "name": "async_local"
+                                    }
+                                  },
+                                  "func": {
+                                    "kind": "Func::Lambda",
+                                    "loc": null,
+                                    "children": {
+                                      "parameters": {
+                                        "kind": "Func::Lambda::ParameterList",
+                                        "loc": null,
+                                        "children": [
+                                          {
+                                            "kind": "Parameter::Positional",
+                                            "loc": null,
+                                            "children": {
+                                              "binder": {
+                                                "kind": "Binder",
+                                                "loc": null,
+                                                "children": {
+                                                  "name": "value"
+                                                }
+                                              },
+                                              "ty": {
+                                                "kind": "Type::Name",
+                                                "loc": null,
+                                                "children": {
+                                                  "constr_id": {
+                                                    "kind": "ConstrId",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "id": {
+                                                        "kind": "LongIdent::Ident",
+                                                        "loc": null,
+                                                        "children": {
+                                                          "value": "Int"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "tys": {
+                                                    "kind": "Type::Name::TypeList",
+                                                    "loc": null,
+                                                    "children": []
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "body": {
+                                        "kind": "Expr::Ident",
+                                        "loc": null,
+                                        "children": {
+                                          "id": {
+                                            "kind": "Var",
+                                            "loc": null,
+                                            "children": {
+                                              "name": {
+                                                "kind": "LongIdent::Ident",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": "value"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "return_type": {
+                                        "kind": "Type::Name",
+                                        "loc": null,
+                                        "children": {
+                                          "constr_id": {
+                                            "kind": "ConstrId",
+                                            "loc": null,
+                                            "children": {
+                                              "id": {
+                                                "kind": "LongIdent::Ident",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": "Int"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "tys": {
+                                            "kind": "Type::Name::TypeList",
+                                            "loc": null,
+                                            "children": []
+                                          }
+                                        }
+                                      },
+                                      "error_type": {
+                                        "kind": "ErrorType::NoErrorType",
+                                        "loc": null,
+                                        "children": {}
+                                      },
+                                      "nocancel": null,
+                                      "kind": {
+                                        "kind": "FnKind::Lambda",
+                                        "loc": null,
+                                        "children": {}
+                                      },
+                                      "is_async": {
+                                        "kind": "Async",
+                                        "loc": null,
+                                        "children": {}
+                                      }
+                                    }
+                                  },
+                                  "body": {
+                                    "kind": "Expr::Guard",
+                                    "loc": null,
+                                    "children": {
+                                      "cond": {
+                                        "kind": "Expr::Infix",
+                                        "loc": null,
+                                        "children": {
+                                          "op": {
+                                            "kind": "Var",
+                                            "loc": null,
+                                            "children": {
+                                              "name": {
+                                                "kind": "LongIdent::Ident",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": ">"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "lhs": {
+                                            "kind": "Expr::Ident",
+                                            "loc": null,
+                                            "children": {
+                                              "id": {
+                                                "kind": "Var",
+                                                "loc": null,
+                                                "children": {
+                                                  "name": {
+                                                    "kind": "LongIdent::Ident",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "value": "immutable"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "rhs": {
+                                            "kind": "Expr::Constant",
+                                            "loc": null,
+                                            "children": {
+                                              "constant": {
+                                                "kind": "Constant::Int",
+                                                "loc": null,
+                                                "children": {
+                                                  "value": "0"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "otherwise": null,
+                                      "body": {
+                                        "kind": "Expr::Guard",
+                                        "loc": null,
+                                        "children": {
+                                          "cond": {
+                                            "kind": "Expr::Infix",
+                                            "loc": null,
+                                            "children": {
+                                              "op": {
+                                                "kind": "Var",
+                                                "loc": null,
+                                                "children": {
+                                                  "name": {
+                                                    "kind": "LongIdent::Ident",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "value": ">"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "lhs": {
+                                                "kind": "Expr::Ident",
+                                                "loc": null,
+                                                "children": {
+                                                  "id": {
+                                                    "kind": "Var",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "name": {
+                                                        "kind": "LongIdent::Ident",
+                                                        "loc": null,
+                                                        "children": {
+                                                          "value": "mutable"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "rhs": {
+                                                "kind": "Expr::Constant",
+                                                "loc": null,
+                                                "children": {
+                                                  "constant": {
+                                                    "kind": "Constant::Int",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "value": "0"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "otherwise": {
+                                            "kind": "Expr::Return",
+                                            "loc": null,
+                                            "children": {
+                                              "return_value": null
+                                            }
+                                          },
+                                          "body": {
+                                            "kind": "Expr::Guard",
+                                            "loc": null,
+                                            "children": {
+                                              "cond": {
+                                                "kind": "Expr::Infix",
+                                                "loc": null,
+                                                "children": {
+                                                  "op": {
+                                                    "kind": "Var",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "name": {
+                                                        "kind": "LongIdent::Ident",
+                                                        "loc": null,
+                                                        "children": {
+                                                          "value": ">"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "lhs": {
+                                                    "kind": "Expr::Ident",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "id": {
+                                                        "kind": "Var",
+                                                        "loc": null,
+                                                        "children": {
+                                                          "name": {
+                                                            "kind": "LongIdent::Ident",
+                                                            "loc": null,
+                                                            "children": {
+                                                              "value": "deprecated"
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "rhs": {
+                                                    "kind": "Expr::Constant",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "constant": {
+                                                        "kind": "Constant::Int",
+                                                        "loc": null,
+                                                        "children": {
+                                                          "value": "0"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "otherwise": null,
+                                              "body": {
+                                                "kind": "Expr::Defer",
+                                                "loc": null,
+                                                "children": {
+                                                  "expr": {
+                                                    "kind": "Expr::Apply",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "func": {
+                                                        "kind": "Expr::Ident",
+                                                        "loc": null,
+                                                        "children": {
+                                                          "id": {
+                                                            "kind": "Var",
+                                                            "loc": null,
+                                                            "children": {
+                                                              "name": {
+                                                                "kind": "LongIdent::Ident",
+                                                                "loc": null,
+                                                                "children": {
+                                                                  "value": "cleanup"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "args": {
+                                                        "kind": "Expr::Apply::ArgumentList",
+                                                        "loc": null,
+                                                        "children": []
+                                                      }
+                                                    }
+                                                  },
+                                                  "body": {
+                                                    "kind": "Expr::ErrDefer",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "expr": {
+                                                        "kind": "Expr::Apply",
+                                                        "loc": null,
+                                                        "children": {
+                                                          "func": {
+                                                            "kind": "Expr::Ident",
+                                                            "loc": null,
+                                                            "children": {
+                                                              "id": {
+                                                                "kind": "Var",
+                                                                "loc": null,
+                                                                "children": {
+                                                                  "name": {
+                                                                    "kind": "LongIdent::Ident",
+                                                                    "loc": null,
+                                                                    "children": {
+                                                                      "value": "cleanup_error"
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "args": {
+                                                            "kind": "Expr::Apply::ArgumentList",
+                                                            "loc": null,
+                                                            "children": []
+                                                          }
+                                                        }
+                                                      },
+                                                      "body": {
+                                                        "kind": "Expr::Sequence",
+                                                        "loc": null,
+                                                        "children": {
+                                                          "exprs": {
+                                                            "kind": "Expr::Sequence::ExprList",
+                                                            "loc": null,
+                                                            "children": [
+                                                              {
+                                                                "kind": "Expr::Attributes",
+                                                                "loc": null,
+                                                                "children": {
+                                                                  "attrs": {
+                                                                    "kind": "Expr::Attributes::AttrList",
+                                                                    "loc": null,
+                                                                    "children": [
+                                                                      {
+                                                                        "kind": "Attribute",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "raw": "#stmt.proof_assert_quantified"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "body": {
+                                                                    "kind": "Expr::ProofAssert",
+                                                                    "loc": null,
+                                                                    "children": {
+                                                                      "expr": {
+                                                                        "kind": "Expr::Quantifier",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "kind": "forall",
+                                                                          "binder": {
+                                                                            "kind": "Binder",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "name": "i"
+                                                                            }
+                                                                          },
+                                                                          "binder_ty": {
+                                                                            "kind": "Type::Name",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "constr_id": {
+                                                                                "kind": "ConstrId",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "id": {
+                                                                                    "kind": "LongIdent::Ident",
+                                                                                    "loc": null,
+                                                                                    "children": {
+                                                                                      "value": "Int"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "tys": {
+                                                                                "kind": "Type::Name::TypeList",
+                                                                                "loc": null,
+                                                                                "children": []
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "body": {
+                                                                            "kind": "Expr::Infix",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "op": {
+                                                                                "kind": "Var",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "name": {
+                                                                                    "kind": "LongIdent::Ident",
+                                                                                    "loc": null,
+                                                                                    "children": {
+                                                                                      "value": "=="
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "lhs": {
+                                                                                "kind": "Expr::Ident",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "id": {
+                                                                                    "kind": "Var",
+                                                                                    "loc": null,
+                                                                                    "children": {
+                                                                                      "name": {
+                                                                                        "kind": "LongIdent::Ident",
+                                                                                        "loc": null,
+                                                                                        "children": {
+                                                                                          "value": "i"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "rhs": {
+                                                                                "kind": "Expr::Ident",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "id": {
+                                                                                    "kind": "Var",
+                                                                                    "loc": null,
+                                                                                    "children": {
+                                                                                      "name": {
+                                                                                        "kind": "LongIdent::Ident",
+                                                                                        "loc": null,
+                                                                                        "children": {
+                                                                                          "value": "i"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              {
+                                                                "kind": "Expr::Attributes",
+                                                                "loc": null,
+                                                                "children": {
+                                                                  "attrs": {
+                                                                    "kind": "Expr::Attributes::AttrList",
+                                                                    "loc": null,
+                                                                    "children": [
+                                                                      {
+                                                                        "kind": "Attribute",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "raw": "#stmt.proof_assert_infix"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "body": {
+                                                                    "kind": "Expr::ProofAssert",
+                                                                    "loc": null,
+                                                                    "children": {
+                                                                      "expr": {
+                                                                        "kind": "Expr::Infix",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "op": {
+                                                                            "kind": "Var",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "name": {
+                                                                                "kind": "LongIdent::Ident",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "value": "=="
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "lhs": {
+                                                                            "kind": "Expr::Ident",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "id": {
+                                                                                "kind": "Var",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "name": {
+                                                                                    "kind": "LongIdent::Ident",
+                                                                                    "loc": null,
+                                                                                    "children": {
+                                                                                      "value": "immutable"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "rhs": {
+                                                                            "kind": "Expr::Ident",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "id": {
+                                                                                "kind": "Var",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "name": {
+                                                                                    "kind": "LongIdent::Ident",
+                                                                                    "loc": null,
+                                                                                    "children": {
+                                                                                      "value": "immutable"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              {
+                                                                "kind": "Expr::Attributes",
+                                                                "loc": null,
+                                                                "children": {
+                                                                  "attrs": {
+                                                                    "kind": "Expr::Attributes::AttrList",
+                                                                    "loc": null,
+                                                                    "children": [
+                                                                      {
+                                                                        "kind": "Attribute",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "raw": "#stmt.proof_let"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "body": {
+                                                                    "kind": "Expr::ProofLet",
+                                                                    "loc": null,
+                                                                    "children": {
+                                                                      "binder": {
+                                                                        "kind": "Binder",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "name": "witness"
+                                                                        }
+                                                                      },
+                                                                      "expr": {
+                                                                        "kind": "Expr::Ident",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "id": {
+                                                                            "kind": "Var",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "name": {
+                                                                                "kind": "LongIdent::Ident",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "value": "immutable"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              {
+                                                                "kind": "Expr::Attributes",
+                                                                "loc": null,
+                                                                "children": {
+                                                                  "attrs": {
+                                                                    "kind": "Expr::Attributes::AttrList",
+                                                                    "loc": null,
+                                                                    "children": [
+                                                                      {
+                                                                        "kind": "Attribute",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "raw": "#stmt.assignment"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "body": {
+                                                                    "kind": "Expr::Assign",
+                                                                    "loc": null,
+                                                                    "children": {
+                                                                      "var": {
+                                                                        "kind": "Var",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "name": {
+                                                                            "kind": "LongIdent::Ident",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "value": "mutable"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "expr": {
+                                                                        "kind": "Expr::Infix",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "op": {
+                                                                            "kind": "Var",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "name": {
+                                                                                "kind": "LongIdent::Ident",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "value": "+"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "lhs": {
+                                                                            "kind": "Expr::Ident",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "id": {
+                                                                                "kind": "Var",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "name": {
+                                                                                    "kind": "LongIdent::Ident",
+                                                                                    "loc": null,
+                                                                                    "children": {
+                                                                                      "value": "mutable"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "rhs": {
+                                                                            "kind": "Expr::Constant",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "constant": {
+                                                                                "kind": "Constant::Int",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "value": "1"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "augmented_by": null
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              {
+                                                                "kind": "Expr::Attributes",
+                                                                "loc": null,
+                                                                "children": {
+                                                                  "attrs": {
+                                                                    "kind": "Expr::Attributes::AttrList",
+                                                                    "loc": null,
+                                                                    "children": [
+                                                                      {
+                                                                        "kind": "Attribute",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "raw": "#stmt.augmented_assignment"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "body": {
+                                                                    "kind": "Expr::Assign",
+                                                                    "loc": null,
+                                                                    "children": {
+                                                                      "var": {
+                                                                        "kind": "Var",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "name": {
+                                                                            "kind": "LongIdent::Ident",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "value": "mutable"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "expr": {
+                                                                        "kind": "Expr::Constant",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "constant": {
+                                                                            "kind": "Constant::Int",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "value": "1"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "augmented_by": {
+                                                                        "kind": "Var",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "name": {
+                                                                            "kind": "LongIdent::Ident",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "value": "+"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              {
+                                                                "kind": "Expr::Attributes",
+                                                                "loc": null,
+                                                                "children": {
+                                                                  "attrs": {
+                                                                    "kind": "Expr::Attributes::AttrList",
+                                                                    "loc": null,
+                                                                    "children": [
+                                                                      {
+                                                                        "kind": "Attribute",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "raw": "#stmt.expression"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "body": {
+                                                                    "kind": "Expr::Apply",
+                                                                    "loc": null,
+                                                                    "children": {
+                                                                      "func": {
+                                                                        "kind": "Expr::Ident",
+                                                                        "loc": null,
+                                                                        "children": {
+                                                                          "id": {
+                                                                            "kind": "Var",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "name": {
+                                                                                "kind": "LongIdent::Ident",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "value": "local_value"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "args": {
+                                                                        "kind": "Expr::Apply::ArgumentList",
+                                                                        "loc": null,
+                                                                        "children": [
+                                                                          {
+                                                                            "kind": "Argument",
+                                                                            "loc": null,
+                                                                            "children": {
+                                                                              "value": {
+                                                                                "kind": "Expr::Ident",
+                                                                                "loc": null,
+                                                                                "children": {
+                                                                                  "id": {
+                                                                                    "kind": "Var",
+                                                                                    "loc": null,
+                                                                                    "children": {
+                                                                                      "name": {
+                                                                                        "kind": "LongIdent::Ident",
+                                                                                        "loc": null,
+                                                                                        "children": {
+                                                                                          "value": "immutable"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "kind": {
+                                                                                "kind": "ArgumentKind::Positional",
+                                                                                "loc": null,
+                                                                                "children": {}
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            ]
+                                                          },
+                                                          "last_expr": {
+                                                            "kind": "Expr::Attributes",
+                                                            "loc": null,
+                                                            "children": {
+                                                              "attrs": {
+                                                                "kind": "Expr::Attributes::AttrList",
+                                                                "loc": null,
+                                                                "children": [
+                                                                  {
+                                                                    "kind": "Attribute",
+                                                                    "loc": null,
+                                                                    "children": {
+                                                                      "raw": "#stmt.hole"
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              },
+                                                              "body": {
+                                                                "kind": "Expr::Hole",
+                                                                "loc": null,
+                                                                "children": {
+                                                                  "kind": {
+                                                                    "kind": "Hole::Todo",
+                                                                    "loc": null,
+                                                                    "children": {}
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "attrs": {
+                                                        "kind": "Expr::ErrDefer::AttrList",
+                                                        "loc": null,
+                                                        "children": [
+                                                          {
+                                                            "kind": "Attribute",
+                                                            "loc": null,
+                                                            "children": {
+                                                              "raw": "#stmt.errdefer_action"
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    }
+                                                  },
+                                                  "attrs": {
+                                                    "kind": "Expr::Defer::AttrList",
+                                                    "loc": null,
+                                                    "children": [
+                                                      {
+                                                        "kind": "Attribute",
+                                                        "loc": null,
+                                                        "children": {
+                                                          "raw": "#stmt.defer_action"
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              },
+                                              "exclamation": true,
+                                              "attrs": {
+                                                "kind": "Expr::Guard::AttrList",
+                                                "loc": null,
+                                                "children": [
+                                                  {
+                                                    "kind": "Attribute",
+                                                    "loc": null,
+                                                    "children": {
+                                                      "raw": "#stmt.guard_exclamation"
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          },
+                                          "exclamation": false,
+                                          "attrs": {
+                                            "kind": "Expr::Guard::AttrList",
+                                            "loc": null,
+                                            "children": [
+                                              {
+                                                "kind": "Attribute",
+                                                "loc": null,
+                                                "children": {
+                                                  "raw": "#stmt.guard_with_else"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      },
+                                      "exclamation": false,
+                                      "attrs": {
+                                        "kind": "Expr::Guard::AttrList",
+                                        "loc": null,
+                                        "children": [
+                                          {
+                                            "kind": "Attribute",
+                                            "loc": null,
+                                            "children": {
+                                              "raw": "#stmt.guard_without_else"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "attrs": {
+                                    "kind": "Expr::LetFn::AttrList",
+                                    "loc": null,
+                                    "children": [
+                                      {
+                                        "kind": "Attribute",
+                                        "loc": null,
+                                        "children": {
+                                          "raw": "#stmt.async_function"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              "attrs": {
+                                "kind": "Expr::LetFn::AttrList",
+                                "loc": null,
+                                "children": [
+                                  {
+                                    "kind": "Attribute",
+                                    "loc": null,
+                                    "children": {
+                                      "raw": "#stmt.local_function"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "attrs": {
+                            "kind": "Expr::LetAnd::AttrList",
+                            "loc": null,
+                            "children": [
+                              {
+                                "kind": "Attribute",
+                                "loc": null,
+                                "children": {
+                                  "raw": "#stmt.letrec_binding"
+                                }
+                              },
+                              {
+                                "kind": "Attribute",
+                                "loc": null,
+                                "children": {
+                                  "raw": "#stmt.second_attribute"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "attrs": {
+                        "kind": "Expr::LetMut::AttrList",
+                        "loc": null,
+                        "children": [
+                          {
+                            "kind": "Attribute",
+                            "loc": null,
+                            "children": {
+                              "raw": "#stmt.deprecated_var"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "attrs": {
+                    "kind": "Expr::LetMut::AttrList",
+                    "loc": null,
+                    "children": [
+                      {
+                        "kind": "Attribute",
+                        "loc": null,
+                        "children": {
+                          "raw": "#stmt.mutable_binding"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "attrs": {
+                "kind": "Expr::Let::AttrList",
+                "loc": null,
+                "children": [
+                  {
+                    "kind": "Attribute",
+                    "loc": null,
+                    "children": {
+                      "raw": "#stmt.let_binding"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "kind": "Impl::TopFuncDef",
+    "loc": null,
+    "children": {
+      "fun_decl": {
+        "kind": "FunDecl",
+        "loc": null,
+        "children": {
+          "type_name": null,
+          "name": {
+            "kind": "Binder",
+            "loc": null,
+            "children": {
+              "name": "attributed_break_and_continue"
+            }
+          },
+          "is_async": null,
+          "decl_params": {
+            "kind": "FunDecl::ParameterList",
+            "loc": null,
+            "children": []
+          },
+          "quantifiers": {
+            "kind": "FunDecl::QuantifierList",
+            "loc": null,
+            "children": []
+          },
+          "return_type": {
+            "kind": "Type::Name",
+            "loc": null,
+            "children": {
+              "constr_id": {
+                "kind": "ConstrId",
+                "loc": null,
+                "children": {
+                  "id": {
+                    "kind": "LongIdent::Ident",
+                    "loc": null,
+                    "children": {
+                      "value": "Unit"
+                    }
+                  }
+                }
+              },
+              "tys": {
+                "kind": "Type::Name::TypeList",
+                "loc": null,
+                "children": []
+              }
+            }
+          },
+          "error_type": {
+            "kind": "ErrorType::NoErrorType",
+            "loc": null,
+            "children": {}
+          },
+          "vis": {
+            "kind": "Visibility::Default",
+            "loc": null,
+            "children": {}
+          },
+          "attrs": {
+            "kind": "FunDecl::AttrList",
+            "loc": null,
+            "children": []
+          },
+          "doc": ""
+        }
+      },
+      "where_clause": null,
+      "decl_body": {
+        "kind": "DeclBody::DeclBody",
+        "loc": null,
+        "children": {
+          "expr": {
+            "kind": "Expr::Sequence",
+            "loc": null,
+            "children": {
+              "exprs": {
+                "kind": "Expr::Sequence::ExprList",
+                "loc": null,
+                "children": [
+                  {
+                    "kind": "Expr::While",
+                    "loc": null,
+                    "children": {
+                      "loop_cond": {
+                        "kind": "Expr::Constant",
+                        "loc": null,
+                        "children": {
+                          "constant": {
+                            "kind": "Constant::Bool",
+                            "loc": null,
+                            "children": {
+                              "value": true
+                            }
+                          }
+                        }
+                      },
+                      "loop_body": {
+                        "kind": "Expr::Attributes",
+                        "loc": null,
+                        "children": {
+                          "attrs": {
+                            "kind": "Expr::Attributes::AttrList",
+                            "loc": null,
+                            "children": [
+                              {
+                                "kind": "Attribute",
+                                "loc": null,
+                                "children": {
+                                  "raw": "#stmt.break_statement"
+                                }
+                              }
+                            ]
+                          },
+                          "body": {
+                            "kind": "Expr::Break",
+                            "loc": null,
+                            "children": {
+                              "arg": null,
+                              "label": null
+                            }
+                          }
+                        }
+                      },
+                      "while_else": null,
+                      "label": null
+                    }
+                  }
+                ]
+              },
+              "last_expr": {
+                "kind": "Expr::While",
+                "loc": null,
+                "children": {
+                  "loop_cond": {
+                    "kind": "Expr::Constant",
+                    "loc": null,
+                    "children": {
+                      "constant": {
+                        "kind": "Constant::Bool",
+                        "loc": null,
+                        "children": {
+                          "value": false
+                        }
+                      }
+                    }
+                  },
+                  "loop_body": {
+                    "kind": "Expr::Attributes",
+                    "loc": null,
+                    "children": {
+                      "attrs": {
+                        "kind": "Expr::Attributes::AttrList",
+                        "loc": null,
+                        "children": [
+                          {
+                            "kind": "Attribute",
+                            "loc": null,
+                            "children": {
+                              "raw": "#stmt.continue_statement"
+                            }
+                          }
+                        ]
+                      },
+                      "body": {
+                        "kind": "Expr::Continue",
+                        "loc": null,
+                        "children": {
+                          "args": {
+                            "kind": "Expr::Continue::ExprList",
+                            "loc": null,
+                            "children": []
+                          },
+                          "label": null
+                        }
+                      }
+                    }
+                  },
+                  "while_else": null,
+                  "label": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "kind": "Impl::TopFuncDef",
+    "loc": null,
+    "children": {
+      "fun_decl": {
+        "kind": "FunDecl",
+        "loc": null,
+        "children": {
+          "type_name": null,
+          "name": {
+            "kind": "Binder",
+            "loc": null,
+            "children": {
+              "name": "attributed_return"
+            }
+          },
+          "is_async": null,
+          "decl_params": {
+            "kind": "FunDecl::ParameterList",
+            "loc": null,
+            "children": []
+          },
+          "quantifiers": {
+            "kind": "FunDecl::QuantifierList",
+            "loc": null,
+            "children": []
+          },
+          "return_type": {
+            "kind": "Type::Name",
+            "loc": null,
+            "children": {
+              "constr_id": {
+                "kind": "ConstrId",
+                "loc": null,
+                "children": {
+                  "id": {
+                    "kind": "LongIdent::Ident",
+                    "loc": null,
+                    "children": {
+                      "value": "Unit"
+                    }
+                  }
+                }
+              },
+              "tys": {
+                "kind": "Type::Name::TypeList",
+                "loc": null,
+                "children": []
+              }
+            }
+          },
+          "error_type": {
+            "kind": "ErrorType::NoErrorType",
+            "loc": null,
+            "children": {}
+          },
+          "vis": {
+            "kind": "Visibility::Default",
+            "loc": null,
+            "children": {}
+          },
+          "attrs": {
+            "kind": "FunDecl::AttrList",
+            "loc": null,
+            "children": []
+          },
+          "doc": ""
+        }
+      },
+      "where_clause": null,
+      "decl_body": {
+        "kind": "DeclBody::DeclBody",
+        "loc": null,
+        "children": {
+          "expr": {
+            "kind": "Expr::Attributes",
+            "loc": null,
+            "children": {
+              "attrs": {
+                "kind": "Expr::Attributes::AttrList",
+                "loc": null,
+                "children": [
+                  {
+                    "kind": "Attribute",
+                    "loc": null,
+                    "children": {
+                      "raw": "#stmt.return_statement"
+                    }
+                  }
+                ]
+              },
+              "body": {
+                "kind": "Expr::Return",
+                "loc": null,
+                "children": {
+                  "return_value": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "kind": "Impl::TopFuncDef",
+    "loc": null,
+    "children": {
+      "fun_decl": {
+        "kind": "FunDecl",
+        "loc": null,
+        "children": {
+          "type_name": null,
+          "name": {
+            "kind": "Binder",
+            "loc": null,
+            "children": {
+              "name": "attributed_raise"
+            }
+          },
+          "is_async": null,
+          "decl_params": {
+            "kind": "FunDecl::ParameterList",
+            "loc": null,
+            "children": []
+          },
+          "quantifiers": {
+            "kind": "FunDecl::QuantifierList",
+            "loc": null,
+            "children": []
+          },
+          "return_type": {
+            "kind": "Type::Name",
+            "loc": null,
+            "children": {
+              "constr_id": {
+                "kind": "ConstrId",
+                "loc": null,
+                "children": {
+                  "id": {
+                    "kind": "LongIdent::Ident",
+                    "loc": null,
+                    "children": {
+                      "value": "Unit"
+                    }
+                  }
+                }
+              },
+              "tys": {
+                "kind": "Type::Name::TypeList",
+                "loc": null,
+                "children": []
+              }
+            }
+          },
+          "error_type": {
+            "kind": "ErrorType::NoErrorType",
+            "loc": null,
+            "children": {}
+          },
+          "vis": {
+            "kind": "Visibility::Default",
+            "loc": null,
+            "children": {}
+          },
+          "attrs": {
+            "kind": "FunDecl::AttrList",
+            "loc": null,
+            "children": []
+          },
+          "doc": ""
+        }
+      },
+      "where_clause": null,
+      "decl_body": {
+        "kind": "DeclBody::DeclBody",
+        "loc": null,
+        "children": {
+          "expr": {
+            "kind": "Expr::Attributes",
+            "loc": null,
+            "children": {
+              "attrs": {
+                "kind": "Expr::Attributes::AttrList",
+                "loc": null,
+                "children": [
+                  {
+                    "kind": "Attribute",
+                    "loc": null,
+                    "children": {
+                      "raw": "#stmt.raise_statement"
+                    }
+                  }
+                ]
+              },
+              "body": {
+                "kind": "Expr::Raise",
+                "loc": null,
+                "children": {
+                  "err_value": {
+                    "kind": "Expr::Apply",
+                    "loc": null,
+                    "children": {
+                      "func": {
+                        "kind": "Expr::Constr",
+                        "loc": null,
+                        "children": {
+                          "constr": {
+                            "kind": "Constructor",
+                            "loc": null,
+                            "children": {
+                              "name": {
+                                "kind": "ConstrName",
+                                "loc": null,
+                                "children": {
+                                  "name": "Failure"
+                                }
+                              },
+                              "extra_info": {
+                                "kind": "ConstructorExtraInfo::NoExtraInfo",
+                                "loc": null,
+                                "children": {}
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "args": {
+                        "kind": "Expr::Apply::ArgumentList",
+                        "loc": null,
+                        "children": [
+                          {
+                            "kind": "Argument",
+                            "loc": null,
+                            "children": {
+                              "value": {
+                                "kind": "Expr::Constant",
+                                "loc": null,
+                                "children": {
+                                  "constant": {
+                                    "kind": "Constant::String",
+                                    "loc": null,
+                                    "children": {
+                                      "value": "attributed"
+                                    }
+                                  }
+                                }
+                              },
+                              "kind": {
+                                "kind": "ArgumentKind::Positional",
+                                "loc": null,
+                                "children": {}
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]

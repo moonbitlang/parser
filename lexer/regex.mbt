@@ -1,8 +1,8 @@
 ///|
-const RE_LINE_BREAK : Regex = re"\n|\r|\r\n|\u2028|\u2029"
+const RE_LINE_BREAK : Regex = re"\n|\r\n"
 
 ///|
-const RE_ASCII_LINE_BREAK : Regex = re"[\r\n]"
+const RE_ILLEGAL_LINE_BREAK : Regex = re"[\r\u2028\u2029]"
 
 ///|
 const RE_UNICODE_SPACES : Regex = re"[\u0009\u000B\u000C\u0020\u00A0\uFEFF\u1680\u2000-\u200A\u202F\u205F\u3000]*"
@@ -11,13 +11,17 @@ const RE_UNICODE_SPACES : Regex = re"[\u0009\u000B\u000C\u0020\u00A0\uFEFF\u1680
 const RE_UNICODE_SPACES1 : Regex = re"[\u0009\u000B\u000C\u0020\u00A0\uFEFF\u1680\u2000-\u200A\u202F\u205F\u3000]+"
 
 ///|
-const RE_LINE_COMMENT : Regex = re"//[^\r\n]*"
+const RE_LINE_COMMENT_START : Regex = re"//"
 
 ///|
 const RE_CHAR_QUOTE : Regex = re"'"
 
 ///|
-const RE_CHAR_CONTENT : Regex = re"[^\\\n\r']"
+const RE_CHAR_CONTENT : Regex = re"[^\\\n']"
+
+///|
+// ASCII except LF, apostrophe and backslash. A lone CR remains byte content.
+const RE_BYTE_CONTENT : Regex = re"[\u0000-\u0009\u000B-\u0026\u0028-\u005B\u005D-\u007F]"
 
 ///|
 const RE_CHAR_ESCAPE : Regex = re"\\[\\'\"ntbrf/]"
@@ -36,6 +40,9 @@ const RE_SHORT_UNICODE_ESCAPE : Regex = re"\\u[0-9a-fA-F]{4}"
 
 ///|
 const RE_BRACED_UNICODE_ESCAPE : Regex = re"\\u[{][0-9a-fA-F]+[}]"
+
+///|
+const RE_SURROGATE_PAIR_ESCAPE : Regex = re"\\u[dD][89aAbB][0-9a-fA-F]{2}\\u[dD][c-fC-F][0-9a-fA-F]{2}"
 
 ///|
 const RE_DEC_DIGITS : Regex = re"[0-9](_|[0-9])*"

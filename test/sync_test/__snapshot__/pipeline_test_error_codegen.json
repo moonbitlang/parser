@@ -15,7 +15,6 @@
               "name": "f"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -101,7 +100,6 @@
               "name": "hof"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -316,7 +314,6 @@
               "name": "init"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": null,
           "quantifiers": {
@@ -442,7 +439,6 @@
                                         "loc": null,
                                         "children": {}
                                       },
-                                      "has_error": null,
                                       "is_async": null
                                     }
                                   }
@@ -491,7 +487,6 @@
                   }
                 ]
               },
-              "catch_all": false,
               "try_else": null,
               "has_try": true
             }

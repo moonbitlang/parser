@@ -15,7 +15,6 @@
               "name": "f"
             }
           },
-          "has_error": null,
           "is_async": null,
           "decl_params": {
             "kind": "FunDecl::ParameterList",
@@ -184,7 +183,6 @@
                       }
                     ]
                   },
-                  "catch_all": false,
                   "try_else": null,
                   "has_try": true
                 }

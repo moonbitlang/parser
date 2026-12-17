@@ -222,13 +222,6 @@ pub(all) enum DeclBody {
 }
 
 #derive(@debug.Debug)
-pub(all) struct DerivingDirective {
-  type_name : TypeName
-  args : @list.List[Argument]
-  loc : @basic.Location
-}
-
-#derive(@debug.Debug)
 pub(all) struct DocString {
   content : @list.List[String]
   loc : @basic.Location
@@ -288,14 +281,15 @@ pub(all) enum Expr {
   Function(func~ : Func, loc~ : @basic.Location)
   Ident(id~ : Var, loc~ : @basic.Location)
   If(cond~ : Expr, ifso~ : Expr, ifnot~ : Expr?, loc~ : @basic.Location)
-  Guard(cond~ : Expr, otherwise~ : Expr?, body~ : Expr, exclamation~ : Bool, guard_loc~ : @basic.Location, loc~ : @basic.Location)
+  Guard(cond~ : Expr, otherwise~ : Expr?, body~ : Expr, exclamation~ : Bool, guard_loc~ : @basic.Location, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute])
   Is(expr~ : Expr, pat~ : Pattern, loc~ : @basic.Location)
   RegexMatch(expr~ : Expr, pat~ : RegexPattern, bindings~ : @list.List[(Label, Binder?)], loc~ : @basic.Location)
-  Defer(expr~ : Expr, body~ : Expr, loc~ : @basic.Location)
-  ErrDefer(expr~ : Expr, body~ : Expr, loc~ : @basic.Location)
-  LetFn(name~ : Binder, func~ : Func, body~ : Expr, loc~ : @basic.Location)
-  LetAnd(bindings~ : @list.List[(Binder, Type?, Func)], body~ : Expr, loc~ : @basic.Location)
-  Let(pattern~ : Pattern, expr~ : Expr, body~ : Expr, loc~ : @basic.Location)
+  Defer(expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute])
+  ErrDefer(expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute])
+  LetFn(name~ : Binder, func~ : Func, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute])
+  LetAnd(bindings~ : @list.List[(Binder, Type?, Func)], body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute])
+  Let(pattern~ : Pattern, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute])
+  Attributes(attrs~ : @list.List[@attribute.Attribute], body~ : Expr, loc~ : @basic.Location)
   Sequence(exprs~ : @list.List[Expr], last_expr~ : Expr, loc~ : @basic.Location)
   Tuple(exprs~ : @list.List[Expr], loc~ : @basic.Location)
   Record(type_name~ : TypeName?, fields~ : @list.List[FieldDef], trailing~ : TrailingMark, loc~ : @basic.Location)
@@ -307,7 +301,7 @@ pub(all) enum Expr {
   Mutate(record~ : Expr, accessor~ : Accessor, field~ : Expr, augmented_by~ : Var?, loc~ : @basic.Location)
   Match(expr~ : Expr, cases~ : @list.List[Case], match_loc~ : @basic.Location, loc~ : @basic.Location)
   LexScan(streaming~ : Bool, strategy~ : Label?, expr~ : Expr, match_loc~ : @basic.Location, cases~ : @list.List[LexScanCase], loc~ : @basic.Location)
-  LetMut(binder~ : Binder, ty~ : Type?, expr~ : Expr, body~ : Expr, loc~ : @basic.Location)
+  LetMut(binder~ : Binder, ty~ : Type?, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute])
   Pipe(lhs~ : Expr, rhs~ : Expr, loc~ : @basic.Location)
   RevPipe(lhs~ : Expr, rhs~ : Expr, loc~ : @basic.Location)
   Assign(var_~ : Var, expr~ : Expr, augmented_by~ : Var?, loc~ : @basic.Location)
@@ -324,10 +318,10 @@ pub(all) enum Expr {
   For(binders~ : @list.List[(Binder, Expr)], condition~ : Expr?, continue_block~ : @list.List[(Binder, Expr)], body~ : Expr, for_else~ : Expr?, where_clause~ : WhereClause?, label~ : Label?, loc~ : @basic.Location)
   ForEach(patterns~ : @list.List[Pattern], expr~ : Expr, init~ : @list.List[(Binder, Expr)], continue_block~ : @list.List[(Binder, Expr)], body~ : Expr, else_block~ : Expr?, where_clause~ : WhereClause?, label~ : Label?, loc~ : @basic.Location)
   Try(body~ : Expr, catch_~ : @list.List[Case], try_else~ : @list.List[Case]?, has_try~ : Bool, try_loc~ : @basic.Location, catch_loc~ : @basic.Location, else_loc~ : @basic.Location, loc~ : @basic.Location)
-  TryOperator(body~ : Expr, kind~ : TryOperatorKind, try_loc~ : @basic.Location, loc~ : @basic.Location)
+  TryOperator(body~ : Expr, try_loc~ : @basic.Location, loc~ : @basic.Location)
   Map(elems~ : @list.List[MapExprElem], loc~ : @basic.Location)
   Group(expr~ : Expr, group~ : Group, loc~ : @basic.Location)
-  TemplateWriting(expr~ : Expr, template~ : Expr, is_conditional~ : Bool, loc~ : @basic.Location)
+  TemplateWriting(expr~ : Expr, template~ : Expr, loc~ : @basic.Location)
   StaticAssert(asserts~ : @list.List[StaticAssertion], body~ : Expr)
 }
 pub fn Expr::json_repr(Self) -> @json.Json
@@ -622,11 +616,6 @@ pub(all) struct TraitMethodDecl {
 }
 
 #derive(@debug.Debug)
-pub(all) enum TryOperatorKind {
-  Exclamation
-}
-
-#derive(@debug.Debug)
 pub(all) enum Type {
   Any(loc~ : @basic.Location)
   Arrow(args~ : @list.List[Type], res~ : Type, err~ : ErrorType, is_async~ : @basic.Location?, nocancel_~ : @basic.Location?, loc~ : @basic.Location)
@@ -646,7 +635,6 @@ pub(all) struct TypeDecl {
   attrs : @list.List[@attribute.Attribute]
   mut doc : DocString
   type_vis : Visibility
-  deriving : @list.List[DerivingDirective]
   loc : @basic.Location
   is_declare : Bool
 }
@@ -660,7 +648,7 @@ pub(all) struct TypeDeclBinder {
 #derive(@debug.Debug)
 pub(all) enum TypeDesc {
   Abstract
-  ExtensibleEnum(@list.List[ConstrDecl]?)
+  ExtensibleEnum
   Error(ExceptionDecl)
   Variant(@list.List[ConstrDecl])
   ExtendEnum(target~ : TypeName, constructors~ : @list.List[ConstrDecl])
@@ -805,7 +793,6 @@ pub(open) trait IterVisitor {
   fn visit_MultilineStringElem(Self, MultilineStringElem) -> Unit = _
   fn visit_MultilineStringElem_String(Self, String) -> Unit = _
   fn visit_MultilineStringElem_Interp(Self, @list.List[InterpElem]) -> Unit = _
-  fn visit_TryOperatorKind(Self, TryOperatorKind) -> Unit = _
   fn visit_DotDotBinder(Self, DotDotBinder) -> Unit = _
   fn visit_DotDotBinder_BinderAs(Self, Binder) -> Unit = _
   fn visit_DotDotBinder_Binder(Self, Binder) -> Unit = _
@@ -839,7 +826,6 @@ pub(open) trait IterVisitor {
   fn visit_Pattern_Range(Self, lhs~ : Pattern, rhs~ : Pattern, kind~ : RangeKind, loc~ : @basic.Location) -> Unit = _
   fn visit_Pattern_With(Self, pat~ : Pattern, bindings~ : @list.List[(Binder, Expr)], loc~ : @basic.Location) -> Unit = _
   fn visit_Pattern_SpecialConstr(Self, binder~ : Binder, args~ : @list.List[ConstrPatArg], loc~ : @basic.Location) -> Unit = _
-  fn visit_DerivingDirective(Self, DerivingDirective) -> Unit = _
   fn visit_TypeDecl(Self, TypeDecl) -> Unit = _
   fn visit_FuncStubs(Self, FuncStubs) -> Unit = _
   fn visit_FuncStubs_Import(Self, module_name~ : String, func_name~ : String, language~ : String?) -> Unit = _
@@ -889,13 +875,14 @@ pub(open) trait IterVisitor {
   fn visit_Expr_Function(Self, func~ : Func, loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_Ident(Self, id~ : Var, loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_If(Self, cond~ : Expr, ifso~ : Expr, ifnot~ : Expr?, loc~ : @basic.Location) -> Unit = _
-  fn visit_Expr_Guard(Self, cond~ : Expr, otherwise~ : Expr?, body~ : Expr, exclamation~ : Bool, guard_loc~ : @basic.Location, loc~ : @basic.Location) -> Unit = _
+  fn visit_Expr_Guard(Self, cond~ : Expr, otherwise~ : Expr?, body~ : Expr, exclamation~ : Bool, guard_loc~ : @basic.Location, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Unit = _
   fn visit_Expr_Is(Self, expr~ : Expr, pat~ : Pattern, loc~ : @basic.Location) -> Unit = _
-  fn visit_Expr_Defer(Self, expr~ : Expr, body~ : Expr, loc~ : @basic.Location) -> Unit = _
-  fn visit_Expr_ErrDefer(Self, expr~ : Expr, body~ : Expr, loc~ : @basic.Location) -> Unit = _
-  fn visit_Expr_LetFn(Self, name~ : Binder, func~ : Func, body~ : Expr, loc~ : @basic.Location) -> Unit = _
-  fn visit_Expr_LetAnd(Self, bindings~ : @list.List[(Binder, Type?, Func)], body~ : Expr, loc~ : @basic.Location) -> Unit = _
-  fn visit_Expr_Let(Self, pattern~ : Pattern, expr~ : Expr, body~ : Expr, loc~ : @basic.Location) -> Unit = _
+  fn visit_Expr_Defer(Self, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Unit = _
+  fn visit_Expr_ErrDefer(Self, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Unit = _
+  fn visit_Expr_LetFn(Self, name~ : Binder, func~ : Func, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Unit = _
+  fn visit_Expr_LetAnd(Self, bindings~ : @list.List[(Binder, Type?, Func)], body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Unit = _
+  fn visit_Expr_Let(Self, pattern~ : Pattern, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Unit = _
+  fn visit_Expr_Attributes(Self, attrs~ : @list.List[@attribute.Attribute], body~ : Expr, loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_Sequence(Self, exprs~ : @list.List[Expr], last_expr~ : Expr, loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_Tuple(Self, exprs~ : @list.List[Expr], loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_Record(Self, type_name~ : TypeName?, fields~ : @list.List[FieldDef], trailing~ : TrailingMark, loc~ : @basic.Location) -> Unit = _
@@ -912,7 +899,7 @@ pub(open) trait IterVisitor {
   fn visit_LexScanCasePattern_Pattern(Self, RegexPattern) -> Unit = _
   fn visit_LexScanCasePattern_Binder(Self, Binder) -> Unit = _
   fn visit_LexScanCasePattern_Wildcard(Self, loc~ : @basic.Location) -> Unit = _
-  fn visit_Expr_LetMut(Self, binder~ : Binder, ty~ : Type?, expr~ : Expr, body~ : Expr, loc~ : @basic.Location) -> Unit = _
+  fn visit_Expr_LetMut(Self, binder~ : Binder, ty~ : Type?, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Unit = _
   fn visit_Expr_Pipe(Self, lhs~ : Expr, rhs~ : Expr, loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_Assign(Self, var_~ : Var, expr~ : Expr, augmented_by~ : Var?, loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_Hole(Self, loc~ : @basic.Location, kind~ : Hole) -> Unit = _
@@ -924,7 +911,7 @@ pub(open) trait IterVisitor {
   fn visit_Expr_For(Self, binders~ : @list.List[(Binder, Expr)], condition~ : Expr?, continue_block~ : @list.List[(Binder, Expr)], body~ : Expr, for_else~ : Expr?, label~ : Label?, loc~ : @basic.Location, where_clause~ : WhereClause?) -> Unit = _
   fn visit_Expr_ForEach(Self, patterns~ : @list.List[Pattern], expr~ : Expr, init~ : @list.List[(Binder, Expr)], continue_block~ : @list.List[(Binder, Expr)], body~ : Expr, else_block~ : Expr?, where_clause~ : WhereClause?, label~ : Label?, loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_Try(Self, body~ : Expr, catch_~ : @list.List[Case], try_else~ : @list.List[Case]?, has_try~ : Bool, try_loc~ : @basic.Location, catch_loc~ : @basic.Location, else_loc~ : @basic.Location, loc~ : @basic.Location) -> Unit = _
-  fn visit_Expr_TryOperator(Self, body~ : Expr, kind~ : TryOperatorKind, try_loc~ : @basic.Location, loc~ : @basic.Location) -> Unit = _
+  fn visit_Expr_TryOperator(Self, body~ : Expr, try_loc~ : @basic.Location, loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_Map(Self, elems~ : @list.List[MapExprElem], loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_Group(Self, expr~ : Expr, group~ : Group, loc~ : @basic.Location) -> Unit = _
   fn visit_Expr_StaticAssert(Self, asserts~ : @list.List[StaticAssertion], body~ : Expr) -> Unit = _
@@ -1012,7 +999,6 @@ pub(open) trait MapVisitor {
   fn visit_MultilineStringElem(Self, MultilineStringElem) -> MultilineStringElem = _
   fn visit_MultilineStringElem_String(Self, String) -> MultilineStringElem = _
   fn visit_MultilineStringElem_Interp(Self, @list.List[InterpElem]) -> MultilineStringElem = _
-  fn visit_TryOperatorKind(Self, TryOperatorKind) -> TryOperatorKind = _
   fn visit_DotDotBinder(Self, DotDotBinder) -> DotDotBinder = _
   fn visit_DotDotBinder_BinderAs(Self, Binder) -> DotDotBinder = _
   fn visit_DotDotBinder_Binder(Self, Binder) -> DotDotBinder = _
@@ -1046,7 +1032,6 @@ pub(open) trait MapVisitor {
   fn visit_Pattern_Range(Self, lhs~ : Pattern, rhs~ : Pattern, kind~ : RangeKind, loc~ : @basic.Location) -> Pattern = _
   fn visit_Pattern_With(Self, pat~ : Pattern, bindings~ : @list.List[(Binder, Expr)], loc~ : @basic.Location) -> Pattern = _
   fn visit_Pattern_SpecialConstr(Self, binder~ : Binder, args~ : @list.List[ConstrPatArg], loc~ : @basic.Location) -> Pattern = _
-  fn visit_DerivingDirective(Self, DerivingDirective) -> DerivingDirective = _
   fn visit_TypeDecl(Self, TypeDecl) -> TypeDecl = _
   fn visit_FuncStubs(Self, FuncStubs) -> FuncStubs = _
   fn visit_FuncStubs_Import(Self, module_name~ : String, func_name~ : String, language~ : String?) -> FuncStubs = _
@@ -1096,13 +1081,14 @@ pub(open) trait MapVisitor {
   fn visit_Expr_Function(Self, func~ : Func, loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_Ident(Self, id~ : Var, loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_If(Self, cond~ : Expr, ifso~ : Expr, ifnot~ : Expr?, loc~ : @basic.Location) -> Expr = _
-  fn visit_Expr_Guard(Self, cond~ : Expr, otherwise~ : Expr?, body~ : Expr, exclamation~ : Bool, guard_loc~ : @basic.Location, loc~ : @basic.Location) -> Expr = _
+  fn visit_Expr_Guard(Self, cond~ : Expr, otherwise~ : Expr?, body~ : Expr, exclamation~ : Bool, guard_loc~ : @basic.Location, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Expr = _
   fn visit_Expr_Is(Self, expr~ : Expr, pat~ : Pattern, loc~ : @basic.Location) -> Expr = _
-  fn visit_Expr_Defer(Self, expr~ : Expr, body~ : Expr, loc~ : @basic.Location) -> Expr = _
-  fn visit_Expr_ErrDefer(Self, expr~ : Expr, body~ : Expr, loc~ : @basic.Location) -> Expr = _
-  fn visit_Expr_LetFn(Self, name~ : Binder, func~ : Func, body~ : Expr, loc~ : @basic.Location) -> Expr = _
-  fn visit_Expr_LetAnd(Self, bindings~ : @list.List[(Binder, Type?, Func)], body~ : Expr, loc~ : @basic.Location) -> Expr = _
-  fn visit_Expr_Let(Self, pattern~ : Pattern, expr~ : Expr, body~ : Expr, loc~ : @basic.Location) -> Expr = _
+  fn visit_Expr_Defer(Self, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Expr = _
+  fn visit_Expr_ErrDefer(Self, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Expr = _
+  fn visit_Expr_LetFn(Self, name~ : Binder, func~ : Func, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Expr = _
+  fn visit_Expr_LetAnd(Self, bindings~ : @list.List[(Binder, Type?, Func)], body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Expr = _
+  fn visit_Expr_Let(Self, pattern~ : Pattern, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Expr = _
+  fn visit_Expr_Attributes(Self, attrs~ : @list.List[@attribute.Attribute], body~ : Expr, loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_Sequence(Self, exprs~ : @list.List[Expr], last_expr~ : Expr, loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_Tuple(Self, exprs~ : @list.List[Expr], loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_Record(Self, type_name~ : TypeName?, fields~ : @list.List[FieldDef], trailing~ : TrailingMark, loc~ : @basic.Location) -> Expr = _
@@ -1119,7 +1105,7 @@ pub(open) trait MapVisitor {
   fn visit_LexScanCasePattern_Pattern(Self, RegexPattern) -> LexScanCasePattern = _
   fn visit_LexScanCasePattern_Binder(Self, Binder) -> LexScanCasePattern = _
   fn visit_LexScanCasePattern_Wildcard(Self, loc~ : @basic.Location) -> LexScanCasePattern = _
-  fn visit_Expr_LetMut(Self, binder~ : Binder, ty~ : Type?, expr~ : Expr, body~ : Expr, loc~ : @basic.Location) -> Expr = _
+  fn visit_Expr_LetMut(Self, binder~ : Binder, ty~ : Type?, expr~ : Expr, body~ : Expr, loc~ : @basic.Location, attrs~ : @list.List[@attribute.Attribute]) -> Expr = _
   fn visit_Expr_Pipe(Self, lhs~ : Expr, rhs~ : Expr, loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_Assign(Self, var_~ : Var, expr~ : Expr, augmented_by~ : Var?, loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_Hole(Self, loc~ : @basic.Location, kind~ : Hole) -> Expr = _
@@ -1131,7 +1117,7 @@ pub(open) trait MapVisitor {
   fn visit_Expr_For(Self, binders~ : @list.List[(Binder, Expr)], condition~ : Expr?, continue_block~ : @list.List[(Binder, Expr)], body~ : Expr, for_else~ : Expr?, label~ : Label?, loc~ : @basic.Location, where_clause~ : WhereClause?) -> Expr = _
   fn visit_Expr_ForEach(Self, patterns~ : @list.List[Pattern], expr~ : Expr, init~ : @list.List[(Binder, Expr)], continue_block~ : @list.List[(Binder, Expr)], body~ : Expr, else_block~ : Expr?, where_clause~ : WhereClause?, label~ : Label?, loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_Try(Self, body~ : Expr, catch_~ : @list.List[Case], try_else~ : @list.List[Case]?, has_try~ : Bool, try_loc~ : @basic.Location, catch_loc~ : @basic.Location, else_loc~ : @basic.Location, loc~ : @basic.Location) -> Expr = _
-  fn visit_Expr_TryOperator(Self, body~ : Expr, kind~ : TryOperatorKind, try_loc~ : @basic.Location, loc~ : @basic.Location) -> Expr = _
+  fn visit_Expr_TryOperator(Self, body~ : Expr, try_loc~ : @basic.Location, loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_Map(Self, elems~ : @list.List[MapExprElem], loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_Group(Self, expr~ : Expr, group~ : Group, loc~ : @basic.Location) -> Expr = _
   fn visit_Expr_StaticAssert(Self, asserts~ : @list.List[StaticAssertion], body~ : Expr) -> Expr = _

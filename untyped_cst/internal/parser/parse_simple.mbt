@@ -263,7 +263,6 @@ fn report_promoted_anonymous_function(state : ParserState) -> Unit {
       }
       state.report_expected_tokens_at(LPAREN, mk_loc(start, recovery_end), [
         TK_LIDENT,
-        TK_EXTEND,
         TK_PACKAGE_NAME,
       ])
       state.suppress_next_top_level_recovery_report = true
@@ -301,7 +300,8 @@ fn parse_expr_simple(state : ParserState, boundary : ExprBoundary) -> CstNode {
     Some((DEFER, _, _)) | Some((ERRDEFER, _, _)) => parse_defer_statement(state)
     Some((PROOF_ASSERT, _, _)) => parse_proof_assert_statement(state)
     Some((PROOF_LET, _, _)) => parse_proof_let_statement(state)
-    Some((TRY, _, _)) | Some((TRY_EXCLAMATION, _, _)) => parse_try_expr(state)
+    Some((TRY, _, _)) => parse_try_expr(state)
+    Some((TRY_EXCLAMATION, _, _)) => parse_try_operator_expr(state)
     Some((RETURN, _, _)) =>
       parse_keyword_value_expr(
         state,
@@ -453,9 +453,8 @@ fn parse_expr_simple(state : ParserState, boundary : ExprBoundary) -> CstNode {
         },
         "token",
       )
-    Some((LIDENT(_), _, _))
-    | Some((EXTEND, _, _))
-    | Some((PACKAGE_NAME(_), _, _)) => parse_ident_or_qualified_expr(state)
+    Some((LIDENT(_), _, _)) | Some((PACKAGE_NAME(_), _, _)) =>
+      parse_ident_or_qualified_expr(state)
     Some((UIDENT(_), _, _)) =>
       parse_single_token_expr(
         state,

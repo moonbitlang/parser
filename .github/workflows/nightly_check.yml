@@ -65,7 +65,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        repo: [openseek, core, x, typst.mbt, office.mbt, async, moonyacc]
+        repo:
+          - moonbitlang/openseek
+          - moonbitlang/core
+          - moonbitlang/x
+          - moonbitlang/typst.mbt
+          - moonbitlang/office.mbt
+          - moonbitlang/async
+          - moonbitlang/moonyacc
+          - moonbitlang/moonhub
+          - moonbitlang/mooncakes.io
+          - moonbitlang/hol-light.mbt
+          - moonbit-community/proton
+          - moonbit-community/mermaid.mbt
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -86,7 +98,7 @@ jobs:
       - name: checkout repository corpus
         uses: actions/checkout@v7.0.1
         with:
-          repository: moonbitlang/${{ matrix.repo }}
+          repository: ${{ matrix.repo }}
           path: .repo-test
           fetch-depth: 1
           submodules: recursive
@@ -95,7 +107,7 @@ jobs:
       - name: test repository corpus
         env:
           REPO_ROOT: ${{ github.workspace }}/.repo-test
-          REPO_NAME: moonbitlang/${{ matrix.repo }}
+          REPO_NAME: ${{ matrix.repo }}
         run: |
           echo "$REPO_NAME commit: $(git -C "$REPO_ROOT" rev-parse HEAD)"
           git -C "$REPO_ROOT" submodule status --recursive

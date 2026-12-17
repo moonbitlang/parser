@@ -39,6 +39,13 @@ test "parse mbti extenum" {
 }
 
 ///|
+test "mbti extenum visibility representation remains independent of source owners" {
+  for visibility in ["", "priv ", "pub(all) "] {
+    parse_mbti_body("extenum_visibility.mbti", visibility + "extenum E { A }")
+  }
+}
+
+///|
 test "parse mbti ocaml import alias" {
   let body =
     #|import { "foo/bar" as @foo, };

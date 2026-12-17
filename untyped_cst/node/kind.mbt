@@ -168,6 +168,8 @@ pub enum NodeKind {
   Expr_LetMut
   /// Corresponds to `@syntax.Expr::LetAnd`.
   Expr_LetAnd
+  /// Attributes on an expression statement.
+  Expr_Attributes
   /// Corresponds to `@syntax.Expr::LetFn`.
   Expr_LetFn
   /// Corresponds to `@syntax.Expr::Return`.
@@ -553,8 +555,6 @@ pub enum NodeKind {
   TrailingMark_Semi
   /// Corresponds to `@syntax.TrailingMark::None`.
   TrailingMark_None
-  /// Corresponds to `@syntax.TryOperatorKind::Exclamation`.
-  TryOperatorKind_Exclamation
   /// Corresponds to `@syntax.PredicateQuantifierKind::Forall`.
   QuantifierKind_Forall
   /// Corresponds to `@syntax.PredicateQuantifierKind::Exists`.
@@ -583,8 +583,6 @@ pub enum NodeKind {
   Flag_Pun
   /// Boolean marker for `@syntax.Expr::DotApply::return_self`.
   Flag_ReturnSelf
-  /// Boolean marker for `@syntax.Expr::TemplateWriting::is_conditional`.
-  Flag_Conditional
   /// Boolean marker for `@syntax.Expr::Try::has_try`.
   Flag_HasTry
   /// Boolean marker for `@syntax.MapPatElem::match_absent`.
@@ -641,8 +639,6 @@ pub enum NodeKind {
   Clause_ExtendItem
   /// Binder/expression entry in a `Pattern_With` binding list.
   Clause_WithBinding
-  /// Corresponds to `@syntax.DerivingDirective`.
-  Clause_DerivingDirective
 
   // Context-specific lists.
   /// CST container lowered to `List[@syntax.Argument]`.
@@ -701,8 +697,6 @@ pub enum NodeKind {
   List_ImportPackageList
   /// CST container lowered to `Impl::TopExtend::names`.
   List_ExtendItemList
-  /// CST container lowered to `TypeDecl::deriving`.
-  List_DerivingList
   /// CST container lowered to `Expr::Match` or `Expr::Try` cases.
   List_MatchCaseList
   /// CST container lowered to `Expr::LexScan::cases`.
@@ -813,6 +807,7 @@ pub fn NodeKind::is_expr(self : NodeKind) -> Bool {
     | Expr_Let
     | Expr_LetMut
     | Expr_LetAnd
+    | Expr_Attributes
     | Expr_LetFn
     | Expr_Return
     | Expr_Raise
@@ -1064,7 +1059,6 @@ pub fn NodeKind::is_syntax_flag(self : NodeKind) -> Bool {
     | TrailingMark_Comma
     | TrailingMark_Semi
     | TrailingMark_None
-    | TryOperatorKind_Exclamation
     | QuantifierKind_Forall
     | QuantifierKind_Exists
     | UsingKind_Value
@@ -1079,7 +1073,6 @@ pub fn NodeKind::is_syntax_flag(self : NodeKind) -> Bool {
     | Flag_Mutable
     | Flag_Pun
     | Flag_ReturnSelf
-    | Flag_Conditional
     | Flag_HasTry
     | Flag_MatchAbsent
     | Flag_Faked

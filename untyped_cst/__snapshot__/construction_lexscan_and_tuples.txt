@@ -532,7 +532,7 @@ None Expression loc={ fname: "", lnum: 1, bol: 0, cnum: 0 },{ fname: "", lnum: 1
             Some("payload") Leaf(String("0")) loc={ fname: "", lnum: 1, bol: 0, cnum: 25 },{ fname: "", lnum: 1, bol: 0, cnum: 26 } span=(25, 26)
       Some("close") Syntax_Token("}") loc={ fname: "", lnum: 1, bol: 0, cnum: 27 },{ fname: "", lnum: 1, bol: 0, cnum: 28 } span=(27, 28)
   Some("eof") Syntax_Token("EOF") loc={ fname: "", lnum: 1, bol: 0, cnum: 28 },{ fname: "", lnum: 1, bol: 0, cnum: 28 } span=(28, 28)
-[{"type":"Error","loc":{"file":"","start":{"line":1,"column":13},"end":{"line":1,"column":22}},"msg":"Unexpected token regex interp, you may expect regex pattern."}]
+[{"type":"Error","loc":{"file":"","start":{"line":1,"column":13},"end":{"line":1,"column":22}},"msg":"Unexpected token regex interpolation, you may expect regex pattern."}]
 SOURCE "(x~, y?)"
 None Expression loc={ fname: "", lnum: 1, bol: 0, cnum: 0 },{ fname: "", lnum: 1, bol: 0, cnum: 8 } span=(0, 8)
   Some("expr") Expr_Tuple loc={ fname: "", lnum: 1, bol: 0, cnum: 0 },{ fname: "", lnum: 1, bol: 0, cnum: 8 } span=(0, 8)
@@ -693,7 +693,6 @@ None Expression loc={ fname: "", lnum: 1, bol: 0, cnum: 0 },{ fname: "", lnum: 2
       Some("arg") List_ArgumentList loc={ fname: "", lnum: 2, bol: 5, cnum: 11 },{ fname: "", lnum: 2, bol: 5, cnum: 13 } span=(12, 14)
         Some("open") Syntax_Token("(") loc={ fname: "", lnum: 2, bol: 5, cnum: 11 },{ fname: "", lnum: 2, bol: 5, cnum: 12 } span=(12, 13)
         Some("close") Syntax_Token(")") loc={ fname: "", lnum: 2, bol: 5, cnum: 12 },{ fname: "", lnum: 2, bol: 5, cnum: 13 } span=(13, 14)
-    Some("try_operator_kind") TryOperatorKind_Exclamation loc={ fname: "", lnum: 2, bol: 5, cnum: 13 },{ fname: "", lnum: 2, bol: 5, cnum: 13 } span=(14, 14)
   Some("eof") Syntax_Token("EOF") loc={ fname: "", lnum: 2, bol: 5, cnum: 13 },{ fname: "", lnum: 2, bol: 5, cnum: 13 } span=(14, 14)
 []
 SOURCE "(f()) catch { _ => 0 }"
