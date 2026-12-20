@@ -1,0 +1,422 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+  "moonbitlang/lexer@0.4.5",
+  "moonbitlang/lexer@0.4.5/tokens",
+}
+----
+
+// Standalone lexer-driven codemod: rewrite `s.clamped_view(...)` -> `s[...]`.
+//
+// In MoonBit core, `clamped_view(start~, end?)` carries `#alias("_[_:_]")`, so:
+//   s.clamped_view()                  -> s[:]
+//   s.clamped_view(start=a)           -> s[a:]
+//   s.clamped_view(start~)            -> s[start:]
+//   s.clamped_view(end=b)             -> s[:b]
+//   s.clamped_view(end~)              -> s[:end]
+//   s.clamped_view(start=a, end=b)    -> s[a:b]
+//   s.clamped_view(start~, end~)      -> s[start:end]
+//
+// Run directly on the WebAssembly (or native) backend:
+//   moon test --target wasm rewrite_clamped_view.mbtx
+//   moon run  --target wasm rewrite_clamped_view.mbtx -- path/to/file.mbt
+
+///|
+struct Edit {
+  start : Int32
+  end : Int32
+  replacement : String
+  count : Int32
+}
+
+///|
+enum SliceArg {
+  Start(String)
+  End(String)
+}
+
+///|
+fn is_ignored_sep(tok : @tokens.Token) -> Bool {
+  tok is (@tokens.NEWLINE | @tokens.SEMI(false))
+}
+
+///|
+fn has_comment(raw : StringView) -> Bool {
+  let res = @lexer.tokens_from_string_with_utf16_location(raw, comment=true)
+  res.tokens.iter().any(t => t.0 is @tokens.COMMENT(_))
+}
+
+///|
+fn parse_slice_arg(
+  src : StringView,
+  toks : @tokens.Triples,
+  lo : Int32,
+  hi : Int32,
+) -> SliceArg? {
+  // Trim leading/trailing ASI newlines and implicit semicolons.
+  let mut a = lo
+  let mut b = hi
+  while a < b && is_ignored_sep(toks[a].0) {
+    a += 1
+  }
+  while b > a && is_ignored_sep(toks[b - 1].0) {
+    b -= 1
+  }
+  if a >= b {
+    return None
+  }
+  // Single punned label token: `start~` or `end~`.
+  if b - a == 1 {
+    return match toks[a].0 {
+      @tokens.POST_LABEL("start") => Some(Start("start"))
+      @tokens.POST_LABEL("end") => Some(End("end"))
+      _ => None
+    }
+  }
+  // Labelled argument: `start=<expr>` or `end=<expr>`.
+  // Rejects optional forwarding (`start?=`, `end?=`, `start?`, `end?`),
+  // positional args, and unknown labels.
+  if b - a >= 3 {
+    match (toks[a].0, toks[a + 1].0) {
+      (@tokens.LIDENT("start"), @tokens.EQUAL) => {
+        let expr_start = toks[a + 1].2.cnum
+        let expr_end = toks[b - 1].2.cnum
+        Some(Start(src[expr_start:expr_end].trim().to_owned()))
+      }
+      (@tokens.LIDENT("end"), @tokens.EQUAL) => {
+        let expr_start = toks[a + 1].2.cnum
+        let expr_end = toks[b - 1].2.cnum
+        Some(End(src[expr_start:expr_end].trim().to_owned()))
+      }
+      _ => None
+    }
+  } else {
+    None
+  }
+}
+
+///|
+fn collect_edits(
+  src : StringView,
+  base : Int32,
+  edits : Array[Edit],
+  is_interpolation~ : Bool = false,
+) -> Bool {
+  let res = @lexer.tokens_from_string_with_utf16_location(
+    src,
+    comment=false,
+    is_interpolation~,
+  )
+  if !res.errors.is_empty() {
+    return false
+  }
+  let toks = res.tokens
+  for i = 0; i < toks.length(); {
+    match toks[i:] {
+      [
+        (
+          @tokens.INTERP(elems)
+          | @tokens.MULTILINE_INTERP(elems)
+          | @tokens.BYTES_INTERP(elems)
+          | @tokens.REGEX_INTERP(elems),
+          _,
+          _,
+        ),
+        ..,
+      ] => {
+        for elem in elems {
+          if elem is @tokens.InterpSource(s) {
+            if !collect_edits(
+                s.source,
+                base + s.loc.start.cnum,
+                edits,
+                is_interpolation=true,
+              ) {
+              return false
+            }
+          }
+        }
+        continue i + 1
+      }
+      [
+        (@tokens.DOT_LIDENT("clamped_view"), dot_ident, _),
+        (@tokens.LPAREN, _, lparen_end),
+        ..,
+      ] => {
+        // Find matching ')' and split top-level comma-separated argument slices.
+        let mut depth = 1
+        let mut inner_depth = 0
+        let arg_ranges : Array[(Int32, Int32)] = []
+        let mut seg_start = i + 2
+        let mut j = i + 2
+        while j < toks.length() && depth > 0 {
+          match toks[j].0 {
+            @tokens.LPAREN => depth += 1
+            @tokens.RPAREN => {
+              depth -= 1
+              if depth == 0 {
+                arg_ranges.push((seg_start, j))
+              }
+            }
+            @tokens.LBRACKET | @tokens.LBRACKET_BAR | @tokens.LBRACE =>
+              inner_depth += 1
+            @tokens.RBRACKET | @tokens.BAR_RBRACKET | @tokens.RBRACE =>
+              inner_depth -= 1
+            @tokens.COMMA if depth == 1 && inner_depth == 0 => {
+              arg_ranges.push((seg_start, j))
+              seg_start = j + 1
+            }
+            _ => ()
+          }
+          if depth > 0 {
+            j += 1
+          }
+        }
+        if depth != 0 {
+          continue i + 1
+        }
+        // Check receiver attachment before `.clamped_view(` (skip ASI NEWLINEs).
+        let dot_start = if dot_ident.cnum > 0 && src[dot_ident.cnum - 1] == '.' {
+          dot_ident.cnum - 1
+        } else {
+          dot_ident.cnum
+        }
+        let ws_start = src[:dot_start].trim_end().length()
+        let mut prev = i - 1
+        while prev >= 0 && toks[prev].0 is @tokens.NEWLINE {
+          prev -= 1
+        }
+        // Skip if a comment separates receiver and `.`, or receiver is `@pkg` or a bare multiline string.
+        let can_attach = prev >= 0 &&
+          toks[prev].2.cnum == ws_start &&
+          !(toks[prev].0
+          is (@tokens.PACKAGE_NAME(_)
+          | @tokens.MULTILINE_STRING(_)
+          | @tokens.MULTILINE_INTERP(_)))
+        if !can_attach {
+          continue i + 1
+        }
+        // Skip if any comment appears inside parens so we never drop comments.
+        let raw_inside = src[lparen_end.cnum:toks[j].1.cnum]
+        if has_comment(raw_inside) {
+          continue i + 1
+        }
+        // Parse argument slices (0, 1, or 2 non-empty args; trailing comma allowed).
+        let mut start_expr : String? = None
+        let mut end_expr : String? = None
+        let mut valid = true
+        let mut seen_empty = false
+        for idx, range in arg_ranges {
+          let (lo, hi) = range
+          let mut a = lo
+          let mut b = hi
+          while a < b && is_ignored_sep(toks[a].0) {
+            a += 1
+          }
+          while b > a && is_ignored_sep(toks[b - 1].0) {
+            b -= 1
+          }
+          if a >= b {
+            // Empty slice is only valid for `()` or as a single trailing comma.
+            if idx != arg_ranges.length() - 1 || seen_empty {
+              valid = false
+              break
+            }
+            seen_empty = true
+            continue
+          }
+          match parse_slice_arg(src, toks, a, b) {
+            Some(Start(expr)) =>
+              // Require `start` before `end` to preserve evaluation order.
+              if start_expr is Some(_) || end_expr is Some(_) {
+                valid = false
+                break
+              } else {
+                start_expr = Some(expr)
+              }
+            Some(End(expr)) =>
+              if end_expr is Some(_) {
+                valid = false
+                break
+              } else {
+                end_expr = Some(expr)
+              }
+            None => {
+              valid = false
+              break
+            }
+          }
+        }
+        if !valid {
+          continue i + 1
+        }
+        let mut nested_count = 0
+        let start_out = match start_expr {
+          Some(s) => {
+            let (rw, n) = rewrite_source(s)
+            nested_count += n
+            rw
+          }
+          None => ""
+        }
+        let end_out = match end_expr {
+          Some(e) => {
+            let (rw, n) = rewrite_source(e)
+            nested_count += n
+            rw
+          }
+          None => ""
+        }
+        edits.push({
+          start: base + ws_start,
+          end: base + toks[j].2.cnum,
+          replacement: "[\{start_out}:\{end_out}]",
+          count: 1 + nested_count,
+        })
+        continue j + 1
+      }
+      _ => continue i + 1
+    }
+  }
+  true
+}
+
+///|
+fn rewrite_source(src : StringView) -> (String, Int32) {
+  let edits : Array[Edit] = []
+  if !collect_edits(src, 0, edits) || edits.is_empty() {
+    return (src.to_owned(), 0)
+  }
+  let out = StringBuilder()
+  let mut cursor = 0
+  let mut total = 0
+  for e in edits {
+    guard e.start >= cursor else { abort("overlapping edits") }
+    out..write_view(src[cursor:e.start]).write_string(e.replacement)
+    cursor = e.end
+    total += e.count
+  }
+  out.write_view(src[cursor:])
+  (out.to_string(), total)
+}
+
+///|
+async fn main {
+  let args = @env.args()
+  if args.length() < 2 {
+    eprintln("Usage: rewrite_clamped_view.mbtx [--dry-run] <file>...")
+    @env.exit(2)
+  }
+  let mut dry_run = false
+  let paths : Array[String] = []
+  for arg in args[1:] {
+    if arg == "--dry-run" {
+      dry_run = true
+    } else {
+      paths.push(arg)
+    }
+  }
+  let mut files = 0
+  let mut total = 0
+  for path in paths {
+    let src = @fs.read_text(path)
+    let (dst, n) = rewrite_source(src)
+    if n > 0 && dst != src {
+      if !dry_run {
+        @fs.write_text(path, dst)
+      } else {
+        println("\{n}\t\{path}")
+      }
+      files += 1
+      total += n
+    }
+  }
+  let verb = if dry_run { "Would rewrite" } else { "Rewrote" }
+  println("\{verb} \{total} occurrences across \{files} files")
+}
+
+///|
+test "rewrite_source handles all clamped_view forms, nesting, multiline, interpolations, and unsafe edge cases" {
+  let input =
+    #|// keep s.clamped_view(start=1) in comments
+    #|let str_lit = "keep s.clamped_view(end=2) in strings"
+    #|let interp = "[:\{name.clamped_view(end=length)}:]"
+    #|let m =
+    #|  $|😀 \{u.clamped_view(start=2)}
+    #|  $|bar
+    #|let a = s.clamped_view()
+    #|let b = s.clamped_view(start=1)
+    #|let c = s.clamped_view(start~)
+    #|let d = s.clamped_view(end=n)
+    #|let e = s.clamped_view(end~)
+    #|let f = s.clamped_view(start=i + 1, end=j - 1)
+    #|let g = s.clamped_view(start~, end~)
+    #|let h = s.clamped_view(start=start + 3, end~)
+    #|let k = s.clamped_view(
+    #|  start=self.pos,
+    #|  end=view.start_offset(),
+    #|)
+    #|let chain = location
+    #|  .clamped_view(start=query_start + 1, end=fragment_start)
+    #|  .to_owned()
+    #|let nested = a.clamped_view(start=b.clamped_view(start=1).length())
+    #|let slash_str = s.clamped_view(start=s.find("//").unwrap_or(0))
+    #|// Unsafe / unsupported cases that must remain untouched:
+    #|let opt1 = s.clamped_view(end?=maybe_end)
+    #|let opt2 = s.clamped_view(start=1, end?)
+    #|let rev = s.clamped_view(end=b, start=a)
+    #|let pos = s.clamped_view(1, 2)
+    #|let cmt = s // comment between receiver and dot
+    #|  .clamped_view(start=1)
+    #|let inside_cmt = s.clamped_view(
+    #|  start=1, // keep comment
+    #|  end=2,
+    #|)
+    #|let pkg = @pkg.clamped_view(start=1)
+    #|let raw =
+    #|  #|hello
+    #|  .clamped_view(start=1)
+  let (out, count) = rewrite_source(input)
+  assert_eq(count, 15)
+  assert_eq(
+    out,
+    (
+      #|// keep s.clamped_view(start=1) in comments
+      #|let str_lit = "keep s.clamped_view(end=2) in strings"
+      #|let interp = "[:\{name[:length]}:]"
+      #|let m =
+      #|  $|😀 \{u[2:]}
+      #|  $|bar
+      #|let a = s[:]
+      #|let b = s[1:]
+      #|let c = s[start:]
+      #|let d = s[:n]
+      #|let e = s[:end]
+      #|let f = s[i + 1:j - 1]
+      #|let g = s[start:end]
+      #|let h = s[start + 3:end]
+      #|let k = s[self.pos:view.start_offset()]
+      #|let chain = location[query_start + 1:fragment_start]
+      #|  .to_owned()
+      #|let nested = a[b[1:].length():]
+      #|let slash_str = s[s.find("//").unwrap_or(0):]
+      #|// Unsafe / unsupported cases that must remain untouched:
+      #|let opt1 = s.clamped_view(end?=maybe_end)
+      #|let opt2 = s.clamped_view(start=1, end?)
+      #|let rev = s.clamped_view(end=b, start=a)
+      #|let pos = s.clamped_view(1, 2)
+      #|let cmt = s // comment between receiver and dot
+      #|  .clamped_view(start=1)
+      #|let inside_cmt = s.clamped_view(
+      #|  start=1, // keep comment
+      #|  end=2,
+      #|)
+      #|let pkg = @pkg.clamped_view(start=1)
+      #|let raw =
+      #|  #|hello
+      #|  .clamped_view(start=1)
+    ),
+  )
+}

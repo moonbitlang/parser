@@ -1,0 +1,392 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+  "moonbitlang/lexer@0.4.5",
+  "moonbitlang/lexer@0.4.5/tokens",
+}
+----
+
+// Standalone lexer-driven codemod: migrate selected `T::new(...)` constructors
+// to MoonBit 1.0 `T::T(...)` constructor syntax (`fn T::T(...)` at definitions
+// and `T(...)` / `@pkg.T(...)` at call sites), including fenced MoonBit
+// `///` doc-tests and `.mbt.md` code blocks.
+//
+// Run directly on the WebAssembly (or native) backend:
+//   moon test --target wasm rewrite_ctor.mbtx
+//   moon run  --target wasm rewrite_ctor.mbtx -- Parser,Seq path/to/file.mbt
+
+///|
+struct Edit {
+  start : Int32
+  end : Int32
+  replacement : String
+  count : Int32
+}
+
+///|
+enum FenceState {
+  Outside
+  InMoonBit
+  InOther
+}
+
+///|
+fn is_mbt_fence(trimmed : StringView) -> Bool {
+  trimmed =~ re"^```(mbt|moonbit)([ \t].*)?$"
+}
+
+///|
+fn is_any_fence(trimmed : StringView) -> Bool {
+  trimmed =~ re"^```"
+}
+
+///|
+fn skip_trivia_back(toks : @tokens.Triples, idx : Int32) -> Int32 {
+  let mut k = idx
+  while k >= 0 &&
+        toks[k].0
+        is (@tokens.NEWLINE | @tokens.COMMENT(_) | @tokens.SEMI(false)) {
+    k -= 1
+  }
+  k
+}
+
+///|
+fn is_fn_def_before(toks : @tokens.Triples, idx : Int32) -> Bool {
+  let mut k = skip_trivia_back(toks, idx - 1)
+  if k >= 0 && toks[k].0 is @tokens.RBRACKET {
+    let mut depth = 1
+    k -= 1
+    while k >= 0 && depth > 0 {
+      match toks[k].0 {
+        @tokens.RBRACKET => depth += 1
+        @tokens.LBRACKET => depth -= 1
+        _ => ()
+      }
+      k -= 1
+    }
+    k = skip_trivia_back(toks, k)
+  }
+  k >= 0 && toks[k].0 is @tokens.FN
+}
+
+///|
+fn collect_edits(
+  src : StringView,
+  base : Int32,
+  types : Set[String],
+  edits : Array[Edit],
+  is_interpolation~ : Bool = false,
+) -> Bool {
+  let res = @lexer.tokens_from_string_with_utf16_location(
+    src,
+    comment=true,
+    is_interpolation~,
+  )
+  if !res.errors.is_empty() {
+    return false
+  }
+  let toks = res.tokens
+  let mut doc_fence = Outside
+  let doc_lines : Array[(Int32, Int32, StringView)] = []
+  fn flush_doc_fence() -> Bool {
+    if doc_lines.is_empty() {
+      return true
+    }
+    let joined = doc_lines.map(t => t.2).join("\n")
+    guard rewrite_ctors_checked(joined, types) is Some((rw, cnt)) else {
+      doc_lines.clear()
+      return false
+    }
+    if cnt > 0 {
+      let rw_lines = rw.split("\n").collect()
+      if rw_lines.length() == doc_lines.length() {
+        for idx, entry in doc_lines {
+          let (lstart, lend, orig) = entry
+          let updated = rw_lines[idx]
+          if updated != orig {
+            edits.push({
+              start: base + lstart,
+              end: base + lend,
+              replacement: "///\{updated}",
+              count: 0,
+            })
+          }
+        }
+        // Attach the total block rewrite count to the last edit emitted for this block.
+        if !edits.is_empty() {
+          let last = edits.length() - 1
+          edits[last] = { ..edits[last], count: cnt, }
+        }
+      }
+    }
+    doc_lines.clear()
+    true
+  }
+
+  for i in 0..<toks.length() {
+    match toks[i:] {
+      [(@tokens.NEWLINE, _, _), ..] => ()
+      [(@tokens.COMMENT(c), start_pos, end_pos), ..] if c.content
+        is [.. "///", .. rest] => {
+        let trimmed = rest.trim()
+        match doc_fence {
+          Outside =>
+            if is_mbt_fence(trimmed) {
+              doc_fence = InMoonBit
+              doc_lines.clear()
+            } else if is_any_fence(trimmed) {
+              doc_fence = InOther
+            }
+          InOther => if is_any_fence(trimmed) { doc_fence = Outside }
+          InMoonBit =>
+            if is_any_fence(trimmed) {
+              doc_fence = Outside
+              if !flush_doc_fence() {
+                return false
+              }
+            } else {
+              doc_lines.push((start_pos.cnum, end_pos.cnum, rest))
+            }
+        }
+      }
+      _ => {
+        doc_fence = Outside
+        doc_lines.clear()
+        match toks[i:] {
+          [
+            (
+              @tokens.INTERP(elems)
+              | @tokens.MULTILINE_INTERP(elems)
+              | @tokens.BYTES_INTERP(elems)
+              | @tokens.REGEX_INTERP(elems),
+              _,
+              _,
+            ),
+            ..,
+          ] =>
+            for elem in elems {
+              if elem is @tokens.InterpSource(s) {
+                if !collect_edits(
+                    s.source,
+                    base + s.loc.start.cnum,
+                    types,
+                    edits,
+                    is_interpolation=true,
+                  ) {
+                  return false
+                }
+              }
+            }
+          [
+            (@tokens.UIDENT(name) | @tokens.DOT_UIDENT(name) as head, _, _),
+            (@tokens.COLONCOLON, col_start, _),
+            (@tokens.LIDENT("new"), _, new_end),
+            (@tokens.LPAREN, _, _),
+            ..,
+          ] if types.contains(name) => {
+            let is_def = head is @tokens.UIDENT(_) && is_fn_def_before(toks, i)
+            edits.push({
+              start: base + col_start.cnum,
+              end: base + new_end.cnum,
+              replacement: if is_def {
+                "::\{name}"
+              } else {
+                ""
+              },
+              count: 1,
+            })
+          }
+          _ => ()
+        }
+      }
+    }
+  }
+  if doc_fence is InMoonBit {
+    return false
+  }
+  true
+}
+
+///|
+fn rewrite_ctors_checked(
+  src : StringView,
+  types : Set[String],
+) -> (String, Int32)? {
+  let edits : Array[Edit] = []
+  if !collect_edits(src, 0, types, edits) {
+    return None
+  }
+  if edits.is_empty() {
+    return Some((src.to_owned(), 0))
+  }
+  let out = StringBuilder()
+  let mut cursor = 0
+  let mut total = 0
+  for e in edits {
+    guard e.start >= cursor else { abort("overlapping edits") }
+    out..write_view(src[cursor:e.start]).write_string(e.replacement)
+    cursor = e.end
+    total += e.count
+  }
+  out.write_view(src[cursor:])
+  Some((out.to_string(), total))
+}
+
+///|
+fn rewrite_ctors(src : StringView, types : Set[String]) -> (String, Int32) {
+  rewrite_ctors_checked(src, types).unwrap_or((src.to_owned(), 0))
+}
+
+///|
+fn rewrite_mbt_md(src : String, types : Set[String]) -> (String, Int32) {
+  let out = StringBuilder()
+  let mut state = Outside
+  let mut fence = StringBuilder()
+  let mut count = 0
+  let lines = src.split("\n").collect()
+  for idx, line in lines {
+    let nl = if idx + 1 < lines.length() { "\n" } else { "" }
+    let trimmed = line.trim()
+    match state {
+      Outside => {
+        if is_mbt_fence(trimmed) {
+          state = InMoonBit
+          fence = StringBuilder()
+        } else if is_any_fence(trimmed) {
+          state = InOther
+        }
+        out..write_view(line).write_string(nl)
+      }
+      InOther => {
+        if is_any_fence(trimmed) {
+          state = Outside
+        }
+        out..write_view(line).write_string(nl)
+      }
+      InMoonBit =>
+        if is_any_fence(trimmed) {
+          guard rewrite_ctors_checked(fence.to_string(), types) is Some((rw, c)) else {
+            return (src, 0)
+          }
+          count += c
+          out..write_string(rw)..write_view(line).write_string(nl)
+          state = Outside
+        } else {
+          fence..write_view(line).write_string(nl)
+        }
+    }
+  }
+  if state is InMoonBit {
+    return (src, 0)
+  }
+  (out.to_string(), count)
+}
+
+///|
+async fn main {
+  let args = @env.args()
+  if args.length() < 3 {
+    eprintln("Usage: rewrite_ctor.mbtx <Type1,Type2,...> <file>...")
+    @env.exit(2)
+  }
+  let types = Set::from_iter(
+    args[1].split(",").map(p => p.trim().to_owned()).filter(t => !t.is_empty()),
+  )
+  if types.is_empty() {
+    eprintln("Error: constructor type allowlist is empty")
+    @env.exit(2)
+  }
+  let mut files = 0
+  let mut total = 0
+  for path in args[2:] {
+    let src = @fs.read_text(path)
+    let (dst, n) = if path.has_suffix(".md") {
+      rewrite_mbt_md(src, types)
+    } else {
+      rewrite_ctors(src, types)
+    }
+    if n > 0 && dst != src {
+      @fs.write_text(path, dst)
+      files += 1
+      total += n
+    }
+  }
+  println("Rewrote \{total} occurrences across \{files} files")
+}
+
+///|
+test "rewrite_ctors handles defs, generics, qualified calls, doc-test fences, and emoji" {
+  let types = Set(["Parser", "Seq"])
+  let input =
+    #|// Parser::new() in comment
+    #|/// Prose mentioning Parser::new(0) stays untouched.
+    #|/// ```mbt check
+    #|/// let p = Parser::new(0)
+    #|/// pub fn[T]
+    #|///   Seq::new(a : Array[T]) -> Seq[T] { { a } }
+    #|/// ```
+    #|pub fn Parser::new(x : Int) -> Parser { { x } }
+    #|pub fn[T : Eq]
+    #|  Seq::new(a : Array[T]) -> Seq[T] { { a } }
+    #|fn demo() {
+    #|  let p = Parser::new(1)
+    #|  let q = @pkg.Parser::new(2)
+    #|  let s = @pkg.Seq::new([1, 2])
+    #|  let other = Other::new()
+    #|  let msg = "😀 Parser::new() and \{Parser::new(3)}"
+    #|}
+  let (out, count) = rewrite_ctors(input, types)
+  assert_eq(count, 8)
+  assert_eq(
+    out,
+    (
+      #|// Parser::new() in comment
+      #|/// Prose mentioning Parser::new(0) stays untouched.
+      #|/// ```mbt check
+      #|/// let p = Parser(0)
+      #|/// pub fn[T]
+      #|///   Seq::Seq(a : Array[T]) -> Seq[T] { { a } }
+      #|/// ```
+      #|pub fn Parser::Parser(x : Int) -> Parser { { x } }
+      #|pub fn[T : Eq]
+      #|  Seq::Seq(a : Array[T]) -> Seq[T] { { a } }
+      #|fn demo() {
+      #|  let p = Parser(1)
+      #|  let q = @pkg.Parser(2)
+      #|  let s = @pkg.Seq([1, 2])
+      #|  let other = Other::new()
+      #|  let msg = "😀 Parser::new() and \{Parser(3)}"
+      #|}
+    ),
+  )
+}
+
+///|
+test "rewrite_mbt_md only rewrites exact mbt/moonbit fences" {
+  let types = Set(["Parser"])
+  let md =
+    #|Don't touch prose like Parser::new(0).
+    #|```mbti
+    #|pub fn Parser::new(Int) -> Parser
+    #|```
+    #|```mbt check
+    #|let p = Parser::new(1)
+    #|```
+  let (out, count) = rewrite_mbt_md(md, types)
+  assert_eq(count, 1)
+  assert_eq(
+    out,
+    (
+      #|Don't touch prose like Parser::new(0).
+      #|```mbti
+      #|pub fn Parser::new(Int) -> Parser
+      #|```
+      #|```mbt check
+      #|let p = Parser(1)
+      #|```
+    ),
+  )
+}

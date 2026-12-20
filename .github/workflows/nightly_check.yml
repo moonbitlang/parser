@@ -60,6 +60,13 @@ jobs:
         run: |
           moon test --target all
 
+      - name: lexer examples (.mbtx on wasm)
+        run: |
+          for f in lexer/examples/*.mbtx; do
+            moon check --target wasm "$f"
+            moon test --target wasm "$f"
+          done
+
   repo_test:
     name: repo test (${{ matrix.repo }})
     strategy:
