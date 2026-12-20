@@ -2,7 +2,9 @@ import {
   "moonbitlang/lexer/basic",
 }
 
-warnings = "-unused_constructor"
+// -deprecated: moonyacc@0.7.27 generates `Compare::{compare, op_ge, op_gt, op_le, op_lt}` in tokens.mbt
+
+warnings = "-unused_constructor-deprecated"
 
 formatter(ignore: [ "tokens.mbt" ])
 
