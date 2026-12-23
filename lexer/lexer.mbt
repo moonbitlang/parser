@@ -479,41 +479,25 @@ fn lex_tokens(
         continue rest
       }
 
-      // Transparent post label identifiers (name~~) must be recognized before
-      // ordinary post labels so the second `~` is part of the token.
-      (re"^(?:[a-z_][a-zA-Z0-9_]*~~)" as raw, after=rest) => {
-        let ident = raw.exact_view(start=0, end=raw.length() - 2).to_owned()
-        if ident == "extend" {
-          let rest = input[raw.length() - 2:]
-          env.add_token_with_loc(
-            EXTEND,
-            start=env.calc_offset(input, base~),
-            end=env.calc_offset(rest, base~),
-          )
-          continue rest
+      // Hard keywords take precedence over both forms of post label.
+      (
+        re"^" +
+        (re"[a-z_][a-zA-Z0-9_]*" as raw) +
+        (re"~~?" as suffix),
+        after=rest,
+      ) => {
+        let ident = raw.to_owned()
+        let (token, rest) = match keyword_table.get(ident) {
+          Some(keyword) => (keyword, input[raw.length():])
+          None =>
+            if suffix.length() == 2 {
+              (POST_LABEL_TRANSPARENT(ident), rest)
+            } else {
+              (POST_LABEL(ident), rest)
+            }
         }
         env.add_token_with_loc(
-          POST_LABEL_TRANSPARENT(ident),
-          start=env.calc_offset(input, base~),
-          end=env.calc_offset(rest, base~),
-        )
-        continue rest
-      }
-
-      // Post label identifiers (name~) - simplified pattern
-      (re"^(?:[a-z_][a-zA-Z0-9_]*~)" as raw, after=rest) => {
-        let ident = raw.exact_view(start=0, end=raw.length() - 1).to_owned() // Remove ~
-        if ident == "extend" {
-          let rest = input[raw.length() - 1:]
-          env.add_token_with_loc(
-            EXTEND,
-            start=env.calc_offset(input, base~),
-            end=env.calc_offset(rest, base~),
-          )
-          continue rest
-        }
-        env.add_token_with_loc(
-          POST_LABEL(ident),
+          token,
           start=env.calc_offset(input, base~),
           end=env.calc_offset(rest, base~),
         )
