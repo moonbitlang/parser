@@ -1,11 +1,11 @@
 name = "moonbitlang/parser"
 
-version = "0.4.10"
+version = "0.4.11"
 
 import {
   "moonbitlang/x@0.5.10",
-  "moonbitlang/lexer@0.4.5",
-  "moonbitlang/moon_config@0.4.6",
+  "moonbitlang/lexer@0.4.6",
+  "moonbitlang/moon_config@0.4.7",
   "moonbit-community/prettyprinter@0.4.12",
 }
 
