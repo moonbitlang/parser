@@ -50,3 +50,12 @@ test "utf16 location mode keeps the same tokens" {
   )
 }
 ```
+
+## Standalone `.mbtx` Codemod Examples
+
+See [`examples/`](examples/README.md) for runnable single-file `.mbtx` codemods
+built on `moonbitlang/lexer` that run directly on the `wasm` (or `native`)
+backend:
+
+- [`examples/rewrite_code_unit_at.mbtx`](examples/rewrite_code_unit_at.mbtx) — rewrites `s.code_unit_at(i)` to `s[i]` (including nested calls, multiline chains, and interpolations).
+- [`examples/rewrite_ctor.mbtx`](examples/rewrite_ctor.mbtx) — migrates selected `T::new(...)` constructors to `T::T(...)` / `T(...)` across `.mbt` files, `///` doc-tests, and `.mbt.md` blocks.

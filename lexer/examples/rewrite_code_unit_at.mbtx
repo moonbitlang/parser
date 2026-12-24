@@ -1,0 +1,267 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+  "moonbitlang/lexer@0.4.5",
+  "moonbitlang/lexer@0.4.5/tokens",
+}
+----
+
+// Standalone lexer-driven codemod: rewrite `s.code_unit_at(i)` -> `s[i]`.
+//
+// Run directly on the WebAssembly (or native) backend:
+//   moon test --target wasm rewrite_code_unit_at.mbtx
+//   moon run  --target wasm rewrite_code_unit_at.mbtx -- path/to/file.mbt
+
+///|
+struct Edit {
+  start : Int32
+  end : Int32
+  replacement : String
+  count : Int32
+}
+
+///|
+fn collect_edits(
+  src : StringView,
+  base : Int32,
+  edits : Array[Edit],
+  is_interpolation~ : Bool = false,
+) -> Bool {
+  let res = @lexer.tokens_from_string_with_utf16_location(
+    src,
+    comment=false,
+    is_interpolation~,
+  )
+  if !res.errors.is_empty() {
+    return false
+  }
+  let toks = res.tokens
+  for i = 0; i < toks.length(); {
+    match toks[i:] {
+      [
+        (
+          @tokens.INTERP(elems)
+          | @tokens.MULTILINE_INTERP(elems)
+          | @tokens.BYTES_INTERP(elems)
+          | @tokens.REGEX_INTERP(elems),
+          _,
+          _,
+        ),
+        ..,
+      ] => {
+        for elem in elems {
+          if elem is @tokens.InterpSource(s) {
+            if !collect_edits(
+                s.source,
+                base + s.loc.start.cnum,
+                edits,
+                is_interpolation=true,
+              ) {
+              return false
+            }
+          }
+        }
+        continue i + 1
+      }
+      [
+        (@tokens.DOT_LIDENT("code_unit_at"), dot_ident, _),
+        (@tokens.LPAREN, _, lparen_end),
+        ..,
+      ] => {
+        // Find matching ')' and validate single argument (optional trailing comma).
+        let mut depth = 1
+        let mut inner_depth = 0
+        let mut arg_tokens = 0
+        let mut trailing_comma : Int32? = None
+        let mut multi_arg = false
+        let mut j = i + 2
+        while j < toks.length() && depth > 0 {
+          let tok = toks[j].0
+          if depth == 1 &&
+            inner_depth == 0 &&
+            trailing_comma is Some(_) &&
+            !(tok is (@tokens.RPAREN | @tokens.NEWLINE | @tokens.SEMI(false))) {
+            multi_arg = true
+          }
+          match tok {
+            @tokens.LPAREN => {
+              depth += 1
+              arg_tokens += 1
+            }
+            @tokens.RPAREN => {
+              depth -= 1
+              if depth > 0 {
+                arg_tokens += 1
+              }
+            }
+            @tokens.LBRACKET | @tokens.LBRACKET_BAR | @tokens.LBRACE => {
+              inner_depth += 1
+              arg_tokens += 1
+            }
+            @tokens.RBRACKET | @tokens.BAR_RBRACKET | @tokens.RBRACE => {
+              inner_depth -= 1
+              arg_tokens += 1
+            }
+            @tokens.COMMA if depth == 1 && inner_depth == 0 =>
+              if trailing_comma is None {
+                trailing_comma = Some(j)
+              } else {
+                multi_arg = true
+              }
+            @tokens.NEWLINE | @tokens.SEMI(false) => ()
+            _ => arg_tokens += 1
+          }
+          if depth > 0 {
+            j += 1
+          }
+        }
+        if depth != 0 || arg_tokens == 0 || multi_arg {
+          continue i + 1
+        }
+        // Check receiver token before `.code_unit_at(` (skip ASI NEWLINEs).
+        let dot_start = if dot_ident.cnum > 0 &&
+          src[dot_ident.cnum - 1] == '.' {
+          dot_ident.cnum - 1
+        } else {
+          dot_ident.cnum
+        }
+        let ws_start = src[:dot_start].trim_end().length()
+        let mut prev = i - 1
+        while prev >= 0 && toks[prev].0 is @tokens.NEWLINE {
+          prev -= 1
+        }
+        // Skip if a comment separates receiver and `.`, or receiver is `@pkg` or a bare multiline string.
+        let can_attach = prev >= 0 &&
+          toks[prev].2.cnum == ws_start &&
+          !(toks[prev].0 is (@tokens.PACKAGE_NAME(_)
+          | @tokens.MULTILINE_STRING(_)
+          | @tokens.MULTILINE_INTERP(_)))
+        if !can_attach {
+          continue i + 1
+        }
+        // Extract argument without any trailing top-level comma token, preserving comments.
+        let arg_src = match trailing_comma {
+          Some(cidx) =>
+            src[lparen_end.cnum:toks[cidx].1.cnum].to_owned() +
+            src[toks[cidx].2.cnum:toks[j].1.cnum].to_owned()
+          None => src[lparen_end.cnum:toks[j].1.cnum].to_owned()
+        }
+        let arg_trimmed = arg_src[:].trim()
+        let (rw_arg, nested_count) = rewrite_source(arg_trimmed)
+        // If argument ends with a line comment, keep a newline before `]`.
+        let last_line = match rw_arg.rev_find("\n") {
+          Some(nl) => rw_arg[nl + 1:]
+          None => rw_arg[:]
+        }
+        let close = if last_line.contains("//") { "\n]" } else { "]" }
+        edits.push({
+          start: base + ws_start,
+          end: base + toks[j].2.cnum,
+          replacement: "[\{rw_arg}\{close}",
+          count: 1 + nested_count,
+        })
+        continue j + 1
+      }
+      _ => continue i + 1
+    }
+  }
+  true
+}
+
+///|
+fn rewrite_source(src : StringView) -> (String, Int32) {
+  let edits : Array[Edit] = []
+  if !collect_edits(src, 0, edits) || edits.is_empty() {
+    return (src.to_owned(), 0)
+  }
+  let out = StringBuilder()
+  let mut cursor = 0
+  let mut total = 0
+  for e in edits {
+    guard e.start >= cursor else { abort("overlapping edits") }
+    out..write_view(src[cursor:e.start]).write_string(e.replacement)
+    cursor = e.end
+    total += e.count
+  }
+  out.write_view(src[cursor:])
+  (out.to_string(), total)
+}
+
+///|
+async fn main {
+  let args = @env.args()
+  if args.length() < 2 {
+    eprintln("Usage: rewrite_code_unit_at.mbtx <file>...")
+    @env.exit(2)
+  }
+  let mut files = 0
+  let mut total = 0
+  for path in args[1:] {
+    let src = @fs.read_text(path)
+    let (dst, n) = rewrite_source(src)
+    if n > 0 && dst != src {
+      @fs.write_text(path, dst)
+      files += 1
+      total += n
+    }
+  }
+  println("Rewrote \{total} occurrences across \{files} files")
+}
+
+///|
+test "rewrite_source handles normal, nested, multiline, comments, emoji, interpolations, and unsafe edge cases" {
+  let input =
+    #|// keep s.code_unit_at(i) in comments
+    #|let emoji = "😀🎉"
+    #|let a = "keep s.code_unit_at(i) in strings"
+    #|let b = "interp 😀 \{s.code_unit_at(0)} 🎉 \{t.code_unit_at(1)}"
+    #|let m =
+    #|  $|😀 \{u.code_unit_at(2)}
+    #|  $|bar
+    #|let c = s.code_unit_at(i + 1).to_int()
+    #|let d = a.code_unit_at(b.code_unit_at(j).to_int())
+    #|let e = "0123456789abcdef"
+    #|  .code_unit_at(x >> 4)
+    #|let f = s.code_unit_at(
+    #|  idx,
+    #|)
+    #|let g = s // comment separates receiver: must stay untouched
+    #|  .code_unit_at(k)
+    #|let h = s.code_unit_at(
+    #|  idx, // trailing comment inside parens
+    #|)
+    #|let p = @pkg.code_unit_at(0)
+    #|let multi = s.code_unit_at(i, (j))
+    #|let raw =
+    #|  #|hello
+    #|  .code_unit_at(0)
+  let (out, count) = rewrite_source(input)
+  assert_eq(count, 9)
+  assert_eq(
+    out,
+    (
+      #|// keep s.code_unit_at(i) in comments
+      #|let emoji = "😀🎉"
+      #|let a = "keep s.code_unit_at(i) in strings"
+      #|let b = "interp 😀 \{s[0]} 🎉 \{t[1]}"
+      #|let m =
+      #|  $|😀 \{u[2]}
+      #|  $|bar
+      #|let c = s[i + 1].to_int()
+      #|let d = a[b[j].to_int()]
+      #|let e = "0123456789abcdef"[x >> 4]
+      #|let f = s[idx]
+      #|let g = s // comment separates receiver: must stay untouched
+      #|  .code_unit_at(k)
+      #|let h = s[idx // trailing comment inside parens
+      #|]
+      #|let p = @pkg.code_unit_at(0)
+      #|let multi = s.code_unit_at(i, (j))
+      #|let raw =
+      #|  #|hello
+      #|  .code_unit_at(0)
+    ),
+  )
+}
