@@ -286,7 +286,7 @@ fn rewrite_mbt_md(src : String, types : Set[String]) -> (String, Int32) {
 }
 
 ///|
-async fn main {
+fn main {
   let args = @env.args()
   if args.length() < 3 {
     eprintln("Usage: rewrite_ctor.mbtx <Type1,Type2,...> <file>...")

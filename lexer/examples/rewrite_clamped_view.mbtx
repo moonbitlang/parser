@@ -303,7 +303,7 @@ fn rewrite_source(src : StringView) -> (String, Int32) {
 }
 
 ///|
-async fn main {
+fn main {
   let args = @env.args()
   if args.length() < 2 {
     eprintln("Usage: rewrite_clamped_view.mbtx [--dry-run] <file>...")

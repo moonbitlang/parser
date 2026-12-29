@@ -105,7 +105,7 @@ fn program_args() -> ArrayView[String] {
 }
 
 ///|
-async fn main {
+fn main {
   moonfmt(program_args())
 }
 

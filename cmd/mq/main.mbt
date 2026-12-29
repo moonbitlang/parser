@@ -99,7 +99,7 @@ async fn run_legacy(options : LegacyOptions) -> Unit {
 }
 
 ///|
-async fn main {
+fn main {
   match parse_cli(program_args()) {
     Help(text) => write_stdout("\{text}\n")
     Error(message) => die(message)
